@@ -1,0 +1,4982 @@
+{
+  "game": "Al-’Ilm",
+  "version": "v1.3 (240 questions)",
+  "note": "Lot v1.2 corrige + extensions familles : andalous et ocean Indien (MEZIANE, HERVIEUX), sciences coraniques et tawhid (THIAM), Compagnons etudiant (KAMGA), Junior/Adulte (N’DIAYE), Etudiant (FERREIRA). Verification documentaire passee contre les deux corpus designes (sounawa/minhaj, doctrine-malikite.fr).",
+  "categories": [
+    {
+      "category": "coran",
+      "name": "Coran",
+      "icon": "Livre ouvert",
+      "color": "#12A9E8",
+      "count": 40
+    },
+    {
+      "category": "sira",
+      "name": "Prophètes & Sira",
+      "icon": "Croissant",
+      "color": "#FFD200",
+      "count": 40
+    },
+    {
+      "category": "piliers",
+      "name": "Piliers & Pratique",
+      "icon": "Mosquée",
+      "color": "#5DBB46",
+      "count": 40
+    },
+    {
+      "category": "histoire",
+      "name": "Histoire & Civilisation",
+      "icon": "Panthéon",
+      "color": "#E8178A",
+      "count": 40
+    },
+    {
+      "category": "compagnons",
+      "name": "Compagnons & Grandes figures",
+      "icon": "Étoile",
+      "color": "#8B2FB8",
+      "count": 40
+    },
+    {
+      "category": "croyance",
+      "name": "Croyance & Valeurs",
+      "icon": "Diamant",
+      "color": "#F7931E",
+      "count": 40
+    }
+  ],
+  "questions": [
+    {
+      "id": "COR-E-01",
+      "level": "enfant",
+      "question": "Combien de sourates compte le Coran ?",
+      "options": [
+        "99",
+        "114",
+        "120"
+      ],
+      "answer": 1,
+      "explanation": "Le Coran contient 114 sourates, numérotées de la plus longue (Al-Baqara) à la plus courte (Al-Kawthar).",
+      "source": "Mushaf — consensus ; manuels de 'ulum al-Quran",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "سورة",
+          "translit": "soura",
+          "fr": "chapitre du Coran"
+        }
+      ]
+    },
+    {
+      "id": "COR-E-02",
+      "level": "enfant",
+      "question": "Quelle est la première sourate du Coran ?",
+      "options": [
+        "Al-Baqara",
+        "Al-Fatiha",
+        "An-Nas"
+      ],
+      "answer": 1,
+      "explanation": "Al-Fatiha (« L'Ouverture ») ouvre le Coran : sept versets récités dans chaque prière.",
+      "source": "Coran, sourate 1 (Al-Fatiha)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الفاتحة",
+          "translit": "Al-Fatiha",
+          "fr": "L'Ouverture"
+        }
+      ]
+    },
+    {
+      "id": "COR-E-03",
+      "level": "enfant",
+      "question": "À qui le Coran a-t-il été révélé ?",
+      "options": [
+        "À Musa (Moïse)",
+        "Au Prophète Muhammad",
+        "À Isa (Jésus)"
+      ],
+      "answer": 1,
+      "explanation": "Le Coran a été révélé au Prophète Muhammad (paix et salut sur lui), par l'ange Jibril, sur environ 23 ans.",
+      "source": "Coran 53:2-5",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "جبريل",
+          "translit": "Jibril",
+          "fr": "Gabriel, ange de la révélation"
+        }
+      ]
+    },
+    {
+      "id": "COR-E-04",
+      "level": "enfant",
+      "question": "Dans quelle langue le Coran a-t-il été révélé ?",
+      "options": [
+        "En hébreu",
+        "En syriaque",
+        "En arabe"
+      ],
+      "answer": 2,
+      "explanation": "« Un Coran en langue arabe » : la révélation est en arabe, puis traduite pour être comprise partout.",
+      "source": "Coran 12:2 ; 16:103 ; 39:28",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COR-E-05",
+      "level": "enfant",
+      "question": "Quel est le livre sacré des musulmans ?",
+      "options": [
+        "La Torah",
+        "Le Coran",
+        "Les Psaumes"
+      ],
+      "answer": 1,
+      "explanation": "Le Coran est la parole d'Allah ; Allah en garantit lui-même la préservation contre toute altération.",
+      "source": "Coran 15:9",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COR-J-01",
+      "level": "junior",
+      "question": "Combien de versets comporte Al-Baqara, la sourate la plus longue ?",
+      "options": [
+        "114",
+        "286",
+        "99",
+        "150"
+      ],
+      "answer": 1,
+      "explanation": "Al-Baqara (« La Vache ») compte 286 versets ; c'est la plus longue sourate du mushaf.",
+      "source": "Décompte du mushaf — consensus (286 versets)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "البقرة",
+          "translit": "Al-Baqara",
+          "fr": "La Vache"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-02",
+      "level": "junior",
+      "question": "Comment s'appelle chaque verset du Coran ?",
+      "options": [
+        "Une soura",
+        "Un juz'",
+        "Un ayat",
+        "Un mushaf"
+      ],
+      "answer": 2,
+      "explanation": "« Ayat » signifie « signe » : chaque verset est un signe d'Allah. La soura est le chapitre, le juz' une partie.",
+      "source": "Terminologie coranique unanime (ayah)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "آية",
+          "translit": "ayat",
+          "fr": "signe, verset"
+        },
+        {
+          "ar": "جزء",
+          "translit": "juz'",
+          "fr": "partie du Coran"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-03",
+      "level": "junior",
+      "question": "Quel ange a apporté la révélation au Prophète ?",
+      "options": [
+        "Mikail",
+        "Jibril",
+        "Israfil",
+        "Azra'il"
+      ],
+      "answer": 1,
+      "explanation": "Jibril (Gabriel), l'ange de confiance, a transmis la révélation d'Allah au Prophète, sans en changer un mot.",
+      "source": "Coran 2:97",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "جبريل",
+          "translit": "Jibril",
+          "fr": "Gabriel"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-04",
+      "level": "junior",
+      "question": "Où le Prophète recevait-il les premières révélations ?",
+      "options": [
+        "Dans la grotte de Thawr",
+        "Dans la grotte de Hira",
+        "Près de la Kaaba",
+        "Dans le temple de Jérusalem"
+      ],
+      "answer": 1,
+      "explanation": "La première révélation (« Iqra' ! Lis ! ») est descendue dans la grotte de Hira, sur la montagne an-Nur.",
+      "source": "Bukhari 3 — hadith de Aisha (grotte de Hira)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "غار حراء",
+          "translit": "ghar Hira",
+          "fr": "grotte de Hira"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-05",
+      "level": "junior",
+      "question": "En combien de parties (juz') divise-t-on le Coran pour la récitation ?",
+      "options": [
+        "30",
+        "40",
+        "60",
+        "45"
+      ],
+      "answer": 0,
+      "explanation": "Le mushaf est divisé en 30 juz' pour faciliter une lecture complète chaque mois, notamment pendant Ramadan.",
+      "source": "Convention de récitation — 30 ajza' (juz')",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "جزء",
+          "translit": "juz'",
+          "fr": "partie"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-01",
+      "level": "adulte",
+      "question": "Quelle sourate ne commence pas par la basmala ?",
+      "options": [
+        "Al-Anfal",
+        "At-Tawba",
+        "Yunus",
+        "Al-Kahf"
+      ],
+      "answer": 1,
+      "explanation": "Seule At-Tawba (sourate 9) ne débute pas par « Bismillah » ; tous les autres chapitres l'ouvrent.",
+      "source": "Mushaf — consensus (At-Tawba, sourate 9)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "التوبة",
+          "translit": "At-Tawba",
+          "fr": "Le Repentir"
+        },
+        {
+          "ar": "البسملة",
+          "translit": "basmala",
+          "fr": "« Au nom d'Allah… »"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-02",
+      "level": "adulte",
+      "question": "Combien de versets compte Al-Kawthar, la sourate la plus courte du Coran ?",
+      "options": [
+        "3",
+        "5",
+        "7",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "Al-Kawthar (« L'Abondance ») compte 3 versets et le moins de mots : c'est la sourate la plus brève du mushaf.",
+      "source": "Décompte conventionnel du mushaf (3 versets)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الكوثر",
+          "translit": "Al-Kawthar",
+          "fr": "L'Abondance"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-03",
+      "level": "adulte",
+      "question": "Selon le hadith sahih, réciter la sourate Al-Ikhlas équivaut à un tiers du Coran : en quoi ?",
+      "options": [
+        "En longueur du texte",
+        "En récompense (ajr)",
+        "En nombre de lettres",
+        "En sens caché"
+      ],
+      "answer": 1,
+      "explanation": "Bukhari 5013 : « Réciter Al-Ikhlas vaut un tiers du Coran » — en récompense, non en contenu ni en longueur.",
+      "source": "Bukhari 5013 — Kitab at-Tawhid",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الإخلاص",
+          "translit": "Al-Ikhlas",
+          "fr": "Le Monothéisme pur"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-04",
+      "level": "adulte",
+      "question": "Combien de sourates commencent par des lettres isolées (muqatta'at) ?",
+      "options": [
+        "27",
+        "29",
+        "31",
+        "33"
+      ],
+      "answer": 1,
+      "explanation": "29 sourates s'ouvrent par des lettres comme « Alif-Lam-Mim » (Al-Baqara) ; leur sens exact relève du domaine d'Allah.",
+      "source": "Décompte conventionnel — 29 sourates muqatta'at",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "المقطعات",
+          "translit": "muqatta'at",
+          "fr": "lettres isolées d'ouverture"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-05",
+      "level": "adulte",
+      "question": "Quelle sourate est traditionnellement appelée « le cœur du Coran » ?",
+      "options": [
+        "Ya-Sin",
+        "Ar-Rahman",
+        "Al-Mulk",
+        "An-Nur"
+      ],
+      "answer": 0,
+      "explanation": "Ya-Sin porte cette appellation répandue ; elle repose sur un hadith de Tirmidhi dont l'authenticité est discutée par les muhaddithin.",
+      "source": "Tirmidhi — chaîne jugée faible (attribution traditionnelle)",
+      "badge": "discute",
+      "terms": [
+        {
+          "ar": "يس",
+          "translit": "Ya-Sin",
+          "fr": "Ya-Sin (sourate 36)"
+        }
+      ],
+      "deep": "L'appellation « cœur du Coran » pour Ya-Sin circule largement dans la tradition pieuse : on la trouve chez des auteurs classiques comme as-Suyuti, qui la cite en signalant la faiblesse des chaînes. Le hadith le plus cité (« tout ce qui a un cœur, Ya-Sin en est le cœur ») passe pour faible chez la plupart des muhaddithin, à cause de rapporteurs contestés. Ibn Kathir mentionne l'attribution sans la juger authentique. Le lien affectif des musulmans avec Ya-Sin — récitée auprès des mourants et pendant le Ramadan — reste réel et documenté : c'est le sens du badge Discuté, qui distingue la piété vécue du fait textuel établi."
+    },
+    {
+      "id": "COR-A-06",
+      "level": "adulte",
+      "question": "Qui a standardisé un unique mushaf diffusé dans toutes les provinces ?",
+      "options": [
+        "Umar",
+        "Abu Bakr",
+        "Uthman",
+        "Mu'awiya"
+      ],
+      "answer": 2,
+      "explanation": "Vers 650, le calife Uthman fait copier un mushaf de référence puis l'envoie aux grandes villes pour unifier la récitation.",
+      "source": "Bukhari, Fada'il al-Qur'an (hadith d'Anas) ; consensus historique",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "مصحف",
+          "translit": "mushaf",
+          "fr": "recueil écrit du Coran"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-01",
+      "level": "etudiant",
+      "question": "Qui a dirigé la première compilation écrite du Coran sous Abu Bakr ?",
+      "options": [
+        "Mu'awiya",
+        "Zayd ibn Thabit",
+        "Ubayy ibn Ka'b",
+        "Ibn Mas'ud"
+      ],
+      "answer": 1,
+      "explanation": "Zayd ibn Thabit, scribe de la révélation, réunit les fragments éprouvés après la bataille de Yamama (rapporté par Bukhari).",
+      "source": "Bukhari 4986 — hadith de Zayd",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COR-EU-02",
+      "level": "etudiant",
+      "question": "Quelle traduction française du Coran, libre de droits, est très diffusée ?",
+      "options": [
+        "Celle de Jacques Berque",
+        "Celle de Muhammad Hamidullah",
+        "Celle d'André Chouraqui",
+        "Celle de Régis Blachère"
+      ],
+      "answer": 1,
+      "explanation": "La traduction de Hamidullah (1959) est entrée dans le domaine public ; le jeu l'utilise avec celle de Yusuf Ali pour l'anglais.",
+      "source": "Faits éditoriaux — traduction de Muhammad Hamidullah, libre de droits",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COR-EU-03",
+      "level": "etudiant",
+      "question": "Quel verset enseigne qu'Allah ne charge personne au-delà de ses capacités ?",
+      "options": [
+        "Al-Baqara 2:286",
+        "Al-Fatiha 1:5",
+        "Al-Ikhlas 112:1",
+        "An-Nur 24:35"
+      ],
+      "answer": 0,
+      "explanation": "Fin d'Al-Baqara : « Allah n'impose à une âme que selon sa capacité » — un message d'espérance, non de difficulté.",
+      "source": "Coran 2:286",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COR-EU-04",
+      "level": "etudiant",
+      "question": "Comment s'appelle la science de la récitation correcte du Coran ?",
+      "options": [
+        "Le tafsir",
+        "Le tajwid",
+        "Le tawil",
+        "Le arkan"
+      ],
+      "answer": 1,
+      "explanation": "Le tajwid fixe la prononciation exacte ; le tafsir est l'exégèse du sens, une discipline distincte et complémentaire.",
+      "source": "Terminologie des sciences coraniques ('ulum al-Quran)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "تجويد",
+          "translit": "tajwid",
+          "fr": "l'art de la récitation"
+        }
+      ]
+    },
+    {
+      "id": "COR-E-06",
+      "level": "enfant",
+      "question": "Quelle sourate porte le nom d’un insecte qui construit la ruche ?",
+      "options": [
+        "An-Nahl (l’abeille)",
+        "Al-Fil (l’éléphant)",
+        "An-Nur (la lumière)"
+      ],
+      "answer": 0,
+      "explanation": "La sourate 16 s’appelle « l’abeille » : elle rapporte que la révélation fut inspirée à l’abeille.",
+      "source": "Coran 16:68-69 ; convention des noms de sourates",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "النحل",
+          "translit": "an-nahl",
+          "fr": "l’abeille"
+        }
+      ]
+    },
+    {
+      "id": "COR-E-07",
+      "level": "enfant",
+      "question": "Quelle sourate raconte que la toile de l’araignée est fragile ?",
+      "options": [
+        "Al-‘Ankabut (l’araignée)",
+        "Al-Kahf (la caverne)",
+        "Yā-Sīn"
+      ],
+      "answer": 0,
+      "explanation": "La sourate 29, « l’araignée », compare les protecteurs autres qu’Allah à une toile fragile.",
+      "source": "Coran 29:41",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "العنكبوت",
+          "translit": "al-‘ankabūt",
+          "fr": "l’araignée"
+        }
+      ]
+    },
+    {
+      "id": "COR-E-08",
+      "level": "enfant",
+      "question": "Comment appelle-t-on la science qui explique le Coran ?",
+      "options": [
+        "Le tafsir",
+        "La siyyam",
+        "La hajj"
+      ],
+      "answer": 0,
+      "explanation": "Le tafsir, « l’explication », est la discipline qui éclaircit le sens des versets.",
+      "source": "Terminologie des sciences coraniques",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "تفسير",
+          "translit": "tafsīr",
+          "fr": "explication du Coran"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-06",
+      "level": "junior",
+      "question": "Quelle sourate porte le nom d’un métal ?",
+      "options": [
+        "Al-Hadîd",
+        "Adh-Dhariyat",
+        "Al-Jinn",
+        "Ar-Rahmân"
+      ],
+      "answer": 0,
+      "explanation": "La sourate 57, « le fer », rappelle que le fer a été fait descendre avec ses grands avantages.",
+      "source": "Coran 57:25 ; convention des noms",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الحديد",
+          "translit": "al-ḥadīd",
+          "fr": "le fer"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-07",
+      "level": "junior",
+      "question": "Que désigne l’expression « asbab an-nuzul » ?",
+      "options": [
+        "Les circonstances de révélation des versets",
+        "Les règles de purification",
+        "Les pèlerinages du Prophète",
+        "Les marges du mushaf imprimé"
+      ],
+      "answer": 0,
+      "explanation": "Les savants étudient l’événement ou la question qui a motivé la révélation d’un verset.",
+      "source": "At-Tabari, Tafsir ; sciences coraniques",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "أسباب النزول",
+          "translit": "asbāb an-nuzūl",
+          "fr": "les causes de la révélation"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-08",
+      "level": "junior",
+      "question": "Quel est le plus long verset du Coran ?",
+      "options": [
+        "Le verset de la dette (2:282)",
+        "Le verset de la chaîne (3:92)",
+        "Le verset du trône (2:255)",
+        "Le verset de la lumière (24:35)"
+      ],
+      "answer": 0,
+      "explanation": "Le verset 282 d’Al-Baqara, sur l’écriture des dettes, est le plus long du mushaf.",
+      "source": "Coran 2:282 ; convention du mushaf",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "آية الدَّين",
+          "translit": "āyat ad-dayn",
+          "fr": "le verset de la dette"
+        }
+      ]
+    },
+    {
+      "id": "COR-J-09",
+      "level": "junior",
+      "question": "Comment appelle-t-on celui qui a mémorisé tout le Coran ?",
+      "options": [
+        "Un hafiz",
+        "Un murid",
+        "Un talib",
+        "Un muhaddith"
+      ],
+      "answer": 0,
+      "explanation": "« Hafiz » signifie « le préservateur » : celui qui retient le Coran par cœur.",
+      "source": "Terminologie de la transmission coranique",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "حافظ",
+          "translit": "ḥāfiẓ",
+          "fr": "gardien du Coran mémorisé"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-07",
+      "level": "adulte",
+      "question": "Quelle bataille, où de nombreux récitateurs du Coran périrent, poussa Abu Bakr à faire compiler le mushaf ?",
+      "options": [
+        "La bataille d’Al-Yamama",
+        "La bataille de Badr",
+        "La bataille du Yarmuk",
+        "La bataille de Hunayn"
+      ],
+      "answer": 0,
+      "explanation": "Après Al-Yamama (12 AH), Zayd ibn Thabit réunit les feuillets sur l’ordre d’Abu Bakr.",
+      "source": "Bukhari 4986",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "اليمامة",
+          "translit": "al-yamāma",
+          "fr": "bataille d’Al-Yamama, 12 AH"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-08",
+      "level": "adulte",
+      "question": "Dans le hadith d’Abu Sa‘id, la Fatiha est appelée « les sept souvent répétées ». Ce nom désigne :",
+      "options": [
+        "Les sept versets de la Fatiha",
+        "Les sept terres",
+        "Les sept prières du jour",
+        "Les sept muqatta’at du Coran"
+      ],
+      "answer": 0,
+      "explanation": "Le Prophète a appelé la Fatiha « les sept souvent répétées » et « la grande sourate ».",
+      "source": "Bukhari 4474",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "السبع المثاني",
+          "translit": "as-sab‘ al-mathānī",
+          "fr": "les sept souvent répétées"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-09",
+      "level": "adulte",
+      "question": "Selon le hadith, réciter les deux derniers versets d’Al-Baqara en une nuit :",
+      "options": [
+        "Suffit au fidèle cette nuit-là",
+        "Compte pour deux jeûnes",
+        "Remplace le voyage à La Mecque",
+        "Remplace la prière de la nuit"
+      ],
+      "answer": 0,
+      "explanation": "« Quiconque récite les deux derniers versets d’Al-Baqara en une nuit, cela lui suffit. »",
+      "source": "Bukhari 5009",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "خاتمة البقرة",
+          "translit": "khātimat al-baqara",
+          "fr": "la fin de la sourate Al-Baqara"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-10",
+      "level": "adulte",
+      "question": "Quelles villes ont reçu les copies du mushaf standardisé par ‘Uthman ?",
+      "options": [
+        "La Mecque, Kufa, Basra et Damas",
+        "Tlemcen, Fès et Tombouctou",
+        "Cordoue, Kairouan et Le Caire",
+        "Cordoue, Fès et Tombouctou"
+      ],
+      "answer": 0,
+      "explanation": "La commission de ‘Uthman envoya des copies authentiques aux grandes villes de l’empire.",
+      "source": "At-Tabari, Tarikh ; Ibn Abi Dawud, al-Masahif",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "المصحف",
+          "translit": "al-muṣḥaf",
+          "fr": "le codex du Coran"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-11",
+      "level": "adulte",
+      "question": "Comment appelle-t-on les deux sourates qui commencent par « Dis : je cherche la protection » ?",
+      "options": [
+        "Les mu‘awwidhatayn",
+        "Les muqatta‘at",
+        "Les mufassal",
+        "Les sourates des prophètes"
+      ],
+      "answer": 0,
+      "explanation": "Al-Falaq et An-Nas, « les deux protectrices », sont récitées pour demander la protection d’Allah.",
+      "source": "Bukhari 5017 ; Tirmidhi 3575",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "المعوذتان",
+          "translit": "al-mu‘awwidhatān",
+          "fr": "les deux sourates de protection"
+        }
+      ]
+    },
+    {
+      "id": "COR-A-12",
+      "level": "adulte",
+      "question": "À quel compagnon le Prophète a-t-il dit « embellissez le Coran avec vos voix » ?",
+      "options": [
+        "Abu Musa al-Ash‘ari",
+        "‘Amr ibn al-‘As",
+        "Zayd ibn Thabit",
+        "À ‘Abdullah ibn Mas‘ud"
+      ],
+      "answer": 0,
+      "explanation": "Abu Musa possédait une belle voix ; le Prophète l’a écouté reciter et l’a encouragé.",
+      "source": "Bukhari 5023-5024",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "تجويد",
+          "translit": "tajwīd",
+          "fr": "l’art de bien réciter"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-05",
+      "level": "etudiant",
+      "question": "Sur quels supports Zayd ibn Thabit a-t-il d’abord réuni les feuillets du Coran ?",
+      "options": [
+        "Des nervures de palmes et des pierres plates",
+        "Du papier importé de Chine",
+        "Des tablettes d’argile séchée",
+        "Des papyrus d’Égypte"
+      ],
+      "answer": 0,
+      "explanation": "« Je me suis mis à chercher le Coran auprès des nervures de palmes, des pierres plates… »",
+      "source": "Bukhari 4986",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "لكف ولقف",
+          "translit": "likāf wa liqāf",
+          "fr": "nervures et pierres plates"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-06",
+      "level": "etudiant",
+      "question": "Quelle plainte a déclenché la standardisation du mushaf par ‘Uthman ?",
+      "options": [
+        "Les divergences de récitation entre les troupes d’Arménie et d’Azerbaïdjan",
+        "Le manque de papier à Médine",
+        "La demande du gouverneur du Yémen",
+        "La destruction d’exemplaires défectueux"
+      ],
+      "answer": 0,
+      "explanation": "Hudhayfa signala des désaccords de récitation ; ‘Uthman commanda un unique mushaf officiel.",
+      "source": "Bukhari 4987",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "القراءات",
+          "translit": "al-qirā’āt",
+          "fr": "les lectures coraniques"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-07",
+      "level": "etudiant",
+      "question": "Le nombre de versets de prostération (sajda) dans le mushaf :",
+      "options": [
+        "Est compté différemment selon les écoles et les mushaf (14 ou 15)",
+        "Est exactement 9 pour tous",
+        "A été fixé par la Fatiha",
+        "N’existe pas dans le mushaf"
+      ],
+      "answer": 0,
+      "explanation": "Les savants comptent 14 ou 15 prostérations selon le mushaf suivi ; la pratique varie honnêtement.",
+      "source": "Manuels du fiqh de la récitation ; divergences documentées",
+      "badge": "discute",
+      "deep": "Le fiqh de la prostération récapitulative compte généralement 14 lieux (15 avec la sourate 22). Les mushaf imprimés indiquent eux-mêmes leur convention. Le jeu présente ce point comme variable : suivre le mushaf local est la voie la plus sereine, sans trancher entre les usages.",
+      "terms": [
+        {
+          "ar": "سجدة التلاوة",
+          "translit": "sajdat at-tilāwa",
+          "fr": "prostération de la récitation"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-08",
+      "level": "etudiant",
+      "question": "Selon le hadith d’Abu Umama, qu’apporte le Coran le Jour du Jugement ?",
+      "options": [
+        "Il intercède pour ses compagnons",
+        "Il se tait devant les anges",
+        "Il demande un juge humain",
+        "Il demande pardon pour eux"
+      ],
+      "answer": 0,
+      "explanation": "« Lisez le Coran : il viendra au Jour du Jugement intercéder pour ses compagnons. »",
+      "source": "Muslim 804",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "شفاعة",
+          "translit": "shafā‘a",
+          "fr": "intercession"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-10",
+      "level": "etudiant",
+      "question": "Le hadith des « sept lettres » (sab‘at ahruf) du Coran :",
+      "options": [
+        "Est établi, mais son sens exact a été discuté pendant des siècles",
+        "Est un texte faible inventé au IXe siècle",
+        "Signifie sept livres différents",
+        "Est cité une seule fois et rejeté"
+      ],
+      "answer": 0,
+      "explanation": "Le hadith est sahih ; les savants ont débattu de son interprétation, majoritairement les dialectes.",
+      "source": "Tirmidhi 2944 ; débat documenté en sciences coraniques",
+      "badge": "discute",
+      "deep": "« Le Coran a été révélé selon sept lettres » (Tirmidhi 2944, sahih). Le sens de « ahruf » a généré des dizaines d’interprétations : dialectes tribaux, lectures variées, catégories de sens. La majorité des spécialistes penche pour des différences de prononciation autorisées. Le jeu expose le débat sans l’arbitrer, fidèle à sa charte.",
+      "terms": [
+        {
+          "ar": "الأحرف السبعة",
+          "translit": "al-aḥruf as-sab‘a",
+          "fr": "les sept lettres du Coran"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-11",
+      "level": "etudiant",
+      "question": "Comment appelle-t-on la science qui étudie les versets abrogeants et abrogés ?",
+      "options": [
+        "An-nasikh wa-l-mansukh",
+        "Al-makki wa-l-madani",
+        "Al-muhkam wa-l-mutashabih",
+        "Al-juz’ wa-l-hizb"
+      ],
+      "answer": 0,
+      "explanation": "Cette branche du tafsir identifie les versets qui précisent ou remplacent une règle antérieure.",
+      "source": "Terminologie des sciences coraniques (az-Zarkashi, al-Burhan)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الناسخ والمنسوخ",
+          "translit": "an-nāsikh wa-l-mansūkh",
+          "fr": "l’abrogeant et l’abrogé"
+        }
+      ]
+    },
+    {
+      "id": "COR-EU-12",
+      "level": "etudiant",
+      "question": "Combien de lectures canoniques (qirā’āt) les savants ont-ils codifiées, les sept premières complétées par trois autres ?",
+      "options": [
+        "Dix",
+        "Quinze",
+        "Trois",
+        "Vingt"
+      ],
+      "answer": 0,
+      "explanation": "Sept lectures canonisées par Ibn Mujahid (311 H), complétées de trois autres : les dix lectures.",
+      "source": "Az-Zarkashi, al-Burhan ; manuels de qira’āt",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "القراءات العشر",
+          "translit": "al-qirā’āt al-‘ashr",
+          "fr": "les dix lectures coraniques"
+        }
+      ]
+    },
+    {
+      "id": "SIR-E-01",
+      "level": "enfant",
+      "question": "Dans quelle ville est né le Prophète Muhammad ?",
+      "options": [
+        "À Médine",
+        "À La Mecque",
+        "À Ta'if"
+      ],
+      "answer": 1,
+      "explanation": "Muhammad (paix et salut sur lui) est né à La Mecque, vers l'an 570, dans la tribu des Quraysh.",
+      "source": "Sira — consensus des biographes",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-E-02",
+      "level": "enfant",
+      "question": "Comment les Mecquois surnommaient-ils Muhammad avant la révélation ?",
+      "options": [
+        "Al-Faruq",
+        "As-Siddiq",
+        "Al-Amin"
+      ],
+      "answer": 2,
+      "explanation": "Al-Amin, « le digne de confiance » : sa droiture était reconnue de tous avant même sa mission prophétique.",
+      "source": "Sira d'Ibn Ishaq — Al-Amin (traditions mecquoises)",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "الأمين",
+          "translit": "al-Amin",
+          "fr": "le digne de confiance"
+        }
+      ]
+    },
+    {
+      "id": "SIR-E-03",
+      "level": "enfant",
+      "question": "Qui était la première épouse du Prophète ?",
+      "options": [
+        "Aisha",
+        "Khadija",
+        "Hafsa"
+      ],
+      "answer": 1,
+      "explanation": "Khadija bint Khuwaylid, commerçante respectée, fut son épouse pendant 25 ans et la première croyante.",
+      "source": "Sira — consensus ; Bukhari (mérites de Khadija)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "خديجة",
+          "translit": "Khadija",
+          "fr": "première épouse du Prophète"
+        }
+      ]
+    },
+    {
+      "id": "SIR-E-04",
+      "level": "enfant",
+      "question": "Quel âge avait approximativement le Prophète au début de la révélation ?",
+      "options": [
+        "Environ 20 ans",
+        "Environ 40 ans",
+        "Environ 60 ans"
+      ],
+      "answer": 1,
+      "explanation": "Les siras rapportent que la révélation a commencé vers sa quarantième année, dans la grotte de Hira.",
+      "source": "Bukhari 3, Kitab al-Iman (hadith de Aisha) ; Sira d'Ibn Ishaq",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "SIR-E-05",
+      "level": "enfant",
+      "question": "Dans quelle ville le Prophète est-il décédé ?",
+      "options": [
+        "À La Mecque",
+        "À Médine",
+        "À Jérusalem"
+      ],
+      "answer": 1,
+      "explanation": "Il est décédé à Médine en 632 (an 11 de l'Hégire), dans l'appartement de son épouse Aisha (Bukhari, Muslim).",
+      "source": "Sira — consensus ; Bukhari, Fada'il al-Madina",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-J-01",
+      "level": "junior",
+      "question": "En quelle année a eu lieu l'Hégire vers Médine ?",
+      "options": [
+        "En 610",
+        "En 622",
+        "En 630",
+        "En 632"
+      ],
+      "answer": 1,
+      "explanation": "L'Hégire (622) marque le départ vers Médine et le début du calendrier musulman, dit hégirien.",
+      "source": "Sira — consensus ; calendrier hégirien (622)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-J-02",
+      "level": "junior",
+      "question": "Comment appelle-t-on la migration de La Mecque vers Médine ?",
+      "options": [
+        "Le hajj",
+        "L'Hégire",
+        "L'isra",
+        "Le tawaf"
+      ],
+      "answer": 1,
+      "explanation": "L'Hégire (hijra) signifie « migration » : elle sépare la période mecquoise de la période médinoise.",
+      "source": "Terminologie de la sira (Hégire)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "هجرة",
+          "translit": "hijra",
+          "fr": "migration"
+        }
+      ]
+    },
+    {
+      "id": "SIR-J-03",
+      "level": "junior",
+      "question": "Avec qui le Prophète s'est-il réfugié dans la grotte de Thawr ?",
+      "options": [
+        "Umar",
+        "Ali",
+        "Abu Bakr",
+        "Bilal"
+      ],
+      "answer": 2,
+      "explanation": "Ils s'y cachèrent trois jours ; le Coran appelle Abu Bakr « le second des deux » (9:40).",
+      "source": "Coran 9:40 ; sira",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-J-04",
+      "level": "junior",
+      "question": "Quelle fut la première grande bataille des musulmans ?",
+      "options": [
+        "Uhud",
+        "Badr",
+        "Khandaq",
+        "Hunayn"
+      ],
+      "answer": 1,
+      "explanation": "Badr (624, an 2 H) : une petite communauté médinoise y remporte une victoire décisive (Coran 3:123).",
+      "source": "Coran 3:123 ; sira (17 Ramadan, 2 H)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-J-05",
+      "level": "junior",
+      "question": "Quel ange annonce à Maryam la naissance de Isa ?",
+      "options": [
+        "Jibril",
+        "Mikail",
+        "Malik",
+        "Azra'il"
+      ],
+      "answer": 0,
+      "explanation": "Jibril apparaît à Maryam sous forme humaine pour lui annoncer un fils pur (Coran 19:17-21).",
+      "source": "Coran 19:17-21",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "مريم",
+          "translit": "Maryam",
+          "fr": "Marie, mère de Jésus"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-01",
+      "level": "adulte",
+      "question": "Combien d'années a duré la révélation coranique ?",
+      "options": [
+        "Environ 10 ans",
+        "Environ 23 ans",
+        "Environ 40 ans",
+        "Environ 30 ans"
+      ],
+      "answer": 1,
+      "explanation": "Environ 23 ans : 13 ans à La Mecque puis 10 ans à Médine, jusqu'à la mort du Prophète.",
+      "source": "Chronologie de la sira — consensus (610-632)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-A-02",
+      "level": "adulte",
+      "question": "Qui a allaité le Prophète durant sa petite enfance, selon la tradition ?",
+      "options": [
+        "Halima as-Sa'diya",
+        "Fatima bint Asad",
+        "Amina bint Wahb",
+        "Baraka (Umm Ayman)"
+      ],
+      "answer": 0,
+      "explanation": "Les siras rapportent que Halima, nourrice bédouine de la tribu de Sa'd, l'a allaité parmi les nomades.",
+      "source": "Sira d'Ibn Ishaq (Ibn Hicham) — Halima as-Sa'diyya",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "حليمة السعدية",
+          "translit": "Halima as-Sa'diya",
+          "fr": "nourrice du Prophète"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-03",
+      "level": "adulte",
+      "question": "Lors de quelle bataille le Prophète fut-il blessé et Hamza martyrisé ?",
+      "options": [
+        "À Uhud",
+        "À Khaybar",
+        "À Hunayn",
+        "À Tabuk"
+      ],
+      "answer": 0,
+      "explanation": "Uhud (625, an 3 H) : 70 compagnons y tombent, dont l'oncle du Prophète, Hamza (rapporté par Bukhari).",
+      "source": "Bukhari, Kitab al-Maghazi (Uhud) ; consensus de la sira",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-A-04",
+      "level": "adulte",
+      "question": "Quel traité a été signé avec les Quraysh avant la conquête de La Mecque ?",
+      "options": [
+        "Le traité d'Aqaba",
+        "Le traité de Hudaybiyya",
+        "Le pacte des Ansar",
+        "L'accord de Khaybar"
+      ],
+      "answer": 1,
+      "explanation": "Hudaybiyya (628) : une trêve de dix ans qui permit une expansion pacifique du message (rapporté par Bukhari).",
+      "source": "Bukhari, Kitab al-Maghazi (Hudaybiyya, 6 H) ; sira",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الحديبية",
+          "translit": "al-Hudaybiyya",
+          "fr": "site du traité de 628"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-05",
+      "level": "adulte",
+      "question": "Comment appelle-t-on le voyage nocturne du Prophète vers Jérusalem ?",
+      "options": [
+        "Al-Mi'raj",
+        "Al-Isra",
+        "Al-Hijra",
+        "Al-Mab'ath"
+      ],
+      "answer": 1,
+      "explanation": "Al-Isra (Coran 17:1) va de La Mecque à Jérusalem ; al-Mi'raj désigne ensuite l'ascension vers les cieux.",
+      "source": "Coran 17:1 ; Bukhari 349 ; Muslim 162",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الإسراء",
+          "translit": "al-Isra",
+          "fr": "le voyage nocturne"
+        },
+        {
+          "ar": "المعراج",
+          "translit": "al-Mi'raj",
+          "fr": "l'ascension"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-06",
+      "level": "adulte",
+      "question": "Comment appelle-t-on le dernier pèlerinage du Prophète, en 632 ?",
+      "options": [
+        "Le pèlerinage d'adieu",
+        "La 'umra de Hudaybiyya",
+        "Le hajj de Badr",
+        "La 'umra al-qada"
+      ],
+      "answer": 0,
+      "explanation": "Hajjat al-Wada' : lors du sermon d'adieu (rapporté par Muslim), il récapitula droits et devoirs devant des dizaines de milliers de pèlerins.",
+      "source": "Muslim 1218 — pèlerinage d'adieu (632)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "حجة الوداع",
+          "translit": "Hajjat al-Wada'",
+          "fr": "pèlerinage d'adieu"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-01",
+      "level": "etudiant",
+      "question": "Quel oncle du Prophète l'a protégé à La Mecque jusqu'à sa mort en 619 ?",
+      "options": [
+        "Abbas",
+        "Abu Talib",
+        "Hamza",
+        "Abu Lahab"
+      ],
+      "answer": 1,
+      "explanation": "Abu Talib a toujours protégé son neveu sans se convertir publiquement ; son décès affaiblit la position des musulmans mecquois.",
+      "source": "Sira d'Ibn Ishaq — Abu Talib (mort en 619)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-EU-02",
+      "level": "etudiant",
+      "question": "Quel compagnon fut envoyé enseigner l'islam à Médine avant l'Hégire ?",
+      "options": [
+        "Mus'ab ibn Umayr",
+        "Bilal ibn Rabah",
+        "Zayd ibn Haritha",
+        "Ja'far ibn Abi Talib"
+      ],
+      "answer": 0,
+      "explanation": "Mus'ab, premier « ambassadeur » de l'islam, prépara Médine : à son départ, des clans entiers avaient embrassé la foi.",
+      "source": "Sira d'Ibn Ishaq — Mus'ab envoyé à Médine avant l'Hégire",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "SIR-EU-03",
+      "level": "etudiant",
+      "question": "Aisha, épouse du Prophète, était la fille de quel compagnon ?",
+      "options": [
+        "Umar",
+        "Abu Bakr",
+        "Uthman",
+        "Ali"
+      ],
+      "answer": 1,
+      "explanation": "Aisha bint Abu Bakr devint l'une des plus grandes savantes de l'islam naissant ; ses jugements font autorité.",
+      "source": "Sira — consensus (Aisha, fille d'Abu Bakr)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-EU-04",
+      "level": "etudiant",
+      "question": "Combien de fils du Prophète ont atteint l'âge adulte ?",
+      "options": [
+        "Deux",
+        "Un",
+        "Aucun",
+        "Trois"
+      ],
+      "answer": 2,
+      "explanation": "Al-Qasim, Abd Allah et Ibrahim moururent tous en bas âge ; le Prophète n'a pas laissé de fils survivant.",
+      "source": "Biographies classiques — consensus (Qasim, Abdallah, Ibrahim décédés enfants)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "SIR-E-07",
+      "level": "enfant",
+      "question": "Quels deux grands compagnons étaient gendres du Prophète ?",
+      "options": [
+        "‘Uthman et ‘Ali",
+        "Abu Bakr et ‘Umar",
+        "Bilal et Khabbab"
+      ],
+      "answer": 0,
+      "explanation": "‘Uthman a épousé Ruqayya puis Umm Kulthum ; ‘Ali a épousé Fatima.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الصهر",
+          "translit": "ṣihr",
+          "fr": "alliance par mariage"
+        }
+      ]
+    },
+    {
+      "id": "SIR-J-06",
+      "level": "junior",
+      "question": "Combien d’hommes ont prêté le second serment d’allégeance de ‘Aqaba, avant l’Hégire ?",
+      "options": [
+        "73 hommes avec 2 femmes",
+        "12 hommes seuls",
+        "40 hommes sans femmes",
+        "5 hommes sans femmes"
+      ],
+      "answer": 0,
+      "explanation": "73 hommes et 2 femmes de Yathrib s’engagèrent à protéger le Prophète, l’année précédant l’Hégire.",
+      "source": "Ibn Hisham, As-Sira an-Nabawiyya",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "بيعة العقبة",
+          "translit": "bay‘at al-‘aqaba",
+          "fr": "le serment de ‘Aqaba"
+        }
+      ]
+    },
+    {
+      "id": "SIR-J-07",
+      "level": "junior",
+      "question": "Avant d’être appelée Médina, la ville de Yathrib portait un autre usage : comment la Coran l’appelle-t-il aussi ?",
+      "options": [
+        "« Tabba » et « Yathrib »",
+        "« Salam » et « Thawr »",
+        "« Marwa » et « Safa »",
+        "« Badr » et « Hunayn »"
+      ],
+      "answer": 0,
+      "explanation": "Le verset 33:13 mentionne « Yathrib » ; « at-Tabba » est un ancien nom cité par les biographes.",
+      "source": "Coran 33:13 ; Ibn Hisham, As-Sira",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "يثرب",
+          "translit": "yathrib",
+          "fr": "ancien nom de Médine"
+        }
+      ]
+    },
+    {
+      "id": "SIR-J-08",
+      "level": "junior",
+      "question": "En quelle année hégirienne la bataille du Fossé (al-Khandaq) a-t-elle eu lieu ?",
+      "options": [
+        "L’an 5",
+        "L’an 2",
+        "L’an 9",
+        "L’an 8"
+      ],
+      "answer": 0,
+      "explanation": "La bataille du Fossé eut lieu en 5 AH, défense de Médine contre la coalition des Quraysh.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الخندق",
+          "translit": "al-khandaq",
+          "fr": "la bataille du Fossé"
+        }
+      ]
+    },
+    {
+      "id": "SIR-J-09",
+      "level": "junior",
+      "question": "Combien d’années le Prophète a-t-il prêché à La Mecque avant l’Hégire ?",
+      "options": [
+        "13 ans",
+        "3 ans",
+        "23 ans",
+        "10 ans"
+      ],
+      "answer": 0,
+      "explanation": "De la première révélation (610) à l’Hégire (622), la prédication mecquoise dura 13 ans.",
+      "source": "At-Tabari, Tarikh ; chronologie établie de la sira",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الفتوة المكية",
+          "translit": "al-fitra al-makkiyya",
+          "fr": "la période mecquoise"
+        }
+      ]
+    },
+    {
+      "id": "SIR-J-10",
+      "level": "junior",
+      "question": "Quel est le nom du puits-lieu où fut signé le traité de Hudaybiyya ?",
+      "options": [
+        "Hudaybiyya",
+        "Mina",
+        "Badar",
+        "Muzdalifa"
+      ],
+      "answer": 0,
+      "explanation": "Le traité fut signé à Hudaybiyya, sur la route du petit pèlerinage, en 6 AH.",
+      "source": "Ibn Hisham, As-Sira ; Muslim 1782",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الحدبية",
+          "translit": "al-ḥudaybiyya",
+          "fr": "le lieu du traité de 6 AH"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-07",
+      "level": "adulte",
+      "question": "En quelle année hégirienne le traité de Hudaybiyya fut-il signé ?",
+      "options": [
+        "En l’an 6",
+        "En l’an 9",
+        "En l’an 12",
+        "En l’an 4"
+      ],
+      "answer": 0,
+      "explanation": "Signé en 6 AH (628) lors du ‘umrat al-qada, il ouvrit une paix précieuse pour la prédication.",
+      "source": "Ibn Hisham, As-Sira ; Muslim 1782",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "صلح الحدبية",
+          "translit": "ṣulḥ al-ḥudaybiyya",
+          "fr": "le traité de Hudaybiyya"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-08",
+      "level": "adulte",
+      "question": "En quelle année hégirienne Khaybar fut-elle conquise ?",
+      "options": [
+        "En l’an 7",
+        "En l’an 3",
+        "En l’an 10",
+        "En l’an 5"
+      ],
+      "answer": 0,
+      "explanation": "Khaybar, refuge d’alliances hostiles, fut conquise en 7 AH après la paix de Hudaybiyya.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "خيبر",
+          "translit": "khaybar",
+          "fr": "l’oasis de Khaybar, 7 AH"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-09",
+      "level": "adulte",
+      "question": "Pourquoi la bataille de Mu’ta est-elle appelée « l’armée de la détresse » dans le hadith ?",
+      "options": [
+        "Trois généraux y tombèrent successivement",
+        "Elle eut lieu l’hiver sans eau",
+        "Elle fut annulée deux fois",
+        "Les généraux rentrèrent tous vivants"
+      ],
+      "answer": 0,
+      "explanation": "Zayd, Ja‘far puis ‘Abdullah ibn Rawaha tombèrent l’un après l’autre ; Khalid prit le commandement.",
+      "source": "Bukhari 4263",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "جيش المؤس",
+          "translit": "jaysh al-mu’āsa",
+          "fr": "l’armée de la détresse, Mu’ta 8 AH"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-10",
+      "level": "adulte",
+      "question": "La conquête de La Mecque eut lieu en l’an 8 AH, pendant quel mois lunaire ?",
+      "options": [
+        "Ramadan",
+        "Muharram",
+        "Rajab",
+        "Dhul-hijja"
+      ],
+      "answer": 0,
+      "explanation": "La conquête pacifique de La Mecque eut lieu en Ramadan 8 AH (630), sans grande effusion.",
+      "source": "Ibn Hisham, As-Sira ; Bukhari 4280",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "فتح مكة",
+          "translit": "fatḥ makka",
+          "fr": "la conquête de La Mecque"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-11",
+      "level": "adulte",
+      "question": "Combien de fils le Prophète a-t-il eus au total ?",
+      "options": [
+        "Trois : al-Qasim, ‘Abdullah et Ibrahim",
+        "Deux : Ibrahim et ‘Ali",
+        "Un seul : al-Qasim",
+        "Cinq : tous majeurs"
+      ],
+      "answer": 0,
+      "explanation": "Al-Qasim, ‘Abdullah et Ibrahim moururent tous en bas âge ; les filles atteignirent l’âge adulte.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "القاسم",
+          "translit": "al-qāsim",
+          "fr": "premier fils du Prophète"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-12",
+      "level": "adulte",
+      "question": "Pourquoi l’an 10 de la prophétie est-il appelé « ‘am al-huzn », l’année de la tristesse ?",
+      "options": [
+        "Khadija et Abu Talib y moururent",
+        "Une famine frappa La Mecque",
+        "Le Prophète fut exilé à Ta’if",
+        "Une éclipse marqua l’année"
+      ],
+      "answer": 0,
+      "explanation": "La mort de Khadija, son épouse, et d’Abu Talib, son protecteur, marqua cette année douloureuse.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "عام الحزن",
+          "translit": "‘ām al-ḥuzn",
+          "fr": "l’année de la tristesse"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-13",
+      "level": "adulte",
+      "question": "Quelle bataille, citée au verset 9:25, suivit immédiatement la conquête de La Mecque ?",
+      "options": [
+        "Hunayn",
+        "Mu’ta",
+        "Tabuk",
+        "Khaybar"
+      ],
+      "answer": 0,
+      "explanation": "« Il vous a aidé le jour de Hunayn… » — Hunayn eut lieu en Shawwal 8 AH.",
+      "source": "Coran 9:25 ; Ibn Hisham, As-Sira",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "حنين",
+          "translit": "ḥunayn",
+          "fr": "bataille de Hunayn, 8 AH"
+        }
+      ]
+    },
+    {
+      "id": "SIR-A-14",
+      "level": "adulte",
+      "question": "Que pose la « charte de Médine » (sahifa) selon la sira ?",
+      "options": [
+        "Une alliance de défense mutuelle entre les tribus de Médine",
+        "Un impôt unique sur les caravanes",
+        "Un traité avec la Perse",
+        "Un code fiscal pour les caravanes"
+      ],
+      "answer": 0,
+      "explanation": "Ce pacte unissait musulmans, juifs et autres tribus de Médine : défense commune et coexistence réglée.",
+      "source": "Ibn Hisham, As-Sira (recension d’Ibn Ishaq)",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "الصحيفة",
+          "translit": "aṣ-ṣaḥīfa",
+          "fr": "la charte de Médine"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-05",
+      "level": "etudiant",
+      "question": "À quel empereur le Prophète envoya-t-il une lettre que le hadith décrit en détail ?",
+      "options": [
+        "Héraclius, empereur de Byzance",
+        "Chosroès, empereur de Perse",
+        "Le Negus d’Abyssinie",
+        "Le roi de Oman"
+      ],
+      "answer": 0,
+      "explanation": "Le hadith d’‘Abdullah ibn ‘Abbas rapporte la rencontre du messager avec Héraclius.",
+      "source": "Bukhari 7 (lettre à Héraclius)",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الرسائل",
+          "translit": "ar-rasā’il",
+          "fr": "les lettres du Prophète aux rois"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-06",
+      "level": "etudiant",
+      "question": "Sous quel arbre eut lieu le serment dit « de Ridwan », bien avant Hudaybiyya ?",
+      "options": [
+        "Un acacia (samura)",
+        "Un palmier",
+        "Un figuier",
+        "Un grenadier"
+      ],
+      "answer": 0,
+      "explanation": "Musulmans prêtèrent allégeance sous un arbre ; le Coran parle du « serment sous l’arbre » (48:18).",
+      "source": "Bukhari 4152 ; Coran 48:18",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "بيعة الرضوان",
+          "translit": "bay‘at ar-riḍwān",
+          "fr": "le serment de Ridwan, 6 AH"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-07",
+      "level": "etudiant",
+      "question": "Quel verset donne le détail du serment prêté par les femmes croyantes ?",
+      "options": [
+        "Le verset 60:12 (as-sura al-Mumtahana)",
+        "Le verset 24:31",
+        "Le verset 9:71",
+        "Le verset 2:186"
+      ],
+      "answer": 0,
+      "explanation": "Le verset 60:12 énumère les engagements du serment féminin : association, vol, fornication…",
+      "source": "Coran 60:12",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "بيعة النساء",
+          "translit": "bay‘at an-nisā’",
+          "fr": "le serment des femmes"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-08",
+      "level": "etudiant",
+      "question": "Quelle sira est considérée comme la première compilation biographique, remaniée par Ibn Hisham ?",
+      "options": [
+        "Celle d’Ibn Ishaq",
+        "Celle d’al-Waqidi",
+        "Celle d’Ibn Sa‘d",
+        "Celle d’al-Tabari"
+      ],
+      "answer": 0,
+      "explanation": "Ibn Ishaq (mort en 768) rédigea la première grande sira ; Ibn Hisham la conserva remaniée.",
+      "source": "Ibn Hisham, As-Sira ; adh-Dhahabi, Tadhkirat al-Huffaz",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "السيرة النبوية",
+          "translit": "as-sīra an-nabawiyya",
+          "fr": "la biographie prophétique"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-09",
+      "level": "etudiant",
+      "question": "La date précise de naissance du Prophète :",
+      "options": [
+        "Est débattue : le 12 Rabi‘ al-awwal est majoritaire, d’autres dates existent",
+        "Est fixée unanimement au 1 Muharram",
+        "N’est jamais discutée par les savants",
+        "Est fixée par un hadith sahih de Bukhari"
+      ],
+      "answer": 0,
+      "explanation": "Les biographes citent surtout le 12 Rabi‘ al-awwal, mais aussi le 9 : les sources divergent.",
+      "source": "Ibn Ishaq ; Ibn Sa‘d, at-Tabaqat ; résumé d’Ibn Kathir, al-Bidaya wa-n-Nihaya",
+      "badge": "discute",
+      "deep": "Ibn Ishaq retient le lundi 12 Rabi‘ al-awwal de l’année de l’éléphant ; Ibn Sa‘d et d’autres biographes citent le 9 Rabi‘ al-awwal ou des dates en avril. Ibn Kathir consacre une étude comparative à cette divergence. Le jeu présente la date majoritaire comme tradition, non comme certitude historique absolue.",
+      "terms": [
+        {
+          "ar": "المولد النبوي",
+          "translit": "al-mawlid an-nabawī",
+          "fr": "la naissance du Prophète"
+        }
+      ]
+    },
+    {
+      "id": "SIR-EU-10",
+      "level": "etudiant",
+      "question": "De quelle ville l’expédition de Tabuk (9 AH) partit-elle ?",
+      "options": [
+        "Médine — Tabuk se situe aux confins du nord de l’Arabie",
+        "La Mecque",
+        "Ta’if",
+        "De La Mecque"
+      ],
+      "answer": 0,
+      "explanation": "L’expédition de Tabuk (9 AH) partit de Médine vers le nord ; le Prophète y encouragea la préparation.",
+      "source": "Ibn Hisham, As-Sira ; Coran 9:117-118",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "تبوك",
+          "translit": "tabūk",
+          "fr": "expédition de Tabuk, 9 AH"
+        }
+      ]
+    },
+    {
+      "id": "PIL-E-01",
+      "level": "enfant",
+      "question": "Combien de prières obligatoires y a-t-il chaque jour ?",
+      "options": [
+        "Trois",
+        "Cinq",
+        "Sept"
+      ],
+      "answer": 1,
+      "explanation": "Cinq prières ont été données au Prophète lors du Mi'raj, au lieu de cinquante (Bukhari, Muslim).",
+      "source": "Bukhari 349 ; Muslim 162 — Isra et Mi'raj",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "صلاة",
+          "translit": "salat",
+          "fr": "prière"
+        }
+      ]
+    },
+    {
+      "id": "PIL-E-02",
+      "level": "enfant",
+      "question": "Pendant quel mois les musulmans jeûnent-ils ?",
+      "options": [
+        "Sha'ban",
+        "Ramadan",
+        "Shawwal"
+      ],
+      "answer": 1,
+      "explanation": "Ramadan est le mois où le Coran a commencé à descendre ; c'est aussi le mois du jeûne prescrit.",
+      "source": "Coran 2:185",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "رمضان",
+          "translit": "Ramadan",
+          "fr": "mois du jeûne"
+        }
+      ]
+    },
+    {
+      "id": "PIL-E-03",
+      "level": "enfant",
+      "question": "Quel est le premier des cinq piliers de l'islam ?",
+      "options": [
+        "La shahada",
+        "La prière",
+        "Le jeûne"
+      ],
+      "answer": 0,
+      "explanation": "Bukhari 8 : l'islam repose sur cinq actes — le premier est la shahada, l'attestation de foi.",
+      "source": "Bukhari 8 ; Muslim 16 — hadith d'Ibn Umar",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الشهادة",
+          "translit": "shahāda",
+          "fr": "attestation de foi"
+        }
+      ]
+    },
+    {
+      "id": "PIL-E-04",
+      "level": "enfant",
+      "question": "Vers quelle ville se tournent les musulmans pour prier ?",
+      "options": [
+        "Vers Médine",
+        "Vers La Mecque",
+        "Vers Jérusalem"
+      ],
+      "answer": 1,
+      "explanation": "La qibla est la Kaaba, à La Mecque ; le Coran a fixé cette direction dans la sourate 2 (verset 144).",
+      "source": "Coran 2:144",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "قبلة",
+          "translit": "qibla",
+          "fr": "direction de prière"
+        }
+      ]
+    },
+    {
+      "id": "PIL-E-05",
+      "level": "enfant",
+      "question": "Comment s'appelle l'aumône obligatoire annuelle ?",
+      "options": [
+        "Le riba",
+        "La zakat",
+        "La sadaqa"
+      ],
+      "answer": 1,
+      "explanation": "La zakat purifie les biens : c'est le troisième pilier de l'islam, distincte de la sadaqa volontaire.",
+      "source": "Coran 2:177 ; Bukhari 8 (cinquième pilier)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "زكاة",
+          "translit": "zakat",
+          "fr": "aumône purificatrice"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-01",
+      "level": "junior",
+      "question": "Ramadan est le combienième mois du calendrier hégirien ?",
+      "options": [
+        "Le 9e",
+        "Le 12e",
+        "Le 7e",
+        "Le 10e"
+      ],
+      "answer": 0,
+      "explanation": "Ramadan est le neuvième mois lunaire ; il suit Sha'ban et précède Shawwal.",
+      "source": "Muslim 1679 (les douze mois) ; calendrier hégirien — Ramadan 9e mois",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "PIL-J-02",
+      "level": "junior",
+      "question": "Combien de jours dure le jeûne du Ramadan ?",
+      "options": [
+        "29 ou 30 jours",
+        "40 jours",
+        "21 jours",
+        "35 jours"
+      ],
+      "answer": 0,
+      "explanation": "Un mois lunaire dure 29 ou 30 jours ; le jeûne s'étend de l'aube (fajr) au coucher du soleil.",
+      "source": "Coran 2:185 ; 2:189 — 29 ou 30 jours",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "PIL-J-03",
+      "level": "junior",
+      "question": "Comment s'appelle la prière du vendredi midi ?",
+      "options": [
+        "Al-Jumu'a",
+        "Al-Fajr",
+        "Al-'Isha",
+        "Al-'Asr"
+      ],
+      "answer": 0,
+      "explanation": "Al-Jumu'a (« le rassemblement ») : le Coran invite à répondre à l'appel du vendredi (62:9).",
+      "source": "Coran 62:9",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الجمعة",
+          "translit": "al-jumu'a",
+          "fr": "le vendredi"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-04",
+      "level": "junior",
+      "question": "Quelle est la shahada, déclaration de foi musulmane ?",
+      "options": [
+        "« Il n'y a de divinité qu'Allah et Muhammad est son Messager »",
+        "« Allah est le plus grand »",
+        "« La louange appartient à Allah »",
+        "« Allah est le Très-Miséricordieux »"
+      ],
+      "answer": 0,
+      "explanation": "La shahada est le premier pilier : témoigner de l'unicité d'Allah et de la messagerie de Muhammad.",
+      "source": "Hadith de Jibril — Bukhari 50 ; Muslim 8",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الشهادة",
+          "translit": "ash-shahada",
+          "fr": "témoignage de foi"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-05",
+      "level": "junior",
+      "question": "Combien de tours (tawaf) fait-on autour de la Kaaba lors du hajj ?",
+      "options": [
+        "Trois",
+        "Sept",
+        "Dix",
+        "Cinq"
+      ],
+      "answer": 1,
+      "explanation": "Sept circonvolutions autour de la Kaaba, commencées à la pierre noire : c'est le tawaf d'arrivée.",
+      "source": "Bukhari et Muslim — hajj du Prophète (tawaf, 7 tours)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "طواف",
+          "translit": "tawaf",
+          "fr": "circonvolution"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-01",
+      "level": "adulte",
+      "question": "Quel taux usuel s'applique à la zakat sur l'argent épargné un an lunaire ?",
+      "options": [
+        "5 %",
+        "2,5 %",
+        "10 %",
+        "1 %"
+      ],
+      "answer": 1,
+      "explanation": "Pour les monnaies, l'or et l'argent : 2,5 % (un quarantième) après un an lunaire ; d'autres biens ont des règles propres.",
+      "source": "Bukhari 1395 (instructions de zakat) ; consensus des écoles — 2,5 %",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "مال",
+          "translit": "al-mal",
+          "fr": "biens, capital"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-02",
+      "level": "adulte",
+      "question": "Quel jour du mois de Dhul-Hijja correspond à la station à Arafat ?",
+      "options": [
+        "Le 10e",
+        "Le 9e",
+        "Le 27e",
+        "Le 8e"
+      ],
+      "answer": 1,
+      "explanation": "Le 9 Dhul-Hijja, les pèlerins stationnent à Arafat ; une tradition rapporte : « le hajj, c'est Arafat » (Tirmidhi — chaîne bonne).",
+      "source": "Tirmidhi (rapporté par Ibn Abbas — hasan)",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "عرفة",
+          "translit": "Arafat",
+          "fr": "plaine du rassemblement"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-03",
+      "level": "adulte",
+      "question": "Quelle fête marque la fin du Ramadan ?",
+      "options": [
+        "Eid al-Adha",
+        "Eid al-Fitr",
+        "Achoura",
+        "Al-Qadr"
+      ],
+      "answer": 1,
+      "explanation": "Eid al-Fitr, « la fête de la rupture » : célébrée le 1er Shawwal, après l'annonce de la nouvelle lune.",
+      "source": "Coran 2:185 ; hadiths des deux fêtes (Bukhari, Muslim)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "عيد الفطر",
+          "translit": "Eid al-Fitr",
+          "fr": "fête de la rupture du jeûne"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-04",
+      "level": "adulte",
+      "question": "Comment s'appelle la grande ablution ?",
+      "options": [
+        "Le wudu",
+        "Le ghusl",
+        "Le tayammum",
+        "La niyya"
+      ],
+      "answer": 1,
+      "explanation": "Le ghusl lave tout le corps (Coran 5:6) ; le wudu est la petite ablution, le tayammum remplace l'eau.",
+      "source": "Coran 5:6 ; terminologie unanime du fiqh (ghusl)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "غسل",
+          "translit": "ghusl",
+          "fr": "grande ablution"
+        },
+        {
+          "ar": "وضوء",
+          "translit": "wudu",
+          "fr": "petites ablutions"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-05",
+      "level": "adulte",
+      "question": "Lequel de ces actes rompt le jeûne du Ramadan, selon le consensus ?",
+      "options": [
+        "Se rincer la bouche",
+        "Sentir un plat",
+        "Manger volontairement en journée",
+        "Avaler sa salive"
+      ],
+      "answer": 2,
+      "explanation": "Manger ou boire délibérément en journée rompt le jeûne ; rincer la bouche ou humer une odeur ne le rompt pas.",
+      "source": "Coran 2:187 ; consensus des écoles",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "PIL-A-06",
+      "level": "adulte",
+      "question": "Dans quelle sourate le jeûne du Ramadan est-il prescrit ?",
+      "options": [
+        "An-Nisa",
+        "Al-Baqara",
+        "Al-Ma'ida",
+        "Yunus"
+      ],
+      "answer": 1,
+      "explanation": "Coran 2:183-185 (Al-Baqara) : « Ô vous qui croyez, le jeûne vous est prescrit… »",
+      "source": "Coran 2:183-185 (verset 185 : prescription du jeûne)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "PIL-EU-01",
+      "level": "etudiant",
+      "question": "Le hadith « l'islam repose sur cinq choses » est jugé authentique par :",
+      "options": [
+        "Bukhari et Muslim",
+        "Muslim et Tirmidhi",
+        "Abu Dawud et an-Nasa'i",
+        "Ibn Majah et Tirmidhi"
+      ],
+      "answer": 0,
+      "explanation": "Ce hadith d'ibn Umar figure dans les deux Sahih ; il fixe la liste canonique des cinq piliers.",
+      "source": "Bukhari 8 ; Muslim 16 — rapporté par Ibn Umar",
+      "badge": "sahih",
+      "terms": []
+    },
+    {
+      "id": "PIL-EU-02",
+      "level": "etudiant",
+      "question": "Comment s'appelle la station entre Arafat et Mina, où l'on passe la nuit ?",
+      "options": [
+        "Muzdalifa",
+        "Safa",
+        "Marwa",
+        "Jamarat"
+      ],
+      "answer": 0,
+      "explanation": "Après Arafat, les pèlerins passent la nuit à Muzdalifa, recueillent des cailloux puis se rendent à Mina.",
+      "source": "Bukhari et Muslim — hajj du Prophète (nuit à Muzdalifa)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "PIL-EU-03",
+      "level": "etudiant",
+      "question": "La zakat se distingue de la sadaqa car elle est :",
+      "options": [
+        "Toujours donnée à Ramadan",
+        "Facultative et symbolique",
+        "Obligatoire et codifiée",
+        "Donnée uniquement en argent"
+      ],
+      "answer": 2,
+      "explanation": "La zakat a un seuil (nisab), un taux et des bénéficiaires définis par le Coran (9:60) ; la sadaqa est libre.",
+      "source": "Coran 9:60 (bénéficiaires) ; terminologie du fiqh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "نصاب",
+          "translit": "nisab",
+          "fr": "seuil déclenchant la zakat"
+        }
+      ]
+    },
+    {
+      "id": "PIL-EU-04",
+      "level": "etudiant",
+      "question": "Que dit le Coran 2:183 sur l'ancienneté du jeûne ?",
+      "options": [
+        "Qu'il est une innovation médinoise",
+        "Qu'il était déjà prescrit aux communautés précédentes",
+        "Qu'il ne concerne que les pèlerins",
+        "Qu'il ne s'adresse qu'aux Arabes"
+      ],
+      "answer": 1,
+      "explanation": "« …comme il a été prescrit à ceux qui vous ont précédés » : le jeûne relie les communautés prophétiques entre elles.",
+      "source": "Coran 2:183-184 (« comme il fut prescrit pour ceux d'avant vous »)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "PIL-E-06",
+      "level": "enfant",
+      "question": "Comment purifie-t-on son corps avant la prière ?",
+      "options": [
+        "Avec les ablutions (wudu)",
+        "En changeant de vêtements",
+        "En se parfumant"
+      ],
+      "answer": 0,
+      "explanation": "Le wudu, l’ablution à l’eau, prépare la prière : visage, mains, tête, pieds.",
+      "source": "Coran 5:6 ; Bukhari 159",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الوضوء",
+          "translit": "wuḍū’",
+          "fr": "les ablutions"
+        }
+      ]
+    },
+    {
+      "id": "PIL-E-07",
+      "level": "enfant",
+      "question": "Quelle sourate ouvre chaque prière ?",
+      "options": [
+        "La Fatiha",
+        "Yā-Sīn",
+        "Al-Mulk"
+      ],
+      "answer": 0,
+      "explanation": "« Il n’y a pas de prière sans l’ouverture du Livre » : la Fatiha est obligatoire à chaque raka.",
+      "source": "Bukhari 756",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الفاتحة",
+          "translit": "al-fātiḥa",
+          "fr": "la sourate d’ouverture"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-06",
+      "level": "junior",
+      "question": "Combien de rak‘a compte la prière du Maghrib ?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "Le Maghrib est la seule prière obligatoire à trois rak‘a, entre le coucher du soleil et la nuit.",
+      "source": "Pratique établie transmise de génération en génération",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "ركعة",
+          "translit": "rak‘a",
+          "fr": "cycle de prière"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-07",
+      "level": "junior",
+      "question": "Combien de rak‘a compte la prière de l’aube (al-fajr) ?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Le fajr se prie en deux rak‘a à voix haute, avant le lever du soleil.",
+      "source": "Pratique établie transmise de génération en génération",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الفجر",
+          "translit": "al-fajr",
+          "fr": "la prière de l’aube"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-08",
+      "level": "junior",
+      "question": "Que signifie le mot « witr » ?",
+      "options": [
+        "Impair",
+        "Silencieux",
+        "Long",
+        "Répété"
+      ],
+      "answer": 0,
+      "explanation": "Le witr est la prière « impaire » ; son nombre de rak‘a varie selon les écoles — le jeu n’arbitre pas.",
+      "source": "Terminologie ; manuels de fiqh des quatre écoles",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الوتر",
+          "translit": "al-witr",
+          "fr": "la prière impaire"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-09",
+      "level": "junior",
+      "question": "Entre quels deux lieux le pèlerin effectue-t-il le sa‘y ?",
+      "options": [
+        "Safa et Marwa",
+        "Mina et Muzdalifa",
+        "Arafat et Mina",
+        "Mina et Arafat"
+      ],
+      "answer": 0,
+      "explanation": "Sept allers-retours entre Safa et Marwa commémorent la quête d’eau d’Hajar.",
+      "source": "Coran 2:158 ; Bukhari 577",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "السعي",
+          "translit": "sa‘y",
+          "fr": "le parcours entre les deux collines"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-10",
+      "level": "junior",
+      "question": "Quel jour de Dhul-Hijja célèbre-t-on l‘Aïd al-adha ?",
+      "options": [
+        "Le 10e jour",
+        "Le 2e jour",
+        "Le 27e jour",
+        "Le 1er Dhul-Hijja"
+      ],
+      "answer": 0,
+      "explanation": "L‘Aïd al-adha tombe le 10 Dhul-Hijja, le lendemain de la station à Arafat.",
+      "source": "Pratique établie ; fiqh du pèlerinage",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "عيد الأضحى",
+          "translit": "‘īd al-aḍḥā",
+          "fr": "la fête du sacrifice"
+        }
+      ]
+    },
+    {
+      "id": "PIL-J-11",
+      "level": "junior",
+      "question": "Que désigne la « qibla » pour un musulman ?",
+      "options": [
+        "La direction de la prière, vers la Kaaba",
+        "Le livre de prières",
+        "Le tapis de prière",
+        "Le nom de la prière de l’après-midi"
+      ],
+      "answer": 0,
+      "explanation": "La qibla oriente la prière vers la Kaaba, unificatrice pour toute la communauté.",
+      "source": "Coran 2:144",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "قبلة",
+          "translit": "qibla",
+          "fr": "direction de prière"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-07",
+      "level": "adulte",
+      "question": "La racine du mot « zakat » évoque :",
+      "options": [
+        "La pureté et la croissance",
+        "La peur et le repentir",
+        "Le voyage et le retour",
+        "La patience et la gratitude"
+      ],
+      "answer": 0,
+      "explanation": "« Prélève une aumône sur leurs biens pour les purifier » : purifier le bien et le faire croître.",
+      "source": "Coran 9:103",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "زكاة",
+          "translit": "zakāt",
+          "fr": "aumône purificatrice"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-08",
+      "level": "adulte",
+      "question": "Pourquoi le pèlerin accélère-t-il le pas au cours du sa‘y, selon le hadith de Bukhari ?",
+      "options": [
+        "En souvenir de Hajar, pressée de chercher de l’eau",
+        "Pour finir plus vite le pèlerinage",
+        "Pour échapper à la chaleur",
+        "Un rite hérité d’Abraham seul"
+      ],
+      "answer": 0,
+      "explanation": "« L’allure pressée entre les deux poteaux, à cause de Hajar » — la tradition explicite le rite.",
+      "source": "Bukhari 577",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "هاجر",
+          "translit": "Hājar",
+          "fr": "Hajar, épouse d’Abraham"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-09",
+      "level": "adulte",
+      "question": "Combien de mois lunaires sont dits « sacrés » (hurm) dans le Coran ?",
+      "options": [
+        "Quatre",
+        "Deux",
+        "Sept",
+        "Six"
+      ],
+      "answer": 0,
+      "explanation": "Dhul-qi‘da, Dhul-hijja, Muharram et Rajab : « parmi eux quatre mois sacrés ».",
+      "source": "Coran 9:36",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الأشهر الحرم",
+          "translit": "al-ashhur al-ḥurum",
+          "fr": "les mois sacrés"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-10",
+      "level": "adulte",
+      "question": "Quel hadith hasan présente la supplication du jour de ‘Arafat comme la meilleure ?",
+      "options": [
+        "« La meilleure supplication est celle du jour de ‘Arafat »",
+        "« La meilleure supplication est celle de l’aube »",
+        "« La meilleure supplication est celle de la nuit »",
+        "« La meilleure supplication est celle de la mosquée »"
+      ],
+      "answer": 0,
+      "explanation": "Le jour de ‘Arafat concentre la supplication : la tradition en fait le moment le plus propice.",
+      "source": "Tirmidhi 3585 — hasan",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "يوم عرفة",
+          "translit": "yawm ‘arafa",
+          "fr": "le jour de ‘Arafat"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-11",
+      "level": "adulte",
+      "question": "Quel jour de la semaine le hadith de Muslim déclare-t-il le meilleur ?",
+      "options": [
+        "Le vendredi",
+        "Le lundi",
+        "Le jeudi",
+        "Le samedi"
+      ],
+      "answer": 0,
+      "explanation": "« Le meilleur jour où se lève le soleil est le vendredi » : jour d’assemblée et de prière.",
+      "source": "Muslim 856",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الجمعة",
+          "translit": "al-jum‘a",
+          "fr": "le vendredi, jour d’assemblée"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-12",
+      "level": "adulte",
+      "question": "Quand la zakat al-fitr doit-elle être versée pour être pleinement valable ?",
+      "options": [
+        "Avant la prière de l‘Aïd",
+        "Le lendemain de l‘Aïd",
+        "Au mois de Sha‘ban",
+        "La veille du jeûne"
+      ],
+      "answer": 0,
+      "explanation": "Versée avant la prière, elle est zakat acceptée ; après, elle devient simple aumône.",
+      "source": "Bukhari 1519 (Ibn ‘Abbas)",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "زكاة الفطر",
+          "translit": "zakāt al-fiṭr",
+          "fr": "l’aumône de fin de Ramadan"
+        }
+      ]
+    },
+    {
+      "id": "PIL-A-13",
+      "level": "adulte",
+      "question": "Quelle tradition explique le nom d’« Arafat » ?",
+      "options": [
+        "Adam et Ève s’y seraient reconnus",
+        "Un ruisseau nommé Ara y coulait",
+        "Le mont y fut arasé",
+        "Des pèlerins y perdaient leur route"
+      ],
+      "answer": 0,
+      "explanation": "Tradition de biographes : ils « se reconnaissent » là ; l’étymologie exacte reste discutée.",
+      "source": "At-Tabari, Tafsir de 2:198 ; récits traditionnels",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "عرفة",
+          "translit": "‘arafāt",
+          "fr": "la plaine de ‘Arafat"
+        }
+      ]
+    },
+    {
+      "id": "PIL-EU-05",
+      "level": "etudiant",
+      "question": "Combien de mois lunaire(s) la qibla resta orientée vers Jérusalem avant le changement vers la Kaaba ?",
+      "options": [
+        "16 à 17 mois",
+        "5 à 6 mois",
+        "40 mois",
+        "Moins d’un mois"
+      ],
+      "answer": 0,
+      "explanation": "« Nous avons vu le retour de ton visage vers le ciel… » : Bara’ rapporte 16 ou 17 mois.",
+      "source": "Bukhari 4486 (Bara’ ibn ‘Azib)",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "تغيير القبلة",
+          "translit": "taghyīr al-qibla",
+          "fr": "le changement de direction de prière"
+        }
+      ]
+    },
+    {
+      "id": "PIL-EU-06",
+      "level": "etudiant",
+      "question": "Combien de cailloux lance-t-on à Jamrat al-‘Aqaba le jour de l‘Aïd ?",
+      "options": [
+        "Sept",
+        "Trois",
+        "Douze",
+        "Dix"
+      ],
+      "answer": 0,
+      "explanation": "Sept cailloux à la grande jamra le jour du sacrifice, rituel établi de la pratique prophétique.",
+      "source": "Pratique prophétique établie ; manuels du hajj",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "رمي الجمار",
+          "translit": "ramy al-jimār",
+          "fr": "le lancer des cailloux"
+        }
+      ]
+    },
+    {
+      "id": "PIL-EU-07",
+      "level": "etudiant",
+      "question": "Que désigne l’« ihram » dans le vocabulaire du pèlerinage ?",
+      "options": [
+        "L’état de consécration du pèlerin",
+        "Le voile des femmes en prière",
+        "Le livre des invocations",
+        "Le vêtement de l’Aïd"
+      ],
+      "answer": 0,
+      "explanation": "L’ihram est l’état sacré : intentions, interdits et deux pièces blanches pour l’homme.",
+      "source": "Terminologie du hajj ; fiqh du pèlerinage",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "إحرام",
+          "translit": "iḥrām",
+          "fr": "consécration du pèlerin"
+        }
+      ]
+    },
+    {
+      "id": "PIL-EU-08",
+      "level": "etudiant",
+      "question": "Le nombre de pèlerins au pèlerinage d’adieu selon les récits :",
+      "options": [
+        "Varie selon les rapports : de 40 000 à plus de 114 000",
+        "Est fixé à 12 000 par consensus",
+        "N’a jamais été estimé",
+        "Est certifié par le recensement d’‘Umar"
+      ],
+      "answer": 0,
+      "explanation": "Les récits donnent des chiffres très divers ; la précision reste hors de portée.",
+      "source": "Rapports du pèlerinage d’adieu, 10 AH ; divergences documentées",
+      "badge": "discute",
+      "deep": "Les recueils rapportent « cent mille » ou « cent quatorze mille » pèlerins pour le pèlerinage d’adieu, tandis que d’autres rapports évoquent des chiffres bien inférieurs. Les comptages ne pouvaient être exhaustifs à l’époque. Le jeu retient l’ordre de grandeur (des dizaines de milliers) sans trancher entre les rapports concurrents.",
+      "terms": [
+        {
+          "ar": "حجة الوداع",
+          "translit": "ḥajjat al-wadā‘",
+          "fr": "le pèlerinage d’adieu"
+        }
+      ]
+    },
+    {
+      "id": "PIL-EU-09",
+      "level": "etudiant",
+      "question": "Selon le hadith, le premier acte sur lequel le serviteur sera interrogé le Jour du Jugement :",
+      "options": [
+        "La prière",
+        "La zakat",
+        "Le jeûne",
+        "Le jeûne de Ramadan"
+      ],
+      "answer": 0,
+      "explanation": "« La première chose sur laquelle le serviteur sera jugé est la prière : si elle est correcte, il réussit. »",
+      "source": "Tirmidhi 413 — hasan sahih",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "الصلاة الأولى",
+          "translit": "aṣ-ṣalāt al-ūlā",
+          "fr": "le premier compte rendu de la prière"
+        }
+      ]
+    },
+    {
+      "id": "HIS-E-01",
+      "level": "enfant",
+      "question": "Qui fut le premier calife après la mort du Prophète ?",
+      "options": [
+        "Ali",
+        "Umar",
+        "Abu Bakr"
+      ],
+      "answer": 2,
+      "explanation": "Abu Bakr fut choisi en 632 pour diriger la communauté : le califat des quatre premiers est dit « bien guidé ».",
+      "source": "At-Tabari, Tarikh ; consensus des biographes",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "خليفة",
+          "translit": "khalifa",
+          "fr": "calife, successeur"
+        }
+      ]
+    },
+    {
+      "id": "HIS-E-02",
+      "level": "enfant",
+      "question": "Quelle dynastie a régné depuis Damas entre 661 et 750 ?",
+      "options": [
+        "Les Abbassides",
+        "Les Omeyyades",
+        "Les Ottomans"
+      ],
+      "answer": 1,
+      "explanation": "Les Omeyyades, fondés par Mu'awiya, firent de Damas leur capitale et étendirent l'islam jusqu'en Espagne.",
+      "source": "Histoire — dynastie omeyyade, 661-750 (faits établis)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-E-03",
+      "level": "enfant",
+      "question": "Quelle capitale les Abbassides ont-ils fondée en 762 ?",
+      "options": [
+        "Le Caire",
+        "Damas",
+        "Baghdad"
+      ],
+      "answer": 2,
+      "explanation": "Baghdad, fondée par al-Mansur, devint la capitale du savoir : sciences, médecine et philosophie y rayonnèrent.",
+      "source": "At-Tabari, Tarikh — fondation par al-Mansur (762)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-E-04",
+      "level": "enfant",
+      "question": "Comment s'appelait le grand centre de traduction et de savoir de Baghdad ?",
+      "options": [
+        "Bayt al-Hikma",
+        "Dar as-Salam",
+        "Al-Qarawiyyin"
+      ],
+      "answer": 0,
+      "explanation": "Bayt al-Hikma (« Maison de la Sagesse ») traduisit le grec et le persan ; l'âge d'or y prit son essor.",
+      "source": "Histoire abbasside — Bayt al-Hikma (faits établis)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "بيت الحكمة",
+          "translit": "Bayt al-Hikma",
+          "fr": "Maison de la Sagesse"
+        }
+      ]
+    },
+    {
+      "id": "HIS-E-05",
+      "level": "enfant",
+      "question": "Quel savant a écrit le « Canon de la médecine » (al-Qanun) ?",
+      "options": [
+        "Ibn Sina (Avicenne)",
+        "Al-Khwarizmi",
+        "Ibn Rushd"
+      ],
+      "answer": 0,
+      "explanation": "Ibn Sina (980-1037) rédigea le Qanun, manuel de médecine enseigné en Europe pendant des siècles.",
+      "source": "Histoire des sciences — Ibn Sina, al-Qanun (faits établis)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "ابن سينا",
+          "translit": "Ibn Sina",
+          "fr": "Avicenne"
+        }
+      ]
+    },
+    {
+      "id": "HIS-J-01",
+      "level": "junior",
+      "question": "Quel est l'ordre correct des quatre premiers califes ?",
+      "options": [
+        "Abu Bakr, Umar, Uthman, Ali",
+        "Umar, Abu Bakr, Ali, Uthman",
+        "Ali, Uthman, Umar, Abu Bakr",
+        "Abu Bakr, Uthman, Umar, Ali"
+      ],
+      "answer": 0,
+      "explanation": "Les Rashidun : Abu Bakr (632-634), Umar (634-644), Uthman (644-656), Ali (656-661).",
+      "source": "Consensus des biographes — At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الراشدون",
+          "translit": "ar-Rashidun",
+          "fr": "les califes bien guidés"
+        }
+      ]
+    },
+    {
+      "id": "HIS-J-02",
+      "level": "junior",
+      "question": "Le mot « algorithme » vient du nom de quel savant de Baghdad ?",
+      "options": [
+        "Al-Biruni",
+        "Al-Khwarizmi",
+        "Ibn Khaldun",
+        "Ibn Sina"
+      ],
+      "answer": 1,
+      "explanation": "Al-Khwarizmi (IXe siècle) posa les bases de l'algèbre ; « algorithme » dérive de son nom latinisé.",
+      "source": "Histoire des sciences — al-Khwarizmi (IXe s.), latin « Algoritmi »",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الخوارزمي",
+          "translit": "al-Khwarizmi",
+          "fr": "mathématicien du IXe siècle"
+        }
+      ]
+    },
+    {
+      "id": "HIS-J-03",
+      "level": "junior",
+      "question": "Dans quelle ville d'Andalousie se trouve la grande mosquée-cathédrale du VIIIe siècle ?",
+      "options": [
+        "Séville",
+        "Grenade",
+        "Cordoue",
+        "Malaga"
+      ],
+      "answer": 2,
+      "explanation": "La mosquée de Cordoue, commencée en 785-786, est un joyau de l'architecture omeyyade d'Occident.",
+      "source": "Histoire d'Andalousie — grande mosquée de Cordoue (786)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-J-04",
+      "level": "junior",
+      "question": "Quel savant du XIVe siècle a écrit les « Muqaddima », naissance de la science sociale ?",
+      "options": [
+        "Ibn Battuta",
+        "Al-Ghazali",
+        "Ibn Khaldun",
+        "Ibn Rushd"
+      ],
+      "answer": 2,
+      "explanation": "Ibn Khaldun (1332-1406) y analyse l'ascension et la chute des États : une sociologie avant l'heure.",
+      "source": "Ibn Khaldun, Muqaddima (1377)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-J-05",
+      "level": "junior",
+      "question": "Quelle université du Caire, fondée vers 970, est parmi les plus anciennes du monde ?",
+      "options": [
+        "Al-Qarawiyyin",
+        "Al-Azhar",
+        "Zaytouna",
+        "Mustansiriya"
+      ],
+      "answer": 1,
+      "explanation": "Al-Azhar, fondée au Caire par les Fatimides vers 970, est devenue une référence mondiale de l'enseignement sunnite.",
+      "source": "Histoire égyptienne — Al-Azhar (fondation fatimide, 970-972)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-A-01",
+      "level": "adulte",
+      "question": "Sous quel calife le calendrier hégirien a-t-il été institué ?",
+      "options": [
+        "Mu'awiya",
+        "Abu Bakr",
+        "Umar",
+        "Uthman"
+      ],
+      "answer": 2,
+      "explanation": "Umar institua l'ère de l'Hégire (622 comme an 1) vers 638, pour dater les documents officiels de l'État.",
+      "source": "At-Tabari, Tarikh — institution par Umar (an 17 H) ; consensus",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-A-02",
+      "level": "adulte",
+      "question": "Quelle dynastie régnait depuis Baghdad de 750 à 1258 ?",
+      "options": [
+        "Les Abbassides",
+        "Les Fatimides",
+        "Les Omeyyades",
+        "Les Ayyoubides"
+      ],
+      "answer": 0,
+      "explanation": "Le califat abbasside s'achève en 1258 avec la prise de Baghdad ; l'âge d'or des sciences s'y était déployé.",
+      "source": "Histoire — Abbassides 750-1258 (faits établis)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-A-03",
+      "level": "adulte",
+      "question": "Qui a conquis Constantinople en 1453 ?",
+      "options": [
+        "Saladin",
+        "Suleiman le Magnifique",
+        "Mehmed II",
+        "Baybars"
+      ],
+      "answer": 2,
+      "explanation": "Mehmed II « al-Fatih » (le Conquérant) fit de Constantinople la capitale ottomane, devenue Istanbul.",
+      "source": "Histoire — chute de Constantinople, 29 mai 1453",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الفاتح",
+          "translit": "al-Fatih",
+          "fr": "le Conquérant"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-04",
+      "level": "adulte",
+      "question": "Quel chef ayyoubide a repris Jérusalem en 1187 ?",
+      "options": [
+        "Nur ad-Din",
+        "Saladin",
+        "Baibars",
+        "Zengi"
+      ],
+      "answer": 1,
+      "explanation": "Salah ad-Din (Saladin), après Hattin, rétablit Jérusalem ; les chroniques soulignent sa clémence envers les habitants.",
+      "source": "Chroniques d'Imad ad-Din al-Isfahani et de Baha' ad-Din Ibn Shaddad (1187)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "صلاح الدين",
+          "translit": "Salah ad-Din",
+          "fr": "Saladin"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-05",
+      "level": "adulte",
+      "question": "Quelle ville malienne fut un grand centre d'études islamiques aux XVe-XVIe siècles ?",
+      "options": [
+        "Lagos",
+        "Tombouctou",
+        "Kano",
+        "Agadez"
+      ],
+      "answer": 1,
+      "explanation": "Tombouctou (mosquées Sankoré et Djinguereber) rayonnait ; des milliers de manuscrits y furent copiés et conservés.",
+      "source": "Tarikh as-Sudan — chronique de Tombouctou (XVIIe s.)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-A-06",
+      "level": "adulte",
+      "question": "Qui a fondé la dynastie omeyyade en 661 ?",
+      "options": [
+        "Yazid",
+        "Abd al-Malik",
+        "Mu'awiya",
+        "Marwan"
+      ],
+      "answer": 2,
+      "explanation": "Mu'awiya ibn Abi Sufyan, gouverneur de Syrie, fonde la dynastie omeyyade après le califat d'Ali.",
+      "source": "At-Tabari, Tarikh — accession de Mu'awiya (661) ; consensus",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-EU-01",
+      "level": "etudiant",
+      "question": "Quel calife abbasside a lancé la construction de Baghdad ?",
+      "options": [
+        "Al-Mansur",
+        "Harun ar-Rashid",
+        "Al-Ma'mun",
+        "Al-Mutawakkil"
+      ],
+      "answer": 0,
+      "explanation": "Al-Mansur fonde Baghdad (« ville de la paix », Madinat as-Salam) en 762, au plan circulaire emblématique.",
+      "source": "At-Tabari, Tarikh — al-Mansur, 762",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-EU-02",
+      "level": "etudiant",
+      "question": "Quel voyageur marocain a parcouru environ 120 000 km au XIVe siècle ?",
+      "options": [
+        "Ibn Jubayr",
+        "Ibn Battuta",
+        "Al-Mas'udi",
+        "Al-Idrisi"
+      ],
+      "answer": 1,
+      "explanation": "Ibn Battuta, parti de Tanger en 1325, visita l'Afrique, l'Asie et l'Espagne ; sa Rihla relate l'ensemble.",
+      "source": "Rihla d'Ibn Battuta (1355) ; consensus",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "رحلة",
+          "translit": "rihla",
+          "fr": "livre de voyage"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-03",
+      "level": "etudiant",
+      "question": "Quelle institution de Fès (859) est citée par l'UNESCO comme la plus ancienne université encore active ?",
+      "options": [
+        "Al-Azhar",
+        "Sankoré",
+        "Al-Qarawiyyin",
+        "Ibn Yusuf"
+      ],
+      "answer": 2,
+      "explanation": "Fondée par Fatima al-Fihri ; la continuité « universitaire » exacte fait débat parmi les historiens, d'où le badge discuté.",
+      "source": "UNESCO (2019) ; Guinness World Records ; débat historiographique documenté",
+      "badge": "discute",
+      "terms": [
+        {
+          "ar": "القرويين",
+          "translit": "al-Qarawiyyin",
+          "fr": "institution de Fès"
+        }
+      ],
+      "deep": "L'UNESCO et le Guinness World Records citent Al-Qarawiyyin (859) comme la plus ancienne université encore en activité, s'appuyant sur la continuité institutionnelle de la mosquée-madrassa fondée par Fatima al-Fihri. Des historiens objectent que l'université au sens moderne — cursus structuré, grades, diplômes — naît en Europe au XIIe-XIIIe siècle, et qu'assimiler mosquée et université serait anachronique. D'autres rappellent que les diplômes (ijaza) existaient déjà dans le monde musulman. Le débat porte donc sur la définition du mot « université » plus que sur les dates, qui sont solides. Le badge Discuté respecte les deux lectures : reconnaissance internationale et prudence historiographique."
+    },
+    {
+      "id": "HIS-EU-04",
+      "level": "etudiant",
+      "question": "Quel événement de 1258 a mis fin au califat abbasside de Baghdad ?",
+      "options": [
+        "La conquête ottomane",
+        "Le sac mongol de Hulagu",
+        "Une révolte interne",
+        "L'arrivée des Fatimides"
+      ],
+      "answer": 1,
+      "explanation": "Les Mongols de Hulagu prennent Baghdad et détruisent bibliothèques et institutions ; le califat se replie au Caire.",
+      "source": "Histoire — sac de Baghdad (1258), faits établis",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "HIS-E-06",
+      "level": "enfant",
+      "question": "Que désigne le nom « al-Andalus » ?",
+      "options": [
+        "L’Espagne musulmane du Moyen Âge",
+        "La Perse des Abbassides",
+        "L’Égypte des Fatimides"
+      ],
+      "answer": 0,
+      "explanation": "Al-Andalus est le nom donné de 711 à 1492 aux terres musulmanes de la péninsule Ibérique.",
+      "source": "Ibn Idhari, al-Bayan al-Mughrib ; usage historique",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الأندلس",
+          "translit": "al-andalus",
+          "fr": "l’Espagne musulmane"
+        }
+      ]
+    },
+    {
+      "id": "HIS-E-07",
+      "level": "enfant",
+      "question": "De quel nom arabe vient le nom « Gibraltar » ?",
+      "options": [
+        "Jabal Tariq (la montagne de Tariq)",
+        "Jabal Musa (la montagne de Musa)",
+        "Jabal an-Nur (la montagne de lumière)"
+      ],
+      "answer": 0,
+      "explanation": "Le rocher de Gibraltar garde le nom du général Tariq ibn Ziyad, passé en 711.",
+      "source": "Ibn Idhari, al-Bayan al-Mughrib",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "جبل طارق",
+          "translit": "jabal Ṭāriq",
+          "fr": "la montagne de Tariq"
+        }
+      ]
+    },
+    {
+      "id": "HIS-E-08",
+      "level": "enfant",
+      "question": "Quelle grande mosquée d’Espagne est célèbre pour ses arches rouges et blanches ?",
+      "options": [
+        "La Grande Mosquée de Cordoue",
+        "La mosquée bleue d’Istanbul",
+        "La mosquée des Omayyades de Damas"
+      ],
+      "answer": 0,
+      "explanation": "La salle de prière de Cordoue aligne des arches alternées rouge et blanc, uniques au monde.",
+      "source": "Patrimoine architectural ; chroniques d’al-Andalus",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "جامع قرطبة",
+          "translit": "jāmi‘ qurṭuba",
+          "fr": "la Grande Mosquée de Cordoue"
+        }
+      ]
+    },
+    {
+      "id": "HIS-J-06",
+      "level": "junior",
+      "question": "Quand la Grande Mosquée de Cordoue a-t-elle commencé d’être construite ?",
+      "options": [
+        "En 786, sous ‘Abd ar-Rahman I",
+        "En 1050, sous les Almoravides",
+        "En 1492, après la Reconquista",
+        "En 850, sous les Abbassides"
+      ],
+      "answer": 0,
+      "explanation": "‘Abd ar-Rahman I lance la construction en 786 ; les agrandissements suivent pendant deux siècles.",
+      "source": "Al-Maqqari, Nafh at-tib ; chroniques d’al-Andalus",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "عبد الرحمن الداخل",
+          "translit": "‘Abd ar-Raḥmān ad-Dākhil",
+          "fr": "‘Abd ar-Rahman I, fondateur d’al-Andalus"
+        }
+      ]
+    },
+    {
+      "id": "HIS-J-07",
+      "level": "junior",
+      "question": "Quelle ville andalouse héberge les palais de l’Alhambra ?",
+      "options": [
+        "Grenade",
+        "Séville",
+        "Toledo",
+        "Saragosse"
+      ],
+      "answer": 0,
+      "explanation": "L’Alhambra, palais des rois de Grenade, domine la ville depuis les XIIIe-XIVe siècles.",
+      "source": "Patrimoine UNESCO ; chroniques nasrides",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الحمراء",
+          "translit": "al-ḥamrā’",
+          "fr": "l’Alhambra, « la rouge »"
+        }
+      ]
+    },
+    {
+      "id": "HIS-J-08",
+      "level": "junior",
+      "question": "Quel général berbère mena la traversée de l’Espagne en 711 ?",
+      "options": [
+        "Tariq ibn Ziyad",
+        "Musa ibn Nusayr",
+        "‘Abd ar-Rahman I",
+        "Ibn Hazm"
+      ],
+      "answer": 0,
+      "explanation": "Tariq ibn Ziyad, affranchi de Musa ibn Nusayr, traversa le détroit et vainquit à Guadalete.",
+      "source": "Ibn Idhari, al-Bayan al-Mughrib ; At-Tabari, Tarikh",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "طارق بن زياد",
+          "translit": "Ṭāriq ibn Ziyād",
+          "fr": "le conquérant d’al-Andalus"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-07",
+      "level": "adulte",
+      "question": "En quelle année ‘Abd ar-Rahman III proclama-t-il le califat de Cordoue ?",
+      "options": [
+        "929",
+        "786",
+        "1031",
+        "756"
+      ],
+      "answer": 0,
+      "explanation": "En 929, il prit le titre de calife : al-Andalus devint un califat indépendant de Baghdad.",
+      "source": "Ibn Idhari, al-Bayan al-Mughrib ; chroniques califales",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الخلافة الأموية في قرطبة",
+          "translit": "al-khilāfa al-umawiyya fi qurṭuba",
+          "fr": "le califat omeyyade de Cordoue"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-08",
+      "level": "adulte",
+      "question": "Quelle ville-palais ‘Abd ar-Rahman III fit-il bâtir près de Cordoue ?",
+      "options": [
+        "Madinat az-Zahra",
+        "Madinat al-Salam",
+        "Madinat al-Zahira",
+        "Madinat al-Hijra"
+      ],
+      "answer": 0,
+      "explanation": "Madinat az-Zahra, palais-ville rayonnant, fut la cour califale au Xe siècle.",
+      "source": "Chroniques califales ; fouilles archéologiques UNESCO",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "مدينة الزهراء",
+          "translit": "madīnat az-zahrā’",
+          "fr": "la ville-palais califale"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-09",
+      "level": "adulte",
+      "question": "Quel philosophe cordouan du XIIe siècle commenta Aristote et fut nommé Averroès en Occident ?",
+      "options": [
+        "Ibn Rushd",
+        "Ibn Hazm",
+        "Al-Ghazali",
+        "Al-Kindi"
+      ],
+      "answer": 0,
+      "explanation": "Ibn Rushd (Averroès), cordouan et médecin, devint le grand commentateur d’Aristote en Islam.",
+      "source": "Ibn Abi Usaybi‘a, ‘Uyun al-Anba ; héritage universitaire documenté",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "ابن رشد",
+          "translit": "Ibn Rushd",
+          "fr": "Averroès (1126-1198)"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-10",
+      "level": "adulte",
+      "question": "En quelle année Grenade, dernier royaume d’al-Andalus, tomba-t-elle ?",
+      "options": [
+        "1492",
+        "1258",
+        "1099",
+        "Les croisades méditerranéennes"
+      ],
+      "answer": 0,
+      "explanation": "La capitulation de Grenade le 2 janvier 1492 clôt près de huit siècles d’al-Andalus.",
+      "source": "Chroniques nasrides ; registres de Boabdil",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "سقوط غرناطة",
+          "translit": "suqūṭ gharnāṭa",
+          "fr": "la chute de Grenade"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-11",
+      "level": "adulte",
+      "question": "Par quelle grande route l’islam s’est-il répandu dans l’archipel des Comores ?",
+      "options": [
+        "Le commerce maritime de la côte swahilie et du golfe",
+        "Les conquêtes de Tariq en Espagne",
+        "Les caravanes de Tombouctou",
+        "Avec les pèlerins du Mali en 1324"
+      ],
+      "answer": 0,
+      "explanation": "Les marchands arabes et persans de la côte swahilie portèrent l’islam aux Comores dès les premiers siècles.",
+      "source": "Historiographie swahilie ; mémoires comoriennes",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الجزر القمرية",
+          "translit": "al-juzur al-qumuriyya",
+          "fr": "les îles Comores"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-12",
+      "level": "adulte",
+      "question": "Comment l’islam est-il principalement arrivé à La Réunion ?",
+      "options": [
+        "Avec les travailleurs indiens engagés au XIXe siècle",
+        "Avec les croisés",
+        "Avec les navigateurs vikings",
+        "L’empire Songhaï"
+      ],
+      "answer": 0,
+      "explanation": "Les engagés indiens (Gujarat, Inde du Sud) amenés dans les plantations formèrent le premier islam réunionnais.",
+      "source": "Histoire démographique de La Réunion, XIXe siècle",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الزمن",
+          "translit": "az-zaman",
+          "fr": "la période des engagements, malbars"
+        }
+      ]
+    },
+    {
+      "id": "HIS-A-13",
+      "level": "adulte",
+      "question": "Quel empire malien du XIVe siècle émerveilla Le Caire par son or lors du pèlerinage de son roi ?",
+      "options": [
+        "L’empire du Mali (Mansa Musa, 1324)",
+        "L’empire du Ghana",
+        "Le royaume du Kanem",
+        "L’empire ottoman"
+      ],
+      "answer": 0,
+      "explanation": "Le pèlerinage de Mansa Musa en 1324 est resté célèbre : sa générosité fit baisser l’or au Caire.",
+      "source": "Al-‘Umari, Masalik al-Absar ; chroniques égyptiennes",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "منسا موسى",
+          "translit": "Mansā Mūsā",
+          "fr": "Mansa Musa, roi du Mali"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-05",
+      "level": "etudiant",
+      "question": "Quel musicien révolutionna la musique et les arts de la table à la cour de Cordoue ?",
+      "options": [
+        "Ziryab",
+        "Al-Washshah",
+        "Ibn Bağı",
+        "Al-Mu’tamid"
+      ],
+      "answer": 0,
+      "explanation": "Ziryab, venu de Baghdad, introduisit la « nuba » andalouse et raffina la mode cordouane.",
+      "source": "Al-Maqqari, Nafh at-tib ; Ibn Khalikan, Wafayat",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "زرياب",
+          "translit": "Ziryāb",
+          "fr": "« oiseau au chant noir », maître cordouan"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-06",
+      "level": "etudiant",
+      "question": "La figure citée pour la bibliothèque de Cordoue califale (400 000 volumes) :",
+      "options": [
+        "Repose sur des chiffres très variables selon les sources",
+        "Est un chiffre officiel certifié",
+        "Est une invention moderne",
+        "Repose sur un catalogue signé du calife"
+      ],
+      "answer": 0,
+      "explanation": "Les sources vont de 40 000 à 400 000 : les historiens discutent encore le chiffre réel.",
+      "source": "Al-Maqqari, Nafh at-tib vs critiques modernes",
+      "badge": "discute",
+      "deep": "Le chiffre de 400 000 volumes vient des compilations tardives (al-Maqqari, XVIIe siècle), inspirées de rapports anciens ; d’autres sources indiquent 40 000 ou 70 000. Les historiens modernes discutent de la fiabilité de ces chiffres, sans pouvoir les vérifier. Le jeu présente la bibliothèque comme grande et célèbre, le chiffre exact comme incertain.",
+      "terms": [
+        {
+          "ar": "مكتبة قرطبة",
+          "translit": "maktabat qurṭuba",
+          "fr": "la bibliothèque de Cordoue"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-07",
+      "level": "etudiant",
+      "question": "Quel événement de 1009 déclencha l’éclatement du califat de Cordoue en royaumes de taifas ?",
+      "options": [
+        "La révolution (fitna) d’al-Mansur contre le calife",
+        "L’invasion des Mongols",
+        "La chute de Grenade",
+        "Le grand incendie de Grenade"
+      ],
+      "answer": 0,
+      "explanation": "La fitna de 1009 (attaque du palais al-Zahra) ouvrit l’ère des taifas, consacrée vers 1031.",
+      "source": "Ibn Idhari, al-Bayan al-Mughrib ; chroniques de la fitna",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الفتنة",
+          "translit": "al-fitna",
+          "fr": "la guerre civile de 1009"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-08",
+      "level": "etudiant",
+      "question": "Dans quelle ville espagnole est né le grand maître de la voie spirituelle Ibn ‘Arabi ?",
+      "options": [
+        "Murcie",
+        "Grenade",
+        "Fès",
+        "Séville"
+      ],
+      "answer": 0,
+      "explanation": "Ibn ‘Arabi naît à Murcie en 1165 ; il meurt à Damas en 1240, maître reconnu de la voie spirituelle.",
+      "source": "Ibn ‘Arabi, Futuhat (autobiographie) ; notices biographiques",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "ابن عربي",
+          "translit": "Ibn ‘Arabī",
+          "fr": "le grand maître de Murcie (1165-1240)"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-09",
+      "level": "etudiant",
+      "question": "Quel État insulaire de l’océan Indien adopta officiellement l’islam en 1153 ?",
+      "options": [
+        "Les Maldives",
+        "Les Comores",
+        "L’île Maurice",
+        "Madagascar"
+      ],
+      "answer": 0,
+      "explanation": "Le roi Dhovemi se convertit en 1153 ; Ibn Battuta visitait un archipel musulman un siècle plus tard.",
+      "source": "Ibn Battuta, Rihla (les Maldives) ; épigraphie maldivienne",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "المالديف",
+          "translit": "al-māldīf",
+          "fr": "les Maldives, pays musulman depuis 1153"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-10",
+      "level": "etudiant",
+      "question": "Le royaume du Kanem-Bornu, au bassin du lac Tchad (Niger, Cameroun, Nigeria), s’islamise selon l’historiographie :",
+      "options": [
+        "Entre les XIe et XIIIe siècles par les routes transsahariennes",
+        "Au XIXe siècle par la conquête française",
+        "Jamais",
+        "Au VIIIe siècle par la dynastie des Abbadides"
+      ],
+      "answer": 0,
+      "explanation": "Les routes transsahariennes portent l’islam à Kanem dès le XIe siècle ; Mai Umme Jilmi se convertit.",
+      "source": "Ibn Khaldun ; chroniques de Kanem ; historiographie du Sahel",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "كانم",
+          "translit": "Kānim",
+          "fr": "le royaume du Kanem-Bornu"
+        }
+      ]
+    },
+    {
+      "id": "HIS-EU-11",
+      "level": "etudiant",
+      "question": "Quel grand maître de la voie spirituelle est honoré à La Réunion par des kuwars, salles de prière ?",
+      "options": [
+        "Le chevalier Abd al-Qadir al-Jilani, fondateur de la voie qadiriyya",
+        "Le calife ‘Umar",
+        "Le savant Ibn Sina",
+        "Le poète Omar Khayyam"
+      ],
+      "answer": 0,
+      "explanation": "Les kuwars réunionnais honorent al-Jilani : la qadiriyya est vivante dans l’islam indien de l’île.",
+      "source": "Islam réunionnais (kuwars) ; traditions qadiriyya",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "عبد القادر الجيلاني",
+          "translit": "‘Abd al-Qādir al-Jīlānī",
+          "fr": "al-Jilani, maître de la qadiriyya"
+        }
+      ]
+    },
+    {
+      "id": "COM-E-01",
+      "level": "enfant",
+      "question": "Qui fut le premier muezzin de l'islam ?",
+      "options": [
+        "Bilal ibn Rabah",
+        "Hamza",
+        "Salman"
+      ],
+      "answer": 0,
+      "explanation": "Bilal, affranchi par Abu Bakr, appela à la prière après la conquête pacifique de La Mecque ; les siras le décrivent sur la Kaaba.",
+      "source": "Sira ; traditions rapportées (Bilal, premier muezzin)",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "أذان",
+          "translit": "adhan",
+          "fr": "appel à la prière"
+        }
+      ]
+    },
+    {
+      "id": "COM-E-02",
+      "level": "enfant",
+      "question": "Quel compagnon était à la fois cousin et gendre du Prophète ?",
+      "options": [
+        "Zubayr",
+        "Ali ibn Abi Talib",
+        "Uthman"
+      ],
+      "answer": 1,
+      "explanation": "Ali, cousin du Prophète, épousa Fatima ; il devint le quatrième calife (656-661).",
+      "source": "Sira — consensus (Ali, cousin et gendre)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COM-E-03",
+      "level": "enfant",
+      "question": "Quel compagnon fut surnommé as-Siddiq, « le véridique » ?",
+      "options": [
+        "Abu Bakr",
+        "Umar",
+        "Bilal"
+      ],
+      "answer": 0,
+      "explanation": "Abu Bakr as-Siddiq : premier calife, ami intime du Prophète, il crut immédiatement à sa parole.",
+      "source": "Sira — consensus ; Coran 9:40",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الصديق",
+          "translit": "as-Siddiq",
+          "fr": "le véridique"
+        }
+      ]
+    },
+    {
+      "id": "COM-E-04",
+      "level": "enfant",
+      "question": "Quelle fille du Prophète épousa Ali ?",
+      "options": [
+        "Aisha",
+        "Ruqayya",
+        "Fatima"
+      ],
+      "answer": 2,
+      "explanation": "Fatima az-Zahra, fille de Khadija et du Prophète, épousa Ali ; leurs fils sont Hasan et Husayn.",
+      "source": "Sira — consensus (Fatima mariée à Ali)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COM-E-05",
+      "level": "enfant",
+      "question": "Quel oncle du Prophète est appelé « le lion d'Allah » ?",
+      "options": [
+        "Hamza",
+        "Abbas",
+        "Abu Talib"
+      ],
+      "answer": 0,
+      "explanation": "Hamza ibn Abd al-Muttalib, habile archer, tomba à Uhud ; les traditions le saluent comme « lion ».",
+      "source": "Tirmidhi, Fada'il as-Sahaba (mérites de Hamza)",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-J-01",
+      "level": "junior",
+      "question": "Quel compagnon persan proposa la stratégie du fossé à Médine ?",
+      "options": [
+        "Salman al-Farisi",
+        "Suhayb ar-Rumi",
+        "Bilal",
+        "Ammar ibn Yasir"
+      ],
+      "answer": 0,
+      "explanation": "Salman al-Farisi, ancien chercheur de vérité persan, suggéra le fossé contre les Quraysh (Khandaq, 627).",
+      "source": "Sira — traditions médinoises (tranchée proposée par Salman)",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-J-02",
+      "level": "junior",
+      "question": "Quel compagnon a rapporté le plus de hadiths ?",
+      "options": [
+        "Abu Hurayra",
+        "Ibn Mas'ud",
+        "Jabir",
+        "Ibn Umar"
+      ],
+      "answer": 0,
+      "explanation": "Abu Hurayra accompagna le Prophète trois ans et transmit plus de 5 000 hadiths, présents dans les deux Sahih.",
+      "source": "Consensus des savants de la science du hadith — Abu Hurayra",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COM-J-03",
+      "level": "junior",
+      "question": "Quel cousin du Prophète est appelé « l'interprète du Coran » (tarjuman al-Qur'an) par la tradition ?",
+      "options": [
+        "Abdullah ibn Abbas",
+        "Zayd ibn Thabit",
+        "Abu Hurayra",
+        "Bilal ibn Rabah"
+      ],
+      "answer": 0,
+      "explanation": "Ibn Abbas fut le grand exégète de sa génération. Zayd ibn Thabit, autre traducteur, fut surtout scribe de la révélation.",
+      "source": "Traditions méritoires classiques (titre honorifique)",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-J-04",
+      "level": "junior",
+      "question": "Quelle épouse du Prophète a transmis le plus de hadiths ?",
+      "options": [
+        "Umm Salama",
+        "Hafsa",
+        "Aisha",
+        "Zaynab bint Jahsh"
+      ],
+      "answer": 2,
+      "explanation": "Aisha bint Abu Bakr transmet environ 2 200 hadiths ; juristes et commentateurs la consultent encore aujourd'hui.",
+      "source": "Consensus des savants — Aisha, épouse la plus prolifique",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COM-J-05",
+      "level": "junior",
+      "question": "Quel jeune compagnon servit le Prophète dix ans à Médine ?",
+      "options": [
+        "Ibn Umar",
+        "Anas ibn Malik",
+        "Usama",
+        "Talha"
+      ],
+      "answer": 1,
+      "explanation": "Anas ibn Malik servit le Prophète dix ans ; il atteste sa douceur constante (Bukhari, Muslim).",
+      "source": "Bukhari 6009 ; Muslim 2409 — hadith d'Anas",
+      "badge": "sahih",
+      "terms": []
+    },
+    {
+      "id": "COM-A-01",
+      "level": "adulte",
+      "question": "Qui fut la première femme martyre de l'islam ?",
+      "options": [
+        "Nusayba",
+        "Sumayya",
+        "Khadija",
+        "Amina"
+      ],
+      "answer": 1,
+      "explanation": "Sumayya bint Khayyat, mère d'Ammar, fut tuée à La Mecque pour sa foi ; les siras la citent en tête des martyrs.",
+      "source": "Ibn Sa'd, Tabaqat — Sumayya",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-A-02",
+      "level": "adulte",
+      "question": "Quelle compagne protégea le Prophète de son corps à Uhud ?",
+      "options": [
+        "Umm Salama",
+        "Asma bint Abi Bakr",
+        "Nusayba bint Ka'b",
+        "Umm Sulaym"
+      ],
+      "answer": 2,
+      "explanation": "Nusayba (Umm Umarah) combattit à Uhud et encaissa plusieurs blessures pour défendre le Prophète.",
+      "source": "Ibn Sa'd, Tabaqat ; sira d'Ibn Ishaq (Nusayba à Uhud)",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-A-03",
+      "level": "adulte",
+      "question": "À qui Abu Bakr a-t-il confié les feuillets (suhuf) du premier recueil coranique ?",
+      "options": [
+        "Zaynab",
+        "Hafsa",
+        "Juwayriya",
+        "Umm Salama"
+      ],
+      "answer": 1,
+      "explanation": "Les suhuf compilés sous Abu Bakr furent confiés à Hafsa bint Umar (Bukhari) : base du mushaf d'Uthman.",
+      "source": "Bukhari 4986 — hadith d'Anas (suhuf confiés à Hafsa)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "صحف",
+          "translit": "suhuf",
+          "fr": "feuillets codifiés"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-04",
+      "level": "adulte",
+      "question": "Quel compagnon plaida la cause des musulmans devant le Négus d'Abyssinie ?",
+      "options": [
+        "Ja'far ibn Abi Talib",
+        "Mus'ab",
+        "Uthman",
+        "Zubayr"
+      ],
+      "answer": 0,
+      "explanation": "Ja'far récita la sourate Maryam devant le Négus ; l'émigration en Abyssinie (615) fut la première migration collective.",
+      "source": "Sira d'Ibn Ishaq — émigration en Abyssinie",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-A-05",
+      "level": "adulte",
+      "question": "Quel compagnon fut surnommé « l'épée d'Allah » (Saif Allah) ?",
+      "options": [
+        "Khalid ibn al-Walid",
+        "Hamza",
+        "Sa'd ibn Abi Waqqas",
+        "Abu Ubayda"
+      ],
+      "answer": 0,
+      "explanation": "Saif Allah, « épée d'Allah » : titre honorifique largement rapporté mais non consensuel — d'où le badge Hasan.",
+      "source": "Traditions de sira (titre honorifique non consensuel)",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "سيف الله",
+          "translit": "Saif Allah",
+          "fr": "l'épée d'Allah"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-06",
+      "level": "adulte",
+      "question": "Pourquoi Uthman est-il appelé Dhun-Nurayn, « le possesseur des deux lumières » ?",
+      "options": [
+        "Il a copié deux mushaf",
+        "Il a épousé deux filles du Prophète",
+        "Il a dirigé deux pèlerinages",
+        "Il a jeûné deux ans"
+      ],
+      "answer": 1,
+      "explanation": "Uthman épousa successivement Ruqayya puis Umm Kulthum, deux filles du Prophète.",
+      "source": "Sira — consensus (Uthman marié à deux filles du Prophète)",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "COM-EU-01",
+      "level": "etudiant",
+      "question": "Selon la tradition la plus répandue, qui fut le premier homme libre adulte à croire au message ?",
+      "options": [
+        "Ali",
+        "Abu Bakr",
+        "Zayd ibn Haritha",
+        "Hamza"
+      ],
+      "answer": 1,
+      "explanation": "Les savants nuancent : Ali premier des jeunes, Zayd des affranchis, Khadija première de tous ; Abu Bakr des hommes libres.",
+      "source": "Sira — traditions concourantes (détail débattu)",
+      "badge": "discute",
+      "terms": [],
+      "deep": "Les siras concordent sur l'ordre global des conversions : Khadija, première de tous ; Ali, premier des jeunes ; Zayd ibn Haritha, premier des affranchis ; Abu Bakr, premier des hommes libres adultes. Mais chaque « premier » dépend d'une tradition distincte, rapportée séparément, et quelques biographes comme Ibn Ishaq accordent à Abu Bakr une antériorité générale parmi les hommes adultes. La question demande donc de choisir entre des traditions concourantes — toutes anciennes et respectables, mais non unifiées en un récit unique. Le badge Discuté signale cette dépendance aux sources : la bonne réponse suit la tradition la plus répandue, sans que les autres soient fausses."
+    },
+    {
+      "id": "COM-EU-02",
+      "level": "etudiant",
+      "question": "Quels petits-fils du Prophète sont appelés « chefs des jeunes du Paradis » ?",
+      "options": [
+        "Hasan et Husayn",
+        "Qasim et Ibrahim",
+        "Ali et Umar",
+        "Talha et Zubayr"
+      ],
+      "answer": 0,
+      "explanation": "Fils d'Ali et de Fatima ; le hadith figure dans le Sahih de Bukhari (mérites des compagnons).",
+      "source": "Bukhari et Muslim, Fada'il as-Sahaba — chefs des jeunes du Paradis",
+      "badge": "sahih",
+      "terms": []
+    },
+    {
+      "id": "COM-EU-03",
+      "level": "etudiant",
+      "question": "Quel poète compagnon défendait le Prophète par ses vers ?",
+      "options": [
+        "Hassan ibn Thabit",
+        "Ka'b ibn Zuhayr",
+        "Labid",
+        "Abd Allah ibn Rawaha"
+      ],
+      "answer": 0,
+      "explanation": "Hassan ibn Thabit répondait aux satiristes mecquois ; un hadith rapporte : « Le Ruh (Jibril) est avec toi » (Bukhari).",
+      "source": "Bukhari, Fada'il as-Sahaba (Hassan ibn Thabit)",
+      "badge": "sahih",
+      "terms": []
+    },
+    {
+      "id": "COM-EU-04",
+      "level": "etudiant",
+      "question": "Quel savant juif de Médine converti fut salué par le Prophète ?",
+      "options": [
+        "Abd Allah ibn Salam",
+        "Ka'b ibn al-Ashraf",
+        "Abd Allah ibn Ubayy",
+        "Ka'b ibn Malik"
+      ],
+      "answer": 0,
+      "explanation": "Abd Allah ibn Salam, versé dans la Torah, reconnut le Prophète à ses signes ; Tirmidhi rapporte ses mérites.",
+      "source": "Tirmidhi, Fada'il as-Sahaba (Abdullah ibn Salam)",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "COM-E-06",
+      "level": "enfant",
+      "question": "Pendant l’Hégire, dans quelle grotte le Prophète et Abu Bakr se cachèrent-ils ?",
+      "options": [
+        "La grotte de Thawr",
+        "La grotte de Hira",
+        "La grotte du mont Uhud"
+      ],
+      "answer": 0,
+      "explanation": "« Ne t’attriste pas : Allah est avec nous » — le Coran les nomme « le second des deux », cachés à Thawr.",
+      "source": "Coran 9:40 ; Bukhari 3653",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "ثني اثنين",
+          "translit": "thāniy ithnayn",
+          "fr": "le second des deux (Coran 9:40)"
+        }
+      ]
+    },
+    {
+      "id": "COM-E-07",
+      "level": "enfant",
+      "question": "Quelle compagne fut la première femme à croire au message du Prophète ?",
+      "options": [
+        "Khadija",
+        "‘Aisha",
+        "Fatima"
+      ],
+      "answer": 0,
+      "explanation": "Khadija réconforta le Prophète dès la première révélation : première croyante de l’islam.",
+      "source": "Ibn Hisham, As-Sira ; Bukhari 3604",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "خديجة الكبرى",
+          "translit": "Khadīja al-kubrā",
+          "fr": "Khadija la grande, première croyante"
+        }
+      ]
+    },
+    {
+      "id": "COM-J-06",
+      "level": "junior",
+      "question": "Quel titre honorifique fut donné à ‘Umar pour sa justice ?",
+      "options": [
+        "Al-Faruq",
+        "As-Siddiq",
+        "Dhun-Nurayn",
+        "As-Sadiq"
+      ],
+      "answer": 0,
+      "explanation": "« Al-Faruq » : celui qui distingue le vrai du faux — titre honorifique du calife ‘Umar.",
+      "source": "Ibn Hisham, As-Sira ; notices biographiques",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "الفاروق",
+          "translit": "al-Fārūq",
+          "fr": "titre de ‘Umar"
+        }
+      ]
+    },
+    {
+      "id": "COM-J-07",
+      "level": "junior",
+      "question": "Quel compagnon offrit sa fortune entière pour équiper l’armée de la détresse ?",
+      "options": [
+        "‘Uthman",
+        "‘Ali",
+        "Zubayr",
+        "Talha"
+      ],
+      "answer": 0,
+      "explanation": "« Quiconque équipe l’armée de la détresse a le Paradis » : ‘Uthman donna 300 chameaux et 1000 dinars.",
+      "source": "Bukhari 4661",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "جيش العسرة",
+          "translit": "jaysh al-‘usra",
+          "fr": "l’armée de la détresse, Tabuk 9 AH"
+        }
+      ]
+    },
+    {
+      "id": "COM-J-08",
+      "level": "junior",
+      "question": "Quel compagnon forgeron fut torturé pour sa foi à La Mecque ?",
+      "options": [
+        "Khabbab ibn al-Aratt",
+        "‘Ammar ibn Yasir",
+        "Sa‘d ibn Abi Waqqas",
+        "Zubayr ibn al-‘Awwam"
+      ],
+      "answer": 0,
+      "explanation": "Khabbab vint se plaindre des tortures ; le Prophète répondit par la patience des peuples d’avant.",
+      "source": "Bukhari 3612",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "خباب بن الأرت",
+          "translit": "Khabbāb ibn al-Aratt",
+          "fr": "le forgeron des premiers fidèles"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-07",
+      "level": "adulte",
+      "question": "Qui a acheté puis affranchi Bilal quand son maître le torturait ?",
+      "options": [
+        "Abu Bakr",
+        "‘Umar",
+        "Hamza",
+        "‘Uthman"
+      ],
+      "answer": 0,
+      "explanation": "Abu Bakr acheta Bilal à Umayya pour quelques onces d’or et le libéra.",
+      "source": "Bukhari 575",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "بلال بن رباح",
+          "translit": "Bilāl ibn Rabāḥ",
+          "fr": "Bilal, le premier muezzin affranchi"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-08",
+      "level": "adulte",
+      "question": "Comment appelle-t-on les dix compagnons annoncés comme étant du Paradis ?",
+      "options": [
+        "Al-‘ashara al-mubashshara",
+        "Al-ansar al-kiram",
+        "Al-muhajirun al-awwalin",
+        "As-sabiqun al-awwalun"
+      ],
+      "answer": 0,
+      "explanation": "« Les dix promus au Paradis » : Abu Bakr, ‘Umar, ‘Uthman, ‘Ali, Talha, Zubayr, Sa‘d, Sa‘id, ‘Abd ar-Rahman, Abu ‘Ubayda.",
+      "source": "Tirmidhi 3747 — hasan",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "العشرة المبشرون",
+          "translit": "al-‘ashara al-mubashsharūn",
+          "fr": "les dix promus au Paradis"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-09",
+      "level": "adulte",
+      "question": "Quel compagnon fut le premier à réciter publiquement le Coran à la Kaaba ?",
+      "options": [
+        "‘Abdullah ibn Mas‘ud",
+        "Zayd ibn Thabit",
+        "‘Abdullah ibn ‘Abbas",
+        "Sa‘d ibn Abi Waqqas"
+      ],
+      "answer": 0,
+      "explanation": "Ibn Mas‘ud récita devant les Quraysh en plein sanctuaire : on le trouva roué de coups mais debout.",
+      "source": "At-Tabari, Tarikh ; Ibn Ishaq, As-Sira",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "عبد الله بن مسعود",
+          "translit": "‘Abdullāh ibn Mas‘ūd",
+          "fr": "le premier récitant public"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-10",
+      "level": "adulte",
+      "question": "À qui le Prophète dit-il lors d’Uhud : « Tire, Sa‘d, que ma mère et mon père te soient sacrifiées » ?",
+      "options": [
+        "À Sa‘d ibn Abi Waqqas",
+        "À Khalid ibn al-Walid",
+        "À Usama ibn Zayd",
+        "À ‘Abdullah ibn Rawaha"
+      ],
+      "answer": 0,
+      "explanation": "Sa‘d tirait ses flèches avec talent : le Prophète l’encouragea par cette formule unique.",
+      "source": "Bukhari 3788",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "أرمِ سعد",
+          "translit": "arim yā Sa‘d",
+          "fr": "tire, Sa‘d (Uhud)"
+        }
+      ]
+    },
+    {
+      "id": "COM-A-11",
+      "level": "adulte",
+      "question": "Quel compagnon persan chercha la vérité de religion en religion avant de rencontrer le Prophète ?",
+      "options": [
+        "Salman al-Farisi",
+        "Suhayb ar-Rumi",
+        "Bilal ibn Rabah",
+        "Fayruz ad-Daylami"
+      ],
+      "answer": 0,
+      "explanation": "Salman quitta Istakhr, passa par le christianisme oriental, puis reconnut les signes de la prophétie à Médine.",
+      "source": "Ibn Hisham, As-Sira ; Ahmad, Musnad",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "سلمان الفارسي",
+          "translit": "Salmān al-Fārisī",
+          "fr": "Salman le Persan, l’amateur de vérité"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-05",
+      "level": "etudiant",
+      "question": "Quel compagnon est appelé « le dépositaire de confiance de cette communauté » ?",
+      "options": [
+        "Abu ‘Ubayda ibn al-Jarrah",
+        "‘Uthman ibn ‘Affan",
+        "Mu‘adh ibn Jabal",
+        "‘Abdullah ibn Salam"
+      ],
+      "answer": 0,
+      "explanation": "« Chaque communauté a un dépositaire de confiance : le nôtre est Abu ‘Ubayda ibn al-Jarrah. »",
+      "source": "Bukhari 3744",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "أمين الأمة",
+          "translit": "amīn al-umma",
+          "fr": "le dépositaire de confiance de la communauté"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-06",
+      "level": "etudiant",
+      "question": "Que rapporte Anas ibn Malik après avoir servi le Prophète dix ans ?",
+      "options": [
+        "Il ne lui a jamais dit « ouff » ni blâmé",
+        "Il le corrigeait souvent",
+        "Il quitta son service deux fois",
+        "Il blâmait sa famille pour lui"
+      ],
+      "answer": 0,
+      "explanation": "« J’ai servi dix ans… il ne m’a jamais dit « ouff » ni « pourquoi as-tu fait cela ? » »",
+      "source": "Bukhari 6038",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "أنس بن مالك",
+          "translit": "Anas ibn Mālik",
+          "fr": "Anas, le petit serviteur de Médine"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-07",
+      "level": "etudiant",
+      "question": "Quel puits ‘Uthman acheta-t-il pour donner à boire aux musulmans de Médine ?",
+      "options": [
+        "Le puits de Ruma",
+        "Le puits de Zamzam",
+        "Le puits de Ghars",
+        "Le puits de ’Aqiq"
+      ],
+      "answer": 0,
+      "explanation": "‘Uthman acheta la moitié du puits de Ruma et offrit l’eau gratuitement aux pèlerins.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "بئر رومة",
+          "translit": "bi’r Rūma",
+          "fr": "le puits de Ruma à Médine"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-08",
+      "level": "etudiant",
+      "question": "Quel jeune général le Prophète maintint-il à son commandement malgré les critiques ?",
+      "options": [
+        "Usama ibn Zayd",
+        "Mus‘ab ibn ‘Umayr",
+        "‘Attab ibn Asid",
+        "Zayd ibn Haritha"
+      ],
+      "answer": 0,
+      "explanation": "« Si vous critiquez son commandement, vous avez critiqué celui de son père avant lui » — Usama avait 18 ans.",
+      "source": "Bukhari 4468",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "أسامة بن زيد",
+          "translit": "Usāma ibn Zayd",
+          "fr": "Usama, le jeune général"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-09",
+      "level": "etudiant",
+      "question": "Quel compagnon, fils de Sumayya, vécut les premières tortures de La Mecque ?",
+      "options": [
+        "‘Ammar ibn Yasir",
+        "Khabbab ibn al-Aratt",
+        "Suhayb ar-Rumi",
+        "Yasir ibn ’Amir"
+      ],
+      "answer": 0,
+      "explanation": "‘Ammar, fils de Yasir et Sumayya, subit lui aussi les tortures des familles esclaves et pauvres.",
+      "source": "Ibn Hisham, As-Sira ; At-Tabari, Tarikh",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "عمار بن ياسر",
+          "translit": "‘Ammār ibn Yāsir",
+          "fr": "‘Ammar, fils de Sumayya"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-10",
+      "level": "etudiant",
+      "question": "À quoi fait allusion le surnom « Abu Hurayra » ?",
+      "options": [
+        "À son affection pour un petit chat qu’il portait",
+        "À sa ville natale de Hurayra",
+        "À son fils ainé Hurayra",
+        "À sa garde de nuit"
+      ],
+      "answer": 0,
+      "explanation": "Adh-Dhahabi et Malik rapportent son amour des chats : le surnom devint son identité connue.",
+      "source": "Adh-Dhahabi, Siyar A‘lam an-Nubala ; Malik, Muwatta",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "أبو هريرة",
+          "translit": "Abū Hurayra",
+          "fr": "le père du chaton"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-11",
+      "level": "etudiant",
+      "question": "Combien d’années dura le califat de ‘Umar ?",
+      "options": [
+        "Dix ans (634-644)",
+        "Deux ans (632-634)",
+        "Douze ans (644-656)",
+        "Quatre ans (656-661)"
+      ],
+      "answer": 0,
+      "explanation": "‘Umar dirigea la communauté dix ans, de la conquête de la Syrie à sa mort en 644.",
+      "source": "At-Tabari, Tarikh ; chronologie califale établie",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "خلافة عمر",
+          "translit": "khilāfat ‘Umar",
+          "fr": "le califat de ‘Umar, 634-644"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-12",
+      "level": "etudiant",
+      "question": "Quel compagnon institua le bayt al-mal, la caisse publique de l’État musulman ?",
+      "options": [
+        "‘Umar",
+        "‘Uthman",
+        "Mu‘awiya",
+        "Abu Bakr"
+      ],
+      "answer": 0,
+      "explanation": "‘Umar organisa le trésor public, les registres (diwan) et les pensions pour administrer l’empire.",
+      "source": "At-Tabari, Tarikh ; manuels d’histoire des institutions",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "بيت المال",
+          "translit": "bayt al-māl",
+          "fr": "la caisse publique"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-13",
+      "level": "etudiant",
+      "question": "Le lieu de sépulture de Bilal ibn Rabah selon les traditions :",
+      "options": [
+        "Est incertain : Damas est la plus citée, sans source établie",
+        "Est certifié à La Mecque par consensus",
+        "Est inconnu car il s’est exilé en Inde",
+        "Est attesté par une inscription datée"
+      ],
+      "answer": 0,
+      "explanation": "Damas est la tradition la plus répandue, mais aucune source sahih ne fixe le lieu : le jeu reste honnête.",
+      "source": "Traditions syriennes divergentes ; notices biographiques",
+      "badge": "discute",
+      "deep": "Plusieurs villes revendiquent la tombe de Bilal : Damas (siège de sa fin de vie, la tradition la plus répandue), mais aussi Bab Saghir et d’autres sites. Aucun hadith sahih ni source ancienne unique ne tranche. Le jeu signale cette incertitude pour enseigner l’honnêteté historique : ne pas affirmer ce qui n’est pas établi.",
+      "terms": [
+        {
+          "ar": "ضريح بلال",
+          "translit": "ḍarīḥ Bilāl",
+          "fr": "le lieu de sépulture de Bilal"
+        }
+      ]
+    },
+    {
+      "id": "COM-EU-14",
+      "level": "etudiant",
+      "question": "Quelle compagne, juriste reconnue, était consultée après la mort du Prophète sur le fiqh ?",
+      "options": [
+        "‘Aisha bint Abi Bakr",
+        "Hafsa bint ‘Umar",
+        "Umm Salama",
+        "Asma bint Abi Bakr"
+      ],
+      "answer": 0,
+      "explanation": "‘Aisha enseignait après le Prophète : juristes et recenseurs venaient l’interroger à Médine.",
+      "source": "Manuels de hadith science ; Zubayr ibn Bakkar (les notables de Médine)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "عائشة بنت أبي بكر",
+          "translit": "‘Ā’isha bint Abī Bakr",
+          "fr": "‘Aisha, l’enseignante de Médine"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-01",
+      "level": "enfant",
+      "question": "Combien de noms d'Allah le hadith sahih mentionne-t-il ?",
+      "options": [
+        "Quarante",
+        "Quatre-vingt-dix-neuf",
+        "Cent"
+      ],
+      "answer": 1,
+      "explanation": "« Allah a 99 noms ; quiconque les énumère entre au Paradis » (Bukhari, Muslim).",
+      "source": "Bukhari 2736 ; Muslim 2677 — hadith d'Abu Hurayra",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الأسماء الحسنى",
+          "translit": "al-Asma al-Husna",
+          "fr": "les plus beaux noms"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-02",
+      "level": "enfant",
+      "question": "Comment appelle-t-on l'unicité d'Allah ?",
+      "options": [
+        "Le tawhid",
+        "Le fiqh",
+        "La sunna"
+      ],
+      "answer": 0,
+      "explanation": "Le tawhid est le cœur de la foi : n'associer rien à Allah, comme le proclame la sourate Al-Ikhlas.",
+      "source": "Coran 112 (Al-Ikhlas)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "توحيد",
+          "translit": "tawhid",
+          "fr": "unicité divine"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-03",
+      "level": "enfant",
+      "question": "Qui est le premier prophète de l'humanité ?",
+      "options": [
+        "Nuh (Noé)",
+        "Adam",
+        "Ibrahim (Abraham)"
+      ],
+      "answer": 1,
+      "explanation": "Adam est le premier homme et le premier prophète selon la tradition unanime (Coran 2:30-37 ; 3:33).",
+      "source": "Consensus de la tradition islamique ; Coran 2:30-37, 3:33",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "CRO-E-04",
+      "level": "enfant",
+      "question": "Comment dit-on « les anges » en arabe ?",
+      "options": [
+        "Al-jinn",
+        "Al-mala'ika",
+        "Ash-shayatin"
+      ],
+      "answer": 1,
+      "explanation": "Al-mala'ika : créatures de lumière, elles exécutent les ordres d'Allah sans jamais désobéir (Coran 66:6).",
+      "source": "Coran 66:6 — langue du Coran",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "ملائكة",
+          "translit": "mala'ika",
+          "fr": "anges"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-05",
+      "level": "enfant",
+      "question": "Que signifie « Allahu Akbar » ?",
+      "options": [
+        "« Allah est le plus grand »",
+        "« Allah est miséricordieux »",
+        "« La louange est à Allah »"
+      ],
+      "answer": 0,
+      "explanation": "Allahu Akbar ouvre la prière : aucune valeur ni puissance ne dépasse la grandeur d'Allah.",
+      "source": "Terminologie du takbir",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الله أكبر",
+          "translit": "Allahu Akbar",
+          "fr": "Allah est le plus grand"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-01",
+      "level": "junior",
+      "question": "Combien d'articles de foi énumère le hadith de Jibril ?",
+      "options": [
+        "Six",
+        "Cinq",
+        "Sept",
+        "Huit"
+      ],
+      "answer": 0,
+      "explanation": "Croire en Allah, Ses anges, Ses livres, Ses messagers, le Jour dernier et le destin, bon ou mauvais.",
+      "source": "Bukhari 50 ; Muslim 8 — hadith de Jibril",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "إيمان",
+          "translit": "iman",
+          "fr": "la foi"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-02",
+      "level": "junior",
+      "question": "Quel ange, selon les traditions, soufflera dans la trompette du Jugement ?",
+      "options": [
+        "Israfil",
+        "Jibril",
+        "Malik",
+        "Azra'il"
+      ],
+      "answer": 0,
+      "explanation": "Le souffle du saur est affirmé dans le Coran (39:68) ; le nom Israfil vient des traditions pieuses rapportées.",
+      "source": "Coran 39:68 ; traditions pieuses (Israfil)",
+      "badge": "hasan",
+      "terms": [
+        {
+          "ar": "الصور",
+          "translit": "as-sur",
+          "fr": "la trompette"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-03",
+      "level": "junior",
+      "question": "Quels anges interrogent le défunt dans la tombe, selon les traditions ?",
+      "options": [
+        "Munkar et Nakir",
+        "Harut et Marut",
+        "Jibril et Mikail",
+        "Ridwan"
+      ],
+      "answer": 0,
+      "explanation": "Munkar et Nakir interrogent le défunt : dogme établi du credo sunnite ; Tirmidhi juge le hadith des noms « hasan gharib ».",
+      "source": "Tirmidhi 1071 (Abu Hurayra) — « hasan gharib » selon Tirmidhi ; Abu Dawud 4753 (Uthman) — sahih selon Al-Albani ; dogme du credo sunnite malikite",
+      "badge": "hasan",
+      "terms": [],
+      "deep": "L'interrogatoire du défunt par deux anges fait partie du credo sunnite transmis dans les manuels de l'école malikite : le programme traditionnel marocain le forme dès le collège via ses manuels de croyance (Murshid al-Mu'in d'Ibn Ashir, corpus sounawa). Ce qui varie selon les savants, ce sont les grades des hadiths qui donnent les noms : Tirmidhi 1071 (Abu Hurayra) est jugé « hasan gharib » par Tirmidhi lui-même, grade hasan confirmé par l'édition Darussalam ; le récit d'Uthman chez Abu Dawud 4753 est jugé sahih par Ibn Hibban et Al-Albani ; d'autres compilateurs restent prudents. Le badge Hasan distingue précisément ce cas : contenu dogmatique sûr, grade textuel discuté. La formulation « selon les traditions » évite d'affirmer plus que les sources."
+    },
+    {
+      "id": "CRO-J-04",
+      "level": "junior",
+      "question": "Que définit le ihsan selon le hadith de Jibril ?",
+      "options": [
+        "Adorer Allah comme si tu Le voyais",
+        "Jeûner tous les lundis",
+        "Donner la moitié de ses biens",
+        "Visiter les malades chaque semaine"
+      ],
+      "answer": 0,
+      "explanation": "« …si tu ne Le vois pas, Lui te voit » : le degré supérieur de la religion, selon Bukhari et Muslim.",
+      "source": "Bukhari 50 ; Muslim 8 — hadith de Jibril",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "إحسان",
+          "translit": "ihsan",
+          "fr": "excellence, bonté"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-05",
+      "level": "junior",
+      "question": "Comment appelle-t-on le Jour du Jugement en arabe ?",
+      "options": [
+        "Yaum al-qiyama",
+        "Laylat al-qadr",
+        "Yaum al-jumu'a",
+        "Yaum al-'arafa"
+      ],
+      "answer": 0,
+      "explanation": "Yaum al-qiyama, « le jour du relèvement » : les créatures sont ressuscitées pour rendre compte de leurs actes.",
+      "source": "Coran 75:1-4 — terminologie coranique",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "يوم القيامة",
+          "translit": "yaum al-qiyama",
+          "fr": "le jour du relèvement"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-01",
+      "level": "adulte",
+      "question": "« Nul d'entre vous ne croit vraiment tant qu'il n'aime pas pour son frère ce qu'il aime pour lui-même » — rapporté par :",
+      "options": [
+        "Tirmidhi seulement",
+        "Bukhari et Muslim",
+        "Ibn Majah",
+        "Ahmad seulement"
+      ],
+      "answer": 1,
+      "explanation": "Hadith d'Anas dans les deux Sahih : la fraternité se mesure à ce que l'on souhaite pour soi-même.",
+      "source": "Bukhari 13 ; Muslim 45 — Kitab al-Iman",
+      "badge": "sahih",
+      "terms": []
+    },
+    {
+      "id": "CRO-A-02",
+      "level": "adulte",
+      "question": "Les noms ar-Rahman et ar-Rahim dérivent tous deux de :",
+      "options": [
+        "rizq",
+        "rahma",
+        "rahb",
+        "hamd"
+      ],
+      "answer": 1,
+      "explanation": "Deux intensités de miséricorde : ar-Rahman embrasse toute la création, ar-Rahim est réservée aux croyants.",
+      "source": "Coran 1:1 — langue du Coran",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الرحمن",
+          "translit": "ar-Rahman",
+          "fr": "l'Immense Miséricorde"
+        },
+        {
+          "ar": "الرحيم",
+          "translit": "ar-Rahim",
+          "fr": "le Miséricordieux"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-03",
+      "level": "adulte",
+      "question": "Quel verset est appelé « le plus grand verset du Coran » selon le hadith ?",
+      "options": [
+        "Ayat al-Kursi (2:255)",
+        "Al-Fatiha (1:1)",
+        "Al-Ikhlas (112:1)",
+        "Le verset de la dette (2:282)"
+      ],
+      "answer": 0,
+      "explanation": "Muslim 810 : Ubayy entend « le plus grand verset » ; le Prophète désigne Ayat al-Kursi (2:255).",
+      "source": "Muslim 810 — hadith d'Ubayy",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "آية الكرسي",
+          "translit": "ayat al-Kursi",
+          "fr": "le verset du Trône"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-04",
+      "level": "adulte",
+      "question": "Que désigne la sunna au sens technique des savants ?",
+      "options": [
+        "Le Coran récit",
+        "Les paroles, actes et approbations du Prophète",
+        "Les fêtes légales",
+        "Les paroles des compagnons"
+      ],
+      "answer": 1,
+      "explanation": "Seconde source de l'islam après le Coran : elle explique, précise et illustre la révélation.",
+      "source": "Usul al-fiqh — terminologie unanime",
+      "badge": "etabli",
+      "terms": []
+    },
+    {
+      "id": "CRO-A-05",
+      "level": "adulte",
+      "question": "Selon un hadith de Muslim, combien de miséricordes Allah a-t-Il créées le jour de la création ?",
+      "options": [
+        "Cent, dont une envoyée sur terre",
+        "Dix, toutes envoyées",
+        "Quatre-vingt-dix-neuf",
+        "Cinquante"
+      ],
+      "answer": 0,
+      "explanation": "Muslim 2752 : cent miséricordes créées — une envoyée sur terre, quatre-vingt-dix-neuf retenues auprès d'Allah.",
+      "source": "Muslim 2752 — hadith d'Anas",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "رحمة",
+          "translit": "rahma",
+          "fr": "miséricorde"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-06",
+      "level": "adulte",
+      "question": "Que signifie taqwa ?",
+      "options": [
+        "La piété : craindre Allah en Lui obéissant",
+        "La patience dans l'épreuve",
+        "La générosité envers les pauvres",
+        "La confiance (tawakkul)"
+      ],
+      "answer": 0,
+      "explanation": "Le taqwa est un bouclier : la conscience d'Allah guide les choix et protège du mal (Coran 2:197).",
+      "source": "Coran 2:197 — langue du Coran",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "تقوى",
+          "translit": "taqwa",
+          "fr": "piété, conscience d'Allah"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-01",
+      "level": "etudiant",
+      "question": "Dans le hadith de Jibril, l'iman se distingue de l'islam car il concerne :",
+      "options": [
+        "Les actes extérieurs",
+        "La foi intérieure des six articles",
+        "Les règles de purification",
+        "Les règles du commerce"
+      ],
+      "answer": 1,
+      "explanation": "L'islam se déclare par les actes (cinq piliers), l'iman s'enracine dans le cœur (six articles) ; le ihsan les couronne.",
+      "source": "Bukhari 50 ; Muslim 8 — hadith de Jibril",
+      "badge": "sahih",
+      "terms": []
+    },
+    {
+      "id": "CRO-EU-02",
+      "level": "etudiant",
+      "question": "« Allah est Beau et aime la beauté » : ce hadith est rapporté par :",
+      "options": [
+        "Muslim",
+        "Bukhari",
+        "Malik dans le Muwatta",
+        "An-Nasa'i"
+      ],
+      "answer": 0,
+      "explanation": "Muslim l'atteste : la beauté recherchée est celle des actes et du cœur, non la vanité.",
+      "source": "Muslim 91 — hadith d'Abu Hurayra",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الجمال",
+          "translit": "al-jamal",
+          "fr": "la beauté"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-03",
+      "level": "etudiant",
+      "question": "« Ton sourire face à ton frère est une aumône » : ce hadith est rapporté par :",
+      "options": [
+        "Bukhari",
+        "Tirmidhi (chaîne bonne)",
+        "Muslim",
+        "Abu Dawud (chaîne faible)"
+      ],
+      "answer": 1,
+      "explanation": "Tirmidhi le note comme hasan : le badge l'assume — une bonne source pour un si petit acte de bienveillance.",
+      "source": "Tirmidhi 1956 — hasan",
+      "badge": "hasan",
+      "terms": []
+    },
+    {
+      "id": "CRO-EU-04",
+      "level": "etudiant",
+      "question": "Selon le Coran 42:11, les attributs d'Allah :",
+      "options": [
+        "Sont affirmés sans aucune ressemblance avec la création",
+        "Sont identiques à ceux des anges",
+        "Ne peuvent pas être mentionnés",
+        "Sont comparables à la lumière du soleil"
+      ],
+      "answer": 0,
+      "explanation": "« Rien ne Lui ressemble » : le verset affirme directement la transcendance d'Allah, au-delà de toute création.",
+      "source": "Coran 42:11",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "صفات",
+          "translit": "sifat",
+          "fr": "attributs divins"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-06",
+      "level": "enfant",
+      "question": "Selon le Coran, qui enregistre nos actions ?",
+      "options": [
+        "Les anges gardiens",
+        "Les nuages",
+        "Les étoiles"
+      ],
+      "answer": 0,
+      "explanation": "« Il y a pour vous des anges gardiens, des scribes nobles qui connaissent vos actes. »",
+      "source": "Coran 82:10-11",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الطيف الحرام",
+          "translit": "al-kātibūn",
+          "fr": "les anges scribes"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-07",
+      "level": "enfant",
+      "question": "Qui est le gardien de l’enfer selon le Coran ?",
+      "options": [
+        "Malik",
+        "Harut",
+        "Ruh al-Qudus"
+      ],
+      "answer": 0,
+      "explanation": "« Ils crieront : Ô Malik ! que ton Seigneur nous achève » — Malik est le gardien nommé.",
+      "source": "Coran 43:77",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "مالك",
+          "translit": "Mālik",
+          "fr": "gardien de l’enfer"
+        }
+      ]
+    },
+    {
+      "id": "CRO-E-08",
+      "level": "enfant",
+      "question": "Comment dit-on « Gloire à Allah » en arabe ?",
+      "options": [
+        "Subhana Allah",
+        "Masha Allah",
+        "Insha Allah"
+      ],
+      "answer": 0,
+      "explanation": "Subhana Allah : célébrer Allah sans défaut — la formule d’étonnement pur.",
+      "source": "Terminologie du dhikr ; usage coranique",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "سبحان الله",
+          "translit": "subḥāna llāh",
+          "fr": "gloire à Allah"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-06",
+      "level": "junior",
+      "question": "Que signifie le mot « shirk » ?",
+      "options": [
+        "Associer à Allah",
+        "Jeûner",
+        "Donner l’aumône",
+        "Prier la nuit"
+      ],
+      "answer": 0,
+      "explanation": "Le shirk est l’association : donner à un autre les droits dus à Allah seul.",
+      "source": "Terminologie coranique ; Coran 4:48",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "شرك",
+          "translit": "shirk",
+          "fr": "association, grande faute"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-07",
+      "level": "junior",
+      "question": "Quel est le plus grand péché selon le hadith de Muslim ?",
+      "options": [
+        "Mourir en associant à Allah",
+        "Mentir à ses parents",
+        "Dormir à l’aube",
+        "Ne pas s’abstiner pendant Ramadan"
+      ],
+      "answer": 0,
+      "explanation": "« Quiconque meurt en associant à Allah entre en enfer » : le shirk est le péché absolu.",
+      "source": "Muslim 92",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "أكبر الذنوب",
+          "translit": "akbar adh-dhunūb",
+          "fr": "le plus grand des péchés"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-08",
+      "level": "junior",
+      "question": "Comment le Coran appelle-t-il l’ange de la mort ?",
+      "options": [
+        "« L’ange de la mort » sans lui donner de nom propre",
+        "‘Azrail",
+        "Ibn Malik",
+        "Sakhr"
+      ],
+      "answer": 0,
+      "explanation": "« Dis : l’ange de la mort, chargé de vous, vous recueillera » — aucun nom propre n’est donné.",
+      "source": "Coran 32:11",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "ملك الموت",
+          "translit": "malak al-mawt",
+          "fr": "l’ange de la mort"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-09",
+      "level": "junior",
+      "question": "Que signifie le mot « tawakkul » ?",
+      "options": [
+        "S’appuyer sur Allah après avoir agi",
+        "Voyager seul",
+        "Jeûner en silence",
+        "Confier ses biens à un ami"
+      ],
+      "answer": 0,
+      "explanation": "« Et quiconque s’appuie sur Allah, Allah suffit » : le tawakkul suit l’effort, pas le remplace.",
+      "source": "Coran 65:3 ; Tirmidhi 2344",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "التوكل",
+          "translit": "tawakkul",
+          "fr": "confiance en Allah"
+        }
+      ]
+    },
+    {
+      "id": "CRO-J-10",
+      "level": "junior",
+      "question": "Que veut dire « dhikr » ?",
+      "options": [
+        "Le rappel, l’évocation d’Allah",
+        "Le jeûne de la lune",
+        "La zakat du mois",
+        "Le chant des oiseaux"
+      ],
+      "answer": 0,
+      "explanation": "« Par le rappel d’Allah, les cœurs s’apaisent » — le dhikr garde le souvenir d’Allah vivant.",
+      "source": "Coran 13:28",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الذكر",
+          "translit": "dhikr",
+          "fr": "l’évocation d’Allah"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-07",
+      "level": "adulte",
+      "question": "Que désigne le « qadar » dans le vocabulaire du credo ?",
+      "options": [
+        "Le décret divin, la prédestination sereine",
+        "La zakat volontaire",
+        "Le pèlerinage mineur",
+        "La prière funéraire"
+      ],
+      "answer": 0,
+      "explanation": "Le hadith de Jibril demande de croire « au décret d’Allah, bon et mauvais » : le qadar fait partie de l’iman.",
+      "source": "Muslim 8",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "القدر",
+          "translit": "qadar",
+          "fr": "le décret divin"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-08",
+      "level": "adulte",
+      "question": "Dans le hadith des « 73 sectes », les savants recommandent surtout :",
+      "options": [
+        "De ne pas s’en servir pour condamner les autres musulmans",
+        "De compter les sectes sur un doigt",
+        "De quitter sa communauté",
+        "De condamner nommément ses voisins"
+      ],
+      "answer": 0,
+      "explanation": "Le hadith est établi ; son usage exclut les frères sur un détail est discuté par les savants.",
+      "source": "Tirmidhi 2640 — hasan gharib ; interprétations savantes discutées",
+      "badge": "discute",
+      "deep": "« Ma communauté se divisera en 73 sectes » (Tirmidhi 2640) : le hadith est établi, mais les savants divergent sur « la secte sauvée » et surtout sur l’usage du hadith. Ibn Kathir, Ibn Taymiyya ou Ibn Hazm discutent de son application : l’exclure l’autre musulman sur un détail secondaire est jugé plus grave que la divergence elle-même. Le jeu enseigne la retenue fraternelle.",
+      "terms": [
+        {
+          "ar": "الملل والنحل",
+          "translit": "al-milal wa-n-niḥal",
+          "fr": "les confessions et les sectes"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-09",
+      "level": "adulte",
+      "question": "Que désigne le « riya », appelé aussi « shirk caché » ?",
+      "options": [
+        "Agir pour être vu des hommes",
+        "Jeûner sans intention",
+        "Réciter trop vite",
+        "Dormir après l’aube"
+      ],
+      "answer": 0,
+      "explanation": "« Je crains pour vous le petit shirk : le riya » — agir pour être vu, pas pour Allah.",
+      "source": "Musnad Ahmad ; as-Sahih al-Jami‘ 5751",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الرياء",
+          "translit": "riyā’",
+          "fr": "le fait de se faire voir"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-10",
+      "level": "adulte",
+      "question": "Comment le hadith appelle-t-il la phrase « la hawla wa la quwwata illa billah » ?",
+      "options": [
+        "Un trésor du Paradis",
+        "Une clef du Paradis",
+        "Une prière complète",
+        "Le mot le plus lourd dans la balance"
+      ],
+      "answer": 0,
+      "explanation": "« Me veux-tu indiquer une parole qui soit un trésor du Paradis ? » : la hawla wa la quwwata.",
+      "source": "Bukhari 6384",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "كنز من كنوز الجنة",
+          "translit": "kanz min kunūz al-janna",
+          "fr": "un trésor du Paradis"
+        }
+      ]
+    },
+    {
+      "id": "CRO-A-11",
+      "level": "adulte",
+      "question": "Le hadith de Muslim promet aux croyants en Paradis :",
+      "options": [
+        "De voir leur Seigneur, comme on voit la pleine lune",
+        "D’entendre Sa voix uniquement",
+        "Rien de particulier",
+        "De voir les anges uniquement"
+      ],
+      "answer": 0,
+      "explanation": "« Vous verrez votre Seigneur comme vous voyez la pleine lune, sans encombre » — croyance établie.",
+      "source": "Muslim 181",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "رؤية الله",
+          "translit": "ru’ya Allah",
+          "fr": "la vision d’Allah en Paradis"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-05",
+      "level": "etudiant",
+      "question": "Que désigne le « tawhid ar-rububiyya » ?",
+      "options": [
+        "L’unicité d’Allah dans Sa création et Sa maîtrise",
+        "L’unicité des noms d’Allah",
+        "L’unicité du culte rendu",
+        "L’unicité des lois et des jugements"
+      ],
+      "answer": 0,
+      "explanation": "« Allah a-t-il créé les cieux et la terre… » : reconnaître Allah seul créateur et maître.",
+      "source": "Manuels de credo sunnite (aqida)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "توحيد الربوبية",
+          "translit": "tawḥīd ar-rubūbiyya",
+          "fr": "unicité de la seigneurie"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-06",
+      "level": "etudiant",
+      "question": "Que désigne le « tawhid al-uluhiyya » ?",
+      "options": [
+        "Adorer Allah seul, sans associé dans le culte",
+        "Croire aux anges uniquement",
+        "Suivre une seule école",
+        "Réciter le Coran d’une seule manière"
+      ],
+      "answer": 0,
+      "explanation": "L’uluhiyya est l’objet du culte : prière, invocation, jeûne — rendus à Allah seul.",
+      "source": "Manuels de credo sunnite (aqida)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "توحيد الألوهية",
+          "translit": "tawḥīd al-ulūhiyya",
+          "fr": "unicité de l’adoration"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-07",
+      "level": "etudiant",
+      "question": "Le sens littéral du mot « kufr » :",
+      "options": [
+        "Couvrir, dissimuler — puis nier la vérité",
+        "Chercher, douter",
+        "Craindre, fuir",
+        "Oublier, négliger"
+      ],
+      "answer": 0,
+      "explanation": "Le kufr « couvre » la vérité comme le cultivateur couvre la graine : d’où nier ce qui est évident.",
+      "source": "Lexiques arabes ; usage coranique (Coran 57:20)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "كفر",
+          "translit": "kufr",
+          "fr": "couverture, négation de la vérité"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-08",
+      "level": "etudiant",
+      "question": "Selon le verset 10:62, qui sont les « awliya » d’Allah ?",
+      "options": [
+        "Ceux qui croient et craignent Allah",
+        "Tous les imams des mosquées",
+        "Les compagnons seulement",
+        "Les anges et les prophètes uniquement"
+      ],
+      "answer": 0,
+      "explanation": "« Les awliya d’Allah : ceux qui croient et craignent » — une définition accessible, sans culte des hommes.",
+      "source": "Coran 10:62-63",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الولي",
+          "translit": "walī",
+          "fr": "ami, protégé d’Allah"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-09",
+      "level": "etudiant",
+      "question": "Jusqu’à quand Allah accepte-t-Il le repentir selon le hadith de Muslim ?",
+      "options": [
+        "Tant que le soleil ne se lève pas à l’ouest",
+        "Tant que l’on n’a pas 40 ans",
+        "Seulement pendant Ramadan",
+        "Seulement avant le premier pèlerinage"
+      ],
+      "answer": 0,
+      "explanation": "« Allah étend Sa main la nuit pour accueillir le repentir du pécheur du jour… jusqu’à ce que le soleil se lève à l’ouest. »",
+      "source": "Muslim 2703",
+      "badge": "sahih",
+      "terms": [
+        {
+          "ar": "الخروج من الغرب",
+          "translit": "ṭulū‘ ash-shams min al-maghrib",
+          "fr": "le lever du soleil à l’ouest"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-10",
+      "level": "etudiant",
+      "question": "Que désigne l’« ‘isma » dans le credo sunnite ?",
+      "options": [
+        "La protection des prophètes contre les grands péchés",
+        "L’interdiction de la musique",
+        "Le voile des femmes",
+        "Le devoir de pèlerinage"
+      ],
+      "answer": 0,
+      "explanation": "Les prophètes sont protégés (ma‘sum) : Allah préserve Sa transmission par eux des erreurs majeures.",
+      "source": "Manuels de credo sunnite (aqida)",
+      "badge": "etabli",
+      "terms": [
+        {
+          "ar": "الصم",
+          "translit": "‘iṣma",
+          "fr": "protection prophétique"
+        }
+      ]
+    },
+    {
+      "id": "CRO-EU-11",
+      "level": "etudiant",
+      "question": "La « bida » (innovation) en usage religieux :",
+      "options": [
+        "Est une pratique nouvelle dont la qualification fait débat entre savants",
+        "Est toujours immédiatement condamnable pour tous",
+        "N’existe pas dans l’islam",
+        "Est toujours obligatoire pour toute la communauté"
+      ],
+      "answer": 0,
+      "explanation": "Le terme est établi ; sa qualification (bonne ou blâmable) est débattue — le jeu n’arbitre pas.",
+      "source": "Terminologie ; ‘Umar (« quelle bonne bida ! ») — Bukhari 4549",
+      "badge": "discute",
+      "deep": "Le mot bida désigne une nouveauté religieuse. ‘Umar a dit « quelle bonne bida ! » devant le rassemblement de Tarawih en groupe (Bukhari 4549), tandis que d’autres contextes condamnent les nouveautés. Les savants classent la bida en bonne ou blâmable selon des règles différentes selon les écoles. Le jeu présente le terme sans trancher entre les écoles, fidèle à sa charte.",
+      "terms": [
+        {
+          "ar": "البدعة",
+          "translit": "bid‘a",
+          "fr": "innovation religieuse"
+        }
+      ]
+    }
+  ]
+}
