@@ -292,3 +292,23 @@
   font-size: clamp(64px, 12vw, 112px);
   text-shadow: 5px 0 0 #1E2340, -5px 0 0 #1E2340, 0 5px 0 #1E2340, 0 -5px 0 #1E2340, 4px 4px 0 #1E2340, -4px -4px 0 #1E2340, 4px -4px 0 #1E2340, -4px 4px 0 #1E2340, 0 10px 0 #1E2340;
 }
+
+/* ── classement en direct : les lignes glissent de l'ancienne place à la nouvelle ── */
+@keyframes rank-slide {
+  0%, 18% { transform: translateY(var(--from)); }
+  70%, 100% { transform: translateY(0); }
+}
+@keyframes rank-panel {
+  0% { opacity: 0; transform: translate(-50%, -14px) scale(0.92); }
+  8%, 88% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -8px) scale(0.97); }
+}
+@keyframes crown-pop {
+  0% { transform: translateY(-26px) scale(0.4) rotate(-25deg); opacity: 0; }
+  60% { transform: translateY(2px) scale(1.25) rotate(8deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0); }
+}
+@keyframes crown-shine {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}

@@ -10,6 +10,8 @@ import {
 import { boardSvgString } from './boardArt';
 import { CATEGORY_COLORS, Player } from './types';
 import { symbolIcon } from './symbols';
+import { cellBadge } from './cellBadge';
+import { CrownSvg } from './Crown';
 
 const BOARD_SVG = boardSvgString();
 const INK = '#1E2340';
@@ -24,6 +26,8 @@ interface Props {
   /** Cases proposées après le lancer : on clique directement sur la case d'arrivée. */
   targets?: PickTarget[] | null;
   onPick?: (id: number) => void;
+  /** 1er du classement : la couronne se pose sur son pion et glisse vers le nouveau 1er. */
+  crownId?: number | null;
 }
 
 function centerOf(id: number): { x: number; y: number } {
@@ -32,7 +36,7 @@ function centerOf(id: number): { x: number; y: number } {
   return polar(BOARD_CENTER, BOARD_CENTER, n.radius, n.angle);
 }
 
-export default function Board2D({ players, currentPlayer, reducedMotion, targets, onPick }: Props) {
+export default function Board2D({ players, currentPlayer, reducedMotion, targets, onPick, crownId = null }: Props) {
   const [hover, setHover] = useState<number | null>(null);
   const transition = reducedMotion ? 'none' : 'transform 380ms cubic-bezier(.3,.8,.4,1)';
   const cur = players[currentPlayer];
@@ -46,7 +50,7 @@ export default function Board2D({ players, currentPlayer, reducedMotion, targets
   return (
     <svg
       viewBox={`0 0 ${BOARD_SIZE} ${BOARD_SIZE}`}
-      className="w-full max-w-[600px] mx-auto select-none rounded-[24px] border-4 border-[#1E2340] shadow-[0_6px_0_#1E2340]"
+      className="w-full mx-auto select-none rounded-[24px] border-4 border-[#1E2340] shadow-[0_6px_0_#1E2340]"
       role="img"
       aria-label="Plateau Al-'Ilm façon Trivial Pursuit : 6 rayons de 3 cases, anneau de 24 cases dont 6 cases fromage, 3 cases duel, 3 cases rejoue et 6 cases avantage"
     >
@@ -65,7 +69,17 @@ export default function Board2D({ players, currentPlayer, reducedMotion, targets
       {/* ── choix de la case d'arrivée : le plateau s'assombrit, les cases possibles brillent ── */}
       {targets && targets.length > 0 && (
         <g>
-          <rect x={0} y={0} width={BOARD_SIZE} height={BOARD_SIZE} rx={20} fill="#0B1220" opacity={0.42} pointerEvents="none" />
+          {/* voile sombre percé aux cases possibles : elles gardent leurs vraies couleurs */}
+          <mask id="pickVeil">
+            <rect x={0} y={0} width={BOARD_SIZE} height={BOARD_SIZE} fill="#FFFFFF" />
+            {targets.map((t) => {
+              const node = nodeById(t.id);
+              return node
+                ? <path key={t.id} d={cellPath(node, 1)} fill="#000000" />
+                : <circle key={t.id} cx={BOARD_CENTER} cy={BOARD_CENTER} r={HUB_RADIUS} fill="#000000" />;
+            })}
+          </mask>
+          <rect x={0} y={0} width={BOARD_SIZE} height={BOARD_SIZE} rx={20} fill="#0B1220" opacity={0.5} mask="url(#pickVeil)" pointerEvents="none" />
           {hoverPath && (
             <g pointerEvents="none">
               <polyline points={hoverPath.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#FFD200"
@@ -78,6 +92,7 @@ export default function Board2D({ players, currentPlayer, reducedMotion, targets
             const d = node ? cellPath(node, 1) : '';
             const c = centerOf(t.id);
             const isHover = hover === t.id;
+            const badge = cellBadge(t.id);
             return (
               <g key={t.id} style={{ cursor: 'pointer' }}
                 onClick={() => onPick?.(t.id)}
@@ -85,17 +100,24 @@ export default function Board2D({ players, currentPlayer, reducedMotion, targets
                 role="button" aria-label={`Aller sur cette case (${t.path.length} pas)`}>
                 {node ? (
                   <>
-                    <path d={d} fill="#FFFFFF" fillOpacity={isHover ? 0.35 : 0.12} stroke="#FFD200" strokeWidth={isHover ? 6 : 4.5}
-                      filter="url(#glow)" className={reducedMotion ? '' : 'animate-[pick-pulse_1.1s_ease-in-out_infinite]'} />
+                    {/* contour blanc + contour à la couleur du fromage de la case ; au survol, la case se teinte de sa couleur */}
+                    <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={isHover ? 10 : 8} />
+                    <path d={d} fill={badge.color} fillOpacity={isHover ? 0.45 : 0} stroke={badge.color} strokeWidth={isHover ? 6 : 4.5}
+                      className={reducedMotion || isHover ? '' : 'animate-[pick-pulse_1.1s_ease-in-out_infinite]'} />
                   </>
                 ) : (
-                  <circle cx={BOARD_CENTER} cy={BOARD_CENTER} r={HUB_RADIUS} fill="#FFFFFF" fillOpacity={0.15} stroke="#FFD200" strokeWidth={5} filter="url(#glow)"
+                  <circle cx={BOARD_CENTER} cy={BOARD_CENTER} r={HUB_RADIUS} fill="#FFD200" fillOpacity={isHover ? 0.3 : 0} stroke="#FFD200" strokeWidth={5} filter="url(#glow)"
                     className={reducedMotion ? '' : 'animate-[pick-pulse_1.1s_ease-in-out_infinite]'} />
                 )}
-                <g style={{ transform: `translate(${c.x}px, ${c.y - 4}px)` }}>
+                <g style={{ transform: `translate(${c.x}px, ${c.y - 30}px)` }} pointerEvents="none">
                   <g className={reducedMotion ? '' : 'animate-[pick-bob_0.9s_ease-in-out_infinite]'}>
-                    <circle r={13} fill="#FFD200" stroke={INK} strokeWidth={2.2} />
-                    <path d="M -5 -3 L 0 4 L 5 -3" fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+                    {/* pastille à la couleur du fromage + type de case (visible même si un pion la cache) */}
+                    <path d="M -6 9 L 0 17 L 6 9 Z" fill={badge.color} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+                    <circle r={isHover ? 15 : 13} fill={badge.color} stroke={INK} strokeWidth={2.4} />
+                    {badge.icon && (
+                      <text y={5} textAnchor="middle" fontSize={badge.icon === '★' ? 17 : 14} fontWeight={900}
+                        fill="#FFFFFF" stroke={INK} strokeWidth={badge.icon === '★' ? 1.2 : 0} paintOrder="stroke">{badge.icon}</text>
+                    )}
                   </g>
                 </g>
               </g>
@@ -110,12 +132,13 @@ export default function Board2D({ players, currentPlayer, reducedMotion, targets
         const rank = sameCell.findIndex((o) => o.id === pl.id);
         const n = sameCell.length;
         const pos = pawnPos(pl.position, rank, n);
-        const r = n > 2 ? 15 : 18;
+        const r = n > 5 ? 12 : n > 2 ? 15 : 18;
         const sym = symbolIcon(pl.symbol);
         const hasSym = !!pl.symbol && pl.symbol !== 'none';
         const isCur = cur?.id === pl.id;
         return (
-          <g key={pl.id} style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, transition }} pointerEvents="none">
+          <g key={pl.id} style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, transition,
+            opacity: targets?.some((t) => t.id === pl.position) ? 0.35 : 1 }} pointerEvents="none">
             {isCur && !reducedMotion && (
               <circle r={r + 6} fill="none" stroke="#FFD200" strokeWidth={3}>
                 <animate attributeName="r" values={`${r + 4};${r + 9};${r + 4}`} dur="1.6s" repeatCount="indefinite" />
@@ -149,6 +172,25 @@ export default function Board2D({ players, currentPlayer, reducedMotion, targets
           </g>
         );
       })}
+
+      {/* ── couronne du 1er : posée sur son pion, elle glisse jusqu'au nouveau 1er ── */}
+      {(() => {
+        const holder = players.find((p) => p.id === crownId);
+        if (!holder) return null;
+        const sameCell = players.filter((o) => o.position === holder.position);
+        const n = sameCell.length;
+        const pos = pawnPos(holder.position, sameCell.findIndex((o) => o.id === holder.id), n);
+        const r = n > 5 ? 12 : n > 2 ? 15 : 18;
+        return (
+          <g pointerEvents="none" style={{ transform: `translate(${pos.x}px, ${pos.y - r - 9}px)`,
+            transition: reducedMotion ? 'none' : 'transform 1100ms cubic-bezier(.5,-0.35,.3,1.35)' }}>
+            <g key={crownId ?? -1} className={reducedMotion ? '' : 'animate-[crown-pop_0.8s_cubic-bezier(.2,1.6,.4,1)]'}
+              style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+              <g filter="url(#pawnShadow)"><CrownSvg scale={r / 11} /></g>
+            </g>
+          </g>
+        );
+      })()}
     </svg>
   );
 }

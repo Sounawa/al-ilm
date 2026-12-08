@@ -2,7 +2,7 @@
 
 // ⓘ Niveaux — fenêtre d'information « que va-t-on me demander à ce niveau ? » (retour ami).
 // Pour CHAQUE thème, montre la question la plus difficile du niveau : le joueur qui ne
-// connaît pas son niveau peut juger avant de choisir (Confirmé plutôt qu'Intermédiaire, etc.).
+// connaît pas son niveau peut juger avant de choisir (Adulte plutôt que Junior, etc.).
 // La bonne réponse reste masquée par défaut pour ne pas se spoiler.
 import { useMemo, useState } from 'react';
 import { ChevronDown, Clock, X } from 'lucide-react';
@@ -14,7 +14,7 @@ const LEVELS: Level[] = ['debutant', 'intermediaire', 'confirme', 'expert'];
 const LEVEL_BLURB: Record<Level, string> = {
   debutant: 'Bases et repères essentiels : les cinq piliers, les grandes figures, les sourates que tout le monde connaît, le vocabulaire de tous les jours. Quatre options, question directe — on apprend en jouant.',
   intermediaire: 'La pratique courante et ses détails : ablutions et prière pas à pas, vie du Prophète ﷺ événement par événement, sens des sourates, compagnons et grandes dates. Question précise, réponses rapprochées.',
-  confirme: 'On entre dans le fiqh malikite (Risāla d\u2019Ibn Abī Zayd, Murshid al-Muʿīn d\u2019Ibn ʿĀshir) et les sciences religieuses : terminologie, références, cas concrets. Pour qui pratique et veut approfondir.',
+  confirme: 'On entre dans le fiqh malikite (Risāla d’Ibn Abī Zayd, Murshid al-Muʿīn d’Ibn ʿĀshir) et les sciences religieuses : terminologie, références, cas concrets. Pour qui pratique et veut approfondir.',
   expert: 'Le plus corsé : Mukhtaṣar de Khalīl, usūl, sciences du hadīth, successions, récitations, finesses historiques et doctrinales. Sources nominatives, distracteurs savants — réservé aux amoureux du minhāj.',
 };
 

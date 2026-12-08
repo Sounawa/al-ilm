@@ -14,6 +14,7 @@ import {
   RIM_INNER, RIM_OUTER, SPOKE_CELLS, SPOKE_WIDTH,
 } from './board';
 import { boardSvgString } from './boardArt';
+import { cellBadge } from './cellBadge';
 import type { PickTarget } from './Board2D';
 
 export interface DiceState { value: number; nonce: number; settled: boolean }
@@ -28,6 +29,8 @@ interface Props {
   dice?: DiceState | null;
   /** Le navigateur a perdu le contexte WebGL (mémoire) : on bascule en 2D au lieu de planter. */
   onContextLost?: () => void;
+  /** 1er du classement : couronne dorée au-dessus de son pion, qui vole vers le nouveau 1er. */
+  crownId?: number | null;
 }
 
 // 640 px du dessin = 10 unités de scène
@@ -62,7 +65,8 @@ function centerOf(id: number): { x: number; y: number } {
 }
 
 /** Contour d'une case (coordonnées SVG) → forme plate posée sur le plateau. */
-function cellShapeGeo(id: number): THREE.BufferGeometry {
+/** Contour d'une case, en coordonnées de forme (x, -y) autour du centre du plateau. */
+function cellPts(id: number): THREE.Vector2[] {
   const c = BOARD_CENTER;
   const pts: { x: number; y: number }[] = [];
   if (id === HUB) {
@@ -81,11 +85,34 @@ function cellShapeGeo(id: number): THREE.BufferGeometry {
       for (const [r, o] of [[r0, -w], [r1, -w], [r1, w], [r0, w]]) pts.push({ x: c + ux * r - uy * o, y: c + uy * r + ux * o });
     }
   }
+  return pts.map((p) => new THREE.Vector2((p.x - c) * U, -(p.y - c) * U));
+}
+
+function cellShapeGeo(id: number): THREE.BufferGeometry {
   // forme : (x, -y) puis rotateX(-90°) → scène (x, 0, y)
-  const shape = new THREE.Shape(pts.map((p) => new THREE.Vector2((p.x - c) * U, -(p.y - c) * U)));
-  const g = new THREE.ShapeGeometry(shape);
+  const g = new THREE.ShapeGeometry(new THREE.Shape(cellPts(id)));
   g.rotateX(-Math.PI / 2);
   return g;
+}
+
+/** Pastille ronde (couleur du fromage + icône du type de case) toujours tournée vers la caméra. */
+function badgeSprite(color: string, icon: string): THREE.Sprite {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  const g = cv.getContext('2d')!;
+  g.beginPath(); g.arc(64, 64, 56, 0, Math.PI * 2);
+  g.fillStyle = color; g.fill();
+  g.lineWidth = 10; g.strokeStyle = '#1E2340'; g.stroke();
+  g.font = '900 64px system-ui, "Apple Color Emoji", sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 6; g.strokeStyle = '#1E2340';
+  if (icon === '★') g.strokeText(icon, 64, 68);
+  g.fillStyle = '#FFFFFF'; g.fillText(icon, 64, 68);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, toneMapped: false }));
+  sp.scale.set(0.42, 0.42, 1);
+  return sp;
 }
 
 /** Face de dé dessinée (points bleu nuit sur ivoire). */
@@ -137,12 +164,15 @@ function disposeMesh(m: THREE.Object3D) {
   });
 }
 
-export default function Board3D({ players, currentPlayer, perf, targets, onPick, dice, onContextLost }: Props) {
+export default function Board3D({ players, currentPlayer, perf, targets, onPick, dice, onContextLost, crownId = null }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const tokensRef = useRef<Map<number, TokenState>>(new Map());
   const controlsRef = useRef<OrbitControls | null>(null);
   const bobRef = useRef(-1);
+  const crownIdRef = useRef<number | null>(crownId);
+  crownIdRef.current = crownId;
+  const crownRef = useRef<{ mesh: THREE.Group | null; shown: boolean }>({ mesh: null, shown: false });
   const targetsGroupRef = useRef<THREE.Group | null>(null);
   const pickRef = useRef<{ targets: PickTarget[] | null | undefined; onPick?: (id: number) => void; from: number }>({ targets: null, from: HUB });
   const dieRef = useRef<{ mesh: THREE.Mesh | null; anim: DieAnim | null; nonce: number }>({ mesh: null, anim: null, nonce: -1 });
@@ -266,6 +296,26 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
     scene.add(die);
     dieRef.current.mesh = die;
 
+    // couronne du 1er : bandeau doré + 5 pointes avec perles
+    const crown = new THREE.Group();
+    const gold = new THREE.MeshStandardMaterial({ color: '#FFC21A', metalness: 0.55, roughness: 0.28, emissive: '#7A5200', emissiveIntensity: 0.25 });
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 28, 1, true), gold);
+    band.material.side = THREE.DoubleSide;
+    crown.add(band);
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 10), gold);
+      spike.position.set(Math.cos(a) * 0.19, 0.12, Math.sin(a) * 0.19);
+      crown.add(spike);
+      const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), new THREE.MeshStandardMaterial({ color: k % 2 ? '#1E5FE6' : '#E8178A', roughness: 0.3 }));
+      pearl.position.set(Math.cos(a) * 0.19, 0.21, Math.sin(a) * 0.19);
+      crown.add(pearl);
+    }
+    crown.traverse((o) => { (o as THREE.Mesh).castShadow = !perf; });
+    crown.visible = false;
+    scene.add(crown);
+    crownRef.current = { mesh: crown, shown: false };
+
     // clic : rayon vers le dessus du plateau → case la plus proche
     const ray = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
@@ -331,7 +381,8 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
         hoverGroup.add(dot);
       });
       // case visée : anneau doré plus marqué
-      const ring = new THREE.Mesh(cellShapeGeo(id), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false }));
+      // case visée : elle se teinte de la couleur de son fromage
+      const ring = new THREE.Mesh(cellShapeGeo(id), new THREE.MeshBasicMaterial({ color: cellBadge(id).color, transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false }));
       ring.position.y = TOP + 0.008;
       hoverGroup.add(ring);
     };
@@ -380,6 +431,29 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
         t.bob.position.y = id === bobRef.current && !perf ? 0.03 + Math.sin(el * 2.4) * 0.03 : 0;
         t.halo.rotation.z += dt * 1.2;
       }
+      // couronne : suit le pion du 1er ; si le 1er change, elle s'envole en arc jusqu'au nouveau
+      const cr = crownRef.current;
+      if (cr.mesh) {
+        const holder = crownIdRef.current === null ? undefined : tokensRef.current.get(crownIdRef.current);
+        cr.mesh.visible = !!holder;
+        if (!holder) cr.shown = false;
+        else {
+          const k = holder.group.scale.x;
+          const target = holder.group.position.clone();
+          target.y += 0.5 * k;
+          cr.mesh.scale.setScalar(k);
+          if (!cr.shown) { cr.mesh.position.copy(target); cr.shown = true; }
+          const flat = new THREE.Vector3(cr.mesh.position.x, 0, cr.mesh.position.z);
+          const tf = new THREE.Vector3(target.x, 0, target.z);
+          const dist = flat.distanceTo(tf);
+          if (dist < 0.01) cr.mesh.position.set(target.x, target.y + Math.sin(el * 2.2) * 0.03, target.z);
+          else {
+            flat.lerp(tf, Math.min(1, dt * 3.2));
+            cr.mesh.position.set(flat.x, target.y + Math.min(1.4, dist * 0.55), flat.z);
+          }
+          cr.mesh.rotation.y += dt * (dist > 0.05 ? 6 : 1.2);
+        }
+      }
       // parts qui tombent dans le camembert
       dropsRef.current = dropsRef.current.filter((d) => {
         d.t = Math.min(1, d.t + dt / 0.8);
@@ -391,8 +465,9 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
       });
       const tg = targetsGroupRef.current;
       if (tg) tg.children.forEach((m, i) => {
-        if (m.userData.kind === 'glow') ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = 0.62 + 0.25 * Math.sin(el * 5 + i);
+        if (m.userData.kind === 'glow') ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = 0.1 + 0.1 * Math.sin(el * 5 + i);
         if (m.userData.kind === 'arrow') { m.position.y = m.userData.baseY + Math.sin(el * 4 + i) * 0.08; m.rotation.y += dt * 2; }
+        if (m.userData.kind === 'arrow-tag') m.position.y = m.userData.baseY + Math.sin(el * 4 + i - 1) * 0.08;
       });
       const d = dieRef.current;
       if (d.anim && d.mesh) {
@@ -512,7 +587,7 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
       const rank = same.findIndex((o) => o.id === pl.id);
       const p = pawnPos(pl.position, rank, same.length);
       t.target.copy(toWorld(p.x, p.y, TOP + 0.005));
-      t.group.scale.setScalar(same.length > 2 ? 0.75 : 1);
+      t.group.scale.setScalar(same.length > 5 ? 0.6 : same.length > 2 ? 0.75 : 1);
     }
   }, [players, currentPlayer, ready]);
 
@@ -524,24 +599,42 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
     hoverResetRef.current();
     if (!targets || !targets.length) return;
     // comme en 2D : le plateau s'assombrit, seules les cases possibles restent lumineuses
-    const dim = new THREE.Mesh(new THREE.PlaneGeometry(BOARD_W, BOARD_W), new THREE.MeshBasicMaterial({ color: '#0B1220', transparent: true, opacity: 0.45, depthWrite: false, toneMapped: false }));
-    dim.rotation.x = -Math.PI / 2;
+    // … mais les cases possibles sont des « trous » dans le voile : elles gardent leurs vraies couleurs
+    const hw = BOARD_W / 2;
+    const veil = new THREE.Shape([new THREE.Vector2(-hw, -hw), new THREE.Vector2(hw, -hw), new THREE.Vector2(hw, hw), new THREE.Vector2(-hw, hw)]);
+    targets.forEach((t) => veil.holes.push(new THREE.Path(cellPts(t.id))));
+    const veilGeo = new THREE.ShapeGeometry(veil);
+    veilGeo.rotateX(-Math.PI / 2);
+    const dim = new THREE.Mesh(veilGeo, new THREE.MeshBasicMaterial({ color: '#0B1220', transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false }));
     dim.position.y = TOP + 0.004;
     g.add(dim);
     targets.forEach((t) => {
-      const glow = new THREE.Mesh(cellShapeGeo(t.id), new THREE.MeshBasicMaterial({ color: '#FFE14D', transparent: true, opacity: 0.7, depthWrite: false, toneMapped: false }));
+      // léger voile clair qui pulse + contour jaune : la couleur de la case reste lisible
+      const glow = new THREE.Mesh(cellShapeGeo(t.id), new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.12, depthWrite: false, toneMapped: false }));
+      const edgePts = cellPts(t.id).map((v) => new THREE.Vector3(v.x, 0, -v.y));
+      const badge = cellBadge(t.id);
+      const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(edgePts), new THREE.LineBasicMaterial({ color: badge.color, toneMapped: false }));
+      edge.position.y = TOP + 0.008;
+      g.add(edge);
       glow.position.y = TOP + 0.006;
       glow.userData.kind = 'glow';
       g.add(glow);
       const n = nodeById(t.id);
       const c = n ? polar(BOARD_CENTER, BOARD_CENTER, n.radius, n.angle) : { x: BOARD_CENTER, y: BOARD_CENTER };
-      const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.46, 4), new THREE.MeshStandardMaterial({ color: '#FFD200', emissive: '#FFB000', emissiveIntensity: 0.6 }));
+      // losange volant à la couleur du fromage de la case, avec le type de case au-dessus
+      const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.46, 4), new THREE.MeshStandardMaterial({ color: badge.color, emissive: badge.color, emissiveIntensity: 0.45 }));
       arrow.rotation.x = Math.PI; // pointe vers le bas
       arrow.castShadow = true;
       const p = toWorld(c.x, c.y, TOP + 0.85);
       arrow.position.copy(p);
       arrow.userData = { kind: 'arrow', baseY: p.y };
       g.add(arrow);
+      if (badge.icon) {
+        const tag = badgeSprite(badge.color, badge.icon);
+        tag.position.set(p.x, p.y + 0.42, p.z);
+        tag.userData = { kind: 'arrow-tag', baseY: p.y + 0.42 };
+        g.add(tag);
+      }
     });
   }, [targets, ready]);
 
@@ -563,10 +656,10 @@ export default function Board3D({ players, currentPlayer, perf, targets, onPick,
   }, [dice, ready]);
 
   return (
-    <div className="relative w-full max-w-[600px] mx-auto">
+    <div className="relative w-full mx-auto">
       <div
         ref={mountRef}
-        className="w-full h-[420px] md:h-[520px] rounded-[24px] overflow-hidden border-4 border-[#1E2340] shadow-[0_6px_0_#1E2340]"
+        className="w-full aspect-square max-h-[calc(100vh-100px)] rounded-[24px] overflow-hidden border-4 border-[#1E2340] shadow-[0_6px_0_#1E2340]"
         style={{ background: 'radial-gradient(circle at 50% 30%, #FFFFFF, #BFE7F8 45%, #7CC8EC)', cursor: targets?.length ? 'pointer' : 'grab' }}
         role="img"
         aria-label="Vue 3D du plateau Al-'Ilm façon Trivial Pursuit : glisser pour tourner, molette pour zoomer, toucher une case dorée pour s'y rendre"

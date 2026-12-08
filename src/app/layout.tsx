@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Al-'Ilm — Le quiz islamique qui explique",
   description:
-    "Quiz de culture islamique sunnite Al-'Ilm : plateau circulaire 2D/3D façon Trivial Pursuit, 6 catégories, 2000 questions sourcées et badgées sur 4 niveaux, modes Classique / Équipes / Coopératif, mode Professeur, hot-seat 2-6 joueurs, hors-ligne (PWA).",
+    "Quiz de culture islamique sunnite Al-'Ilm : plateau circulaire 2D/3D façon Trivial Pursuit, 6 catégories, 2000 questions sourcées et badgées sur 4 niveaux, modes Classique / Équipes / Coopératif, mode Professeur, hot-seat 2-8 joueurs, hors-ligne (PWA).",
   keywords: ["Al-'Ilm", "quiz islamique", "culture islamique", "jeu de société", "sunnite", "famille"],
   authors: [{ name: "Projet Al-'Ilm" }],
   manifest: "/manifest.webmanifest",

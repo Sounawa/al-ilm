@@ -119,6 +119,14 @@ export const sfx = {
     tone(233, 0.32, { type: 'square', vol: 0.12, delay: 0.16 });
   },
   /** Fromage gagné : arpège joyeux + scintillement, calé sur l'animation qui vole au camembert. */
+  /** Bagarre pour un fromage : coups étouffés « paf / bim / pow ». */
+  fight() {
+    count('fight');
+    [0, 0.17, 0.31, 0.5, 0.62, 0.8].forEach((d, i) => {
+      noise(0.09, { freq: 500 + (i % 3) * 350, q: 1.5, vol: 0.32, delay: d });
+      tone(170 - (i % 2) * 40, 0.08, { type: 'square', vol: 0.1, delay: d, to: 70 });
+    });
+  },
   win() {
     count('win');
     [C5, E5, G5, C6].forEach((f, i) => tone(f, 0.22, { vol: 0.26, delay: i * 0.085 }));

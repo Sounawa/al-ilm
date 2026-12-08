@@ -60,6 +60,8 @@ export interface Player {
   points: number;
   duelsWon: number;
   skipNext?: boolean; // carte événement : passe son prochain tour
+  hubAnchor?: boolean; // carte « Ancrage au centre » : 1 question finale ratée sans ressortir (automatique)
+  mustLeaveHub?: boolean; // a raté la question finale : doit ressortir du centre avant de retenter
   cards?: string[];   // cartes AVANTAGE gardées pour plus tard (ids), utilisables à son tour
 }
 
@@ -73,17 +75,17 @@ export interface LogEntry {
 
 /** Couleurs vives façon Trivial Pursuit — LA source unique pour la 2D ET la 3D. */
 export const CATEGORY_COLORS: Record<string, string> = {
-  coran: '#12A9E8',      // bleu
+  coran: '#1E5FE6',      // bleu roi (bien distinct du vert)
   sira: '#FFD200',       // jaune
   piliers: '#5DBB46',    // vert
-  histoire: '#E8178A',   // rose (le rouge du Trivial Pursuit)
+  histoire: '#E0007A',   // rose fuchsia profond (bien distinct de l'orange)
   compagnons: '#8B2FB8', // violet
-  croyance: '#F7931E',   // orange
+  croyance: '#FF9500',   // orange vif
 };
 
 /** Variantes pour le TEXTE sur fond clair (journal, étiquettes) — lisibles. */
 export const CATEGORY_TEXT: Record<string, string> = {
-  coran: '#0A7FB3',
+  coran: '#1747B0',
   sira: '#9A7300',
   piliers: '#3A8A27',
   histoire: '#C2126F',
@@ -98,7 +100,9 @@ export function headerTextOn(bg: string): string {
 }
 
 // couleurs vives des pions, distinctes des 6 couleurs de thème (DA du plateau)
-export const PLAYER_COLORS = ['#FF5A5F', '#00B8A9', '#4C6FFF', '#B5651D', '#607D8B', '#C0CA33'];
+/** Nombre max de joueurs (le plateau n'a que 6 parts, mais on peut être plus nombreux). */
+export const MAX_PLAYERS = 8;
+export const PLAYER_COLORS = ['#FF5A5F', '#00B8A9', '#4C6FFF', '#B5651D', '#607D8B', '#C0CA33', '#9C27B0', '#FF9800'];
 /** Anciennes couleurs (parties sauvegardées avant la DA plateau) → nouvelles. */
 export const OLD_PLAYER_COLORS = ['#E0B457', '#7FA6C9', '#9BC49B', '#D68C9B', '#B79BD6', '#C9A961'];
 

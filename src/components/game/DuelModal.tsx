@@ -13,6 +13,8 @@ import { duelStakes } from './board';
 import { CATEGORY_COLORS as CAT_HEX, Question } from './types';
 import { symbolIcon } from './symbols';
 import { Camembert } from './Animations';
+import { Crown } from './Crown';
+import RankBadge from './RankBadge';
 import { mascotStandalone } from './boardArt';
 
 export interface DuelPlayer {
@@ -21,6 +23,8 @@ export interface DuelPlayer {
   color: string;
   symbol?: string;
   parts: Record<string, boolean>;
+  title?: string | null;
+  crown?: boolean;
 }
 
 interface Props {
@@ -64,12 +68,20 @@ function Avatar({ p, size }: { p: DuelPlayer; size: number }) {
   );
 }
 
-function wedgeCount(p: DuelPlayer) { return Object.values(p.parts).filter(Boolean).length; }
 
-function PlayerTile({ p, names, selected, onClick }: {
-  p: DuelPlayer; names: { category: string; name: string }[]; selected?: boolean; onClick?: () => void;
+/** Jeton du joueur : son camembert avec les fromages qu'il a, à sa couleur. */
+function Token({ p, size }: { p: DuelPlayer; size: number }) {
+  return (
+    <span className="relative rounded-full bg-white p-1 shrink-0" style={{ border: `3px solid ${INK}`, boxShadow: `0 4px 0 ${INK}` }}>
+      {p.crown && <span className="absolute -top-5 left-1/2 -translate-x-1/2"><Crown size={28} /></span>}
+      <Camembert parts={p.parts} color={p.color} size={size} />
+    </span>
+  );
+}
+
+function PlayerTile({ p, selected, onClick }: {
+  p: DuelPlayer; selected?: boolean; onClick?: () => void;
 }) {
-  const n = wedgeCount(p);
   return (
     <button onClick={onClick} disabled={!onClick}
       className={`relative w-full text-left rounded-[22px] bg-white px-4 py-3.5 transition-all ${onClick ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'}`}
@@ -84,20 +96,14 @@ function PlayerTile({ p, names, selected, onClick }: {
           <Check size={18} color="#fff" strokeWidth={4} />
         </span>
       )}
+      {/* épuré : logo, nom (+ couronne), surnom, jeton avec ses fromages. Rien d'autre. */}
       <span className="flex items-center gap-3">
         <Avatar p={p} size={50} />
         <span className="min-w-0 flex-1">
-          <span className="block text-lg font-black truncate" style={{ color: INK }}>{p.name}</span>
-          <span className="block text-xs font-bold text-[#5B6385]">{n} fromage{n > 1 ? 's' : ''} sur 6</span>
+          <span className="flex items-center gap-1.5 text-lg font-black truncate" style={{ color: INK }}><RankBadge crown={p.crown} title={p.title} />{p.name}</span>
+          {p.title && <span className="block text-[13px] font-black text-[#5B3B9C]">{p.title}</span>}
         </span>
-        <Camembert parts={p.parts} color={p.color} size={52} />
-      </span>
-      <span className="mt-2.5 flex flex-wrap gap-1.5 min-h-[22px]">
-        {n === 0 && <span className="text-xs font-bold text-[#8A90AD]">Aucun fromage pour l’instant</span>}
-        {names.filter((c) => p.parts[c.category]).map((c) => (
-          <span key={c.category} className="text-[11px] rounded-full px-2 py-0.5 font-black text-white"
-            style={{ background: CAT_HEX[c.category], border: `2px solid ${INK}` }}>{c.name}</span>
-        ))}
+        <Camembert parts={p.parts} color={p.color} size={56} />
       </span>
     </button>
   );
@@ -322,12 +328,13 @@ export default function DuelModal({
           {/* ── 1. choix de l'adversaire : sélection puis confirmation ── */}
           {stage === 'choose' && (
             <div>
+              <div className="flex justify-center mb-3"><Token p={attacker} size={64} /></div>
               <p className="text-[15px] font-bold mb-4 text-[#4A5275]">
                 <span className="font-black" style={{ color: INK }}>{attacker.name}</span>, qui veux-tu défier ? Regarde ses fromages, touche sa carte, puis valide.
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {candidates.map((c) => (
-                  <PlayerTile key={c.id} p={c} names={categories} selected={chosenId === c.id} onClick={() => setChosenId(c.id)} />
+                  <PlayerTile key={c.id} p={c} selected={chosenId === c.id} onClick={() => setChosenId(c.id)} />
                 ))}
               </div>
               <div className="mt-6 flex justify-center">
@@ -350,16 +357,14 @@ export default function DuelModal({
                 </button>
               )}
               <div className="flex items-center justify-center gap-4 mb-4">
-                <span className="flex flex-col items-center gap-1"><Avatar p={attacker} size={54} /><span className="text-sm font-black max-w-[110px] truncate">{attacker.name}</span></span>
+                <Token p={attacker} size={72} />
                 <span className="text-3xl font-black italic" style={{ color: DUEL_RED, textShadow: `2px 2px 0 ${INK}` }}>VS</span>
-                <span className="flex flex-col items-center gap-1"><Avatar p={defender} size={54} /><span className="text-sm font-black max-w-[110px] truncate">{defender.name}</span></span>
+                <Token p={defender} size={72} />
               </div>
               <p className="text-[15px] font-bold mb-4 text-center text-[#4A5275]">Le thème choisi, c’est le fromage en jeu. Bonne réponse : on le gagne. Mauvaise : on le perd si on l’avait.</p>
               <div className="grid sm:grid-cols-2 gap-3">
                 {categories.map((c) => {
                   const col = categoryColors[c.category];
-                  const aHas = !!attacker.parts[c.category];
-                  const dHas = !!defender.parts[c.category];
                   return (
                     <button key={c.category} onClick={() => pickTheme(c.category)}
                       className="jeu-btn flex items-center gap-2.5 bg-white px-2.5 py-2 text-left" style={{ borderColor: INK }}>
@@ -368,9 +373,6 @@ export default function DuelModal({
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[15px] font-black leading-tight" style={{ color: INK }}>{c.name}</span>
-                        <span className="block text-[11.5px] font-bold text-[#5B6385] leading-snug">
-                          Toi : {aHas ? 'à défendre' : 'à gagner'} · {defender.name} : {dHas ? 'à défendre' : 'à gagner'}
-                        </span>
                       </span>
                     </button>
                   );

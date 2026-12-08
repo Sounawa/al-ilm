@@ -210,13 +210,13 @@ export function pawnPos(id: number, rank: number, n: number): { x: number; y: nu
   const cx = BOARD_CENTER;
   if (id === HUB) {
     const a = (rank * 360) / Math.max(n, 1) + 30;
-    const p = polar(cx, cx, n > 1 ? 30 : 0, a);
+    const p = polar(cx, cx, n > 6 ? 40 : n > 1 ? 30 : 0, a);
     return p;
   }
   const node = nodeById(id)!;
   const p = polar(cx, cx, node.radius, node.angle);
   const perp = ((node.angle + 90) * Math.PI) / 180;
-  const spread = (rank - (n - 1) / 2) * 15;
+  const spread = (rank - (n - 1) / 2) * (n > 5 ? 11 : 15);
   return { x: p.x + spread * Math.cos(perp), y: p.y + spread * Math.sin(perp) };
 }
 
@@ -240,7 +240,7 @@ export function nodeAt(x: number, y: number): number | null {
 export type CardEffect =
   | 'rejouer' | 'forward2' | 'back2' | 'back3' | 'free_wedge' | 'lose_wedge' | 'steal_next'
   | 'joker_hint' | 'joker_fifty' | 'joker_second' | 'freeze_next' | 'bonus_points' | 'goto_head'
-  | 'skip_self' | 'swap_prev' | 'all_back' | 'duel' | 'lose_joker' | 'lose_points';
+  | 'skip_self' | 'swap_prev' | 'all_back' | 'duel' | 'lose_joker' | 'lose_points' | 'hub_anchor';
 
 export interface EventCard {
   id: string;
@@ -263,6 +263,7 @@ export const EVENT_CARDS: EventCard[] = [
   { id: 'raccourci', title: 'Raccourci', desc: 'Allez directement sur la case fromage de votre choix et répondez à sa question.', effect: 'goto_head', tone: 'good' },
   { id: 'echange', title: 'Échange de places', desc: 'Échangez votre case avec celle du joueur précédent.', effect: 'swap_prev', tone: 'good' },
   { id: 'retard', title: 'Retard collectif', desc: 'Tous les autres joueurs reculent d\u2019une case.', effect: 'all_back', tone: 'good' },
+  { id: 'ancrage', title: 'Ancrage au centre', desc: 'S\u2019active toute seule : si vous ratez la question finale, vous restez au centre et retentez au tour suivant, sans ressortir. Une seule fois.', effect: 'hub_anchor', tone: 'good' },
   { id: 'defi', title: 'Défi !', desc: 'Défiez l\'adversaire de votre choix : duel sur la couleur de cette case.', effect: 'duel', tone: 'good' },
   // ── désavantages (malus) ──
   { id: 'sabr', title: 'Sabr (patience)', desc: 'Reculez de 2 cases, sans question à l’arrivée. La patience aussi est un chemin.', effect: 'back2', tone: 'bad' },
@@ -314,23 +315,38 @@ export function categoryMeta(): Bank['categories'] {
   return bank.categories;
 }
 
-/** Pioche une question : banque + questions personnalisées du mode Professeur (extra). */
+/**
+ * Pioche une question : banque + questions personnalisées du mode Professeur (extra).
+ * Dans une même partie, jamais deux fois la même question (tant qu'il en reste dans le thème),
+ * et on évite une question dont la bonne réponse a déjà été donnée dans ce thème
+ * (ex. deux questions qui ont « Salman al-Farisi » pour réponse) : sinon c'est trop facile.
+ * Thème entièrement épuisé : on repart de la question posée il y a le plus longtemps.
+ */
 export function pickQuestion(
   category: string, level: Level, used: string[], extra: Question[] = [],
 ): Question | null {
   const prefix = catPrefix(category);
   if (!prefix) return null; // catégorie inconnue : aucun tirage
-  for (const lv of [level, ...LEVEL_ORDER.filter((l) => l !== level)]) {
-    const pool = bank.questions.filter(
-      (q) => q.id.startsWith(prefix) && q.level === lv && !used.includes(q.id),
-    ).concat(extra.filter((q) => q.category === category && q.level === lv && !used.includes(q.id)));
-    if (pool.length > 0) return pool[Math.floor(Math.random() * pool.length)];
-  }
-  // secours : toutes questions de la catégorie, réinitialisées
   const all = bank.questions.filter((q) => q.id.startsWith(prefix))
     .concat(extra.filter((q) => q.category === category));
-  if (all.length > 0) return all[Math.floor(Math.random() * all.length)];
-  return null;
+  if (all.length === 0) return null;
+  const usedSet = new Set(used);
+  const answerOf = (q: Question) => (q.options[q.answer] ?? '').trim().toLowerCase();
+  const givenAnswers = new Set(all.filter((q) => usedSet.has(q.id)).map(answerOf));
+  const rand = (pool: Question[]) => pool[Math.floor(Math.random() * pool.length)];
+  // 1) niveau du joueur d'abord, puis les autres niveaux ; d'abord sans réponse déjà donnée
+  for (const avoidAnswers of [true, false]) {
+    for (const lv of [level, ...LEVEL_ORDER.filter((l) => l !== level)]) {
+      const pool = all.filter((q) => q.level === lv && !usedSet.has(q.id) && (!avoidAnswers || !givenAnswers.has(answerOf(q))));
+      if (pool.length > 0) return rand(pool);
+    }
+  }
+  // 2) tout le thème a été posé : la question la plus ancienne revient en premier
+  for (const id of used) {
+    const q = all.find((x) => x.id === id);
+    if (q) return q;
+  }
+  return rand(all);
 }
 
 function catPrefix(category: string): string {

@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpenText, CheckCircle2, Dice5, Eye, EyeOff, Gem, GraduationCap, Info, Landmark, MoonStar,
-  Play, Plus, Presentation, RotateCcw, ScrollText, Search, ShieldAlert, Sparkles, Star, Swords,
+  Play, Plus, Presentation, RotateCcw, ScrollText, Sparkles, Star, Swords,
   Timer, Trash2, Trophy, Volume2, VolumeX,
 } from 'lucide-react';
 import Board2D from './Board2D';
@@ -19,13 +19,15 @@ import {
   EventCard, HUB, JOKERS, NODES, bank, backwardStep, cardById, duelStakes,
   nodeById, pickQuestion, reachableTargets, shuffledDeck, SECTOR_CATS,
 } from './board';
-import { CardReveal, DiceThrow, PickBanner, WedgeWin } from './Animations';
+import { CardReveal, DiceThrow, PickBanner, StealFight, WedgeWin } from './Animations';
+import { DuelScene, DuelSceneSpec, duelScene } from './DuelScenes';
 import type { PickTarget } from './Board2D';
 import type { DiceState } from './Board3D';
 import BoardBoundary from './BoardBoundary';
+import { standings, trackSince, type Standing } from './ranking';
 import {
-  BADGE_META, CATEGORY_COLORS, CATEGORY_TEXT, CUSTOM_KEY, GameOptions, JokerCard, JokerKind,
-  LEVEL_META, Level, LogEntry, Player, PLAYER_COLORS, OLD_PLAYER_COLORS, Question, TEAM_NAMES,
+  CATEGORY_COLORS, CATEGORY_TEXT, CUSTOM_KEY, GameOptions, JokerCard, JokerKind,
+  LEVEL_META, Level, LogEntry, MAX_PLAYERS, Player, PLAYER_COLORS, OLD_PLAYER_COLORS, Question, TEAM_NAMES,
 } from './types';
 import { TOKEN_SYMBOLS, symbolIcon } from './symbols';
 
@@ -49,14 +51,9 @@ const CAT_ICONS: Record<string, React.ReactNode> = {
   croyance: <Gem size={15} aria-hidden />,
 };
 
-const BADGE_ICONS: Record<string, React.ReactNode> = {
-  sahih: <CheckCircle2 size={14} aria-hidden />,
-  etabli: <BookOpenText size={14} aria-hidden />,
-  hasan: <ShieldAlert size={14} aria-hidden />,
-  discute: <Search size={14} aria-hidden />,
-};
 
 type Phase = 'home' | 'setup' | 'playing' | 'winner' | 'editor' | 'prof';
+const PASS_ID = -999; // « case » spéciale : rester sur place et passer son tour
 type LandedKind = 'head' | 'cell' | 'final' | 'avantage';
 type Modal =
   | null
@@ -104,13 +101,13 @@ const MAX_EXTRA_ROLLS = 4; // garde-fou : rejouer (case + cartes) ne peut pas bo
 export default function Game() {
   const [phase, setPhase] = useState<Phase>('home');
   // difficulté propre à chaque joueur (la même table peut mêler Débutant et Expert)
-  const [levels, setLevels] = useState<Level[]>(['intermediaire', 'intermediaire', 'intermediaire', 'intermediaire', 'intermediaire', 'intermediaire']);
+  const [levels, setLevels] = useState<Level[]>(Array(MAX_PLAYERS).fill('intermediaire'));
   const [senior, setSenior] = useState(false);
   const [opts, setOpts] = useState<GameOptions>(DEFAULT_OPTS);
   const [playerCount, setPlayerCount] = useState(2);
-  const [names, setNames] = useState<string[]>(['', '', '', '', '', '']);
+  const [names, setNames] = useState<string[]>(Array(MAX_PLAYERS).fill(''));
   const [colors, setColors] = useState<string[]>([...PLAYER_COLORS]);
-  const [symbols, setSymbols] = useState<string[]>(['none', 'none', 'none', 'none', 'none', 'none']);
+  const [symbols, setSymbols] = useState<string[]>(Array(MAX_PLAYERS).fill('none'));
 
   // questions personnalisées du mode Professeur (éditeur + injection dans la pioche)
   const [customQs, setCustomQs] = useState<Question[]>([]);
@@ -131,7 +128,12 @@ export default function Game() {
   const [dice, setDice] = useState<number | null>(null);
   const [used, setUsed] = useState<string[]>([]);
   const [log, setLog] = useState<LogEntry[]>([]);
-  const [modal, setModal] = useState<Modal>(null);
+  const [modal, setModalState] = useState<Modal>(null);
+  // ANTI DOUBLE-CLIC : la fenêtre ouverte est aussi gardée dans une ref, mise à jour tout de suite.
+  // Chaque bouton qui ferme une fenêtre vérifie qu'elle est encore celle-là : un 2e clic (double-tap,
+  // tablette, souris qui rebondit) ne peut plus rejouer la fin de question, sauter un joueur ou relancer 2 fois.
+  const modalRef = useRef<Modal>(null);
+  const setModal = useCallback((m: Modal) => { modalRef.current = m; setModalState(m); }, []);
   const [view, setView] = useState<'2d' | '3d'>('2d');
   const [winnerId, setWinnerId] = useState<number | null>(null);
   const [winnerMeta, setWinnerMeta] = useState<WinnerMeta>({ kind: 'solo' });
@@ -140,9 +142,19 @@ export default function Game() {
   const [diceAnim, setDiceAnim] = useState<DiceState | null>(null);
   const [diceShow, setDiceShow] = useState(false); // dé 2D par-dessus le plateau
   // choix de la case d'arrivée : les cases possibles brillent sur le plateau, on touche la bonne
-  const [pick, setPick] = useState<{ pid: number; steps: number; targets: PickTarget[]; resolve: (id: number | null) => void } | null>(null);
+  const [pick, setPick] = useState<{ pid: number; steps: number; targets: PickTarget[]; canPass?: boolean; resolve: (id: number | null) => void } | null>(null);
   // fromages gagnés en attente d'animation (ils volent jusqu'au camembert avant d'apparaître)
   const [wedgeFx, setWedgeFx] = useState<{ pid: number; cat: string; key: number }[]>([]);
+  // vol de fromage : bagarre animée, avec les camemberts des deux joueurs (avant / après le vol)
+  const [fightFx, setFightFx] = useState<{
+    thiefId: number; victimId: number; cat: string; key: number;
+    thiefParts: Record<string, boolean>; victimParts: Record<string, boolean>; after: () => void;
+  } | null>(null);
+  // fin de duel : la scène animée de l'issue (16 cas), puis le tour passe
+  const [duelFx, setDuelFx] = useState<{
+    key: number; spec: DuelSceneSpec; cat: string; aId: number; dId: number; after: () => void;
+    aParts: Record<string, boolean>; dParts: Record<string, boolean>;
+  } | null>(null);
   // bonne réponse sans nouveau fromage : petit bandeau animé
   const [okFx, setOkFx] = useState<{ text: string; color: string; key: number } | null>(null);
   const showOk = (text: string, color: string) => {
@@ -166,9 +178,6 @@ export default function Game() {
   const [finalSteps, setFinalSteps] = useState(0);
 
   // journal filtrable (prénoms) + légendes repliables
-  const [logFilter, setLogFilter] = useState<'all' | number>('all');
-  const [legendOpen, setLegendOpen] = useState(true);
-  const [legendOpen2, setLegendOpen2] = useState(false);
   const [hasSave, setHasSave] = useState(false);
   // ⓘ niveau : fenêtre d'information sur ce que pose chaque difficulté (retour ami)
   const [levelInfo, setLevelInfo] = useState<Level | null>(null);
@@ -267,7 +276,6 @@ export default function Game() {
     setWinnerMeta({ kind: 'solo' });
     setTut({ dice: false, duel: false });
     setTutQueue(null);
-    setLogFilter('all');
     setPhase('playing');
     resetMetrics(ps.map((p) => LEVEL_META[p.level].label).join(' / '), senior, playerCount);
     exposeMetrics();
@@ -293,7 +301,6 @@ export default function Game() {
       setLog(s.log);
       setTut(s.tut);
       setTutQueue(null);
-      setLogFilter('all');
       setModal(null);
       setWinnerId(null);
       setWinnerMeta({ kind: 'solo' });
@@ -311,8 +318,12 @@ export default function Game() {
   // fanfare de victoire
   useEffect(() => { if (phase === 'winner') sfx.victory(); }, [phase]);
 
+  // partie de test (?test=duel|six|centre|ancre) : jamais sauvegardée, pour ne pas écraser une vraie partie
+  const testRef = useRef(false);
+
   // sauvegarde automatique de la partie en cours
   useEffect(() => {
+    if (testRef.current) return;
     if (phase === 'playing') {
       try {
         localStorage.setItem(SAVE_KEY, JSON.stringify({ senior, opts, players, current, dice, used, log, tut, collectiveParts, finalSteps, deck }));
@@ -339,11 +350,23 @@ export default function Game() {
   const effectiveSeconds = senior ? 0 : (opts.chrono === 'level' ? LEVEL_META[cur?.level ?? 'intermediaire'].timer : opts.chrono);
 
   // ─── déplacements ──────────────────────────────────────────────────────────
+  // anti double-clic des boutons de tour (dé, question finale) : un 2e clic dans la même seconde est ignoré
+  const lastTurnClickRef = useRef(0);
+  const turnClickTooSoon = () => {
+    const now = Date.now();
+    if (now - lastTurnClickRef.current < 1000) return true;
+    lastTurnClickRef.current = now;
+    return false;
+  };
+  const playersRef = useRef(players);
+  playersRef.current = players;
   const advanceTurn = useCallback(() => {
     setFinalSteps(0);
     setTurnState('idle');
-    setCurrent((c) => (c + 1) % Math.max(players.length, 1));
-  }, [players.length]);
+    // nombre de joueurs lu à l'instant T (pas celui figé dans une vieille fermeture :
+    // les chaînes async dé → déplacement gardent des callbacks du premier rendu)
+    setCurrent((c) => (c + 1) % Math.max(playersRef.current.length, 1));
+  }, []);
 
   // équilibrage doux : le joueur distancé de 2 parts ou plus reçoit un Indice gratuit
   useEffect(() => {
@@ -359,7 +382,7 @@ export default function Game() {
   }, [current, phase, opts.balance, players]);
 
   const movePlayer = useCallback((pid: number, newPos: number) => {
-    setPlayers((ps) => ps.map((p) => (p.id === pid ? { ...p, position: newPos } : p)));
+    setPlayers((ps) => ps.map((p) => (p.id === pid ? { ...p, position: newPos, mustLeaveHub: newPos === HUB ? p.mustLeaveHub : false } : p)));
   }, []);
 
   const givePoint = useCallback((pid: number) => {
@@ -371,9 +394,9 @@ export default function Game() {
     setWedgeFx((q) => [...q, { pid, cat, key: Date.now() + Math.random() }]);
   }, []);
 
-  const givePart = useCallback((pid: number, cat: string) => {
+  const givePart = useCallback((pid: number, cat: string, silent = false) => {
     setPlayers((ps) => ps.map((p) => (p.id === pid ? { ...p, parts: { ...p.parts, [cat]: true } } : p)));
-    pushWedgeFx(pid, cat);
+    if (!silent) pushWedgeFx(pid, cat);
   }, [pushWedgeFx]);
 
   const giveCollectivePart = useCallback((cat: string) => {
@@ -381,10 +404,21 @@ export default function Game() {
     pushWedgeFx(-2, cat);
   }, [pushWedgeFx]);
 
-  const removePart = useCallback((pid: number, cat: string) => {
-    sfx.lose();
+  const removePart = useCallback((pid: number, cat: string, silent = false) => {
+    if (!silent) sfx.lose();
     setPlayers((ps) => ps.map((p) => (p.id === pid ? { ...p, parts: { ...p.parts, [cat]: false } } : p)));
   }, []);
+
+  /** Vol d'un fromage : la bagarre se joue (camemberts avant → après), puis `after`. */
+  const stealPart = useCallback((thief: Player, victim: Player, cat: string, after: () => void) => {
+    removePart(victim.id, cat, true);
+    givePart(thief.id, cat, true);
+    if (stateRef.current.reducedMotion) { after(); return; }
+    setFightFx({
+      thiefId: thief.id, victimId: victim.id, cat, key: Date.now() + Math.random(),
+      thiefParts: { ...thief.parts }, victimParts: { ...victim.parts }, after,
+    });
+  }, [removePart, givePart]);
 
   const giveJoker = useCallback((pid: number, card: JokerCard) => {
     setPlayers((ps) => ps.map((p) => (p.id === pid ? { ...p, jokers: [...p.jokers, card].slice(0, 3) } : p)));
@@ -407,6 +441,7 @@ export default function Game() {
   }, []);
 
   const onInfoOk = () => {
+    if (modal?.kind !== 'info' || modalRef.current !== modal) return;
     setModal(null);
     const fn = tutQueue;
     setTutQueue(null);
@@ -419,7 +454,8 @@ export default function Game() {
   // intersections, hub accessible uniquement au compte exact avec les fromages.
   const runIdRef = useRef(0);           // annule les flux asynchrones obsolètes
   const depthRef = useRef(0);           // profondeur de rejouer (garde-fou boucles)
-  const cardCtxRef = useRef<{ runId: number; depth: number; nodeCat: string }>({ runId: 0, depth: 0, nodeCat: '' });
+  // replay : la carte vient d'une bonne réponse sur case AVANTAGE → après la carte, le joueur rejoue
+  const cardCtxRef = useRef<{ runId: number; depth: number; nodeCat: string; replay?: boolean }>({ runId: 0, depth: 0, nodeCat: '' });
   const usedRef = useRef<string[]>(used);
   const deckRef = useRef<string[]>(deck);
   const stateRef = useRef({ players, opts, customQs, collectiveParts, reducedMotion: opts.reducedMotion });
@@ -437,11 +473,14 @@ export default function Game() {
       setDiceAnim(null);
       setDiceShow(false);
       setWedgeFx([]);
+      setFightFx(null);
+      setDuelFx(null);
     }
   }, [phase]);
 
   const markUsed = useCallback((id: string) => {
-    usedRef.current = [...usedRef.current, id];
+    // une question re-posée (thème épuisé) passe en fin de liste : elle redevient la plus récente
+    usedRef.current = [...usedRef.current.filter((x) => x !== id), id];
     setUsed(usedRef.current);
   }, []);
 
@@ -532,7 +571,10 @@ export default function Game() {
     // l'attaquant choisit son adversaire (en voyant ses fromages), puis le thème = le fromage en jeu
     setModal({
       kind: 'duel', attackerId: pid, key: Date.now(),
-      candidates: cands.map((p) => ({ id: p.id, name: p.name, color: p.color, symbol: p.symbol, parts: p.parts })),
+      // classement : le plus de fromages d'abord, puis le plus de bonnes réponses (celui qui risque le plus de gagner en tête)
+      candidates: [...cands]
+        .sort((x, y) => partsCount(y) - partsCount(x) || y.points - x.points)
+        .map((p) => ({ id: p.id, name: p.name, color: p.color, symbol: p.symbol, parts: p.parts })),
     });
     addLog(`${attacker.name} lance un DUEL — il choisit son adversaire et le thème !`, '#B5533C', pid);
   }, [openQuestion, markUsed, advanceTurn, catName]);
@@ -544,8 +586,88 @@ export default function Game() {
       duel: (pid: number) => doDuel('', pid),
       win: (pid: number) => { setWinnerId(pid); setWinnerMeta({ kind: 'solo' }); setPhase('winner'); },
       sfx: () => ({ ...sfxCount }),
+      pick: (cat: string, lvl: Level, used: string[]) => pickQuestion(cat, lvl, used),
+      part: (pid: number, cat: string) => givePart(pid, cat),
     };
-  }, [doDuel]);
+  }, [doDuel, givePart]);
+
+  // test en développement : http://localhost:3000/?test=duel → Jess tombe sur une case DUEL contre Karim.
+  // Jess a 1 fromage (Sîra), Karim en a 3 (Coran, Histoire, Croyance) : si Jess choisit un de ces thèmes,
+  // répond juste et Karim faux, Jess lui vole le fromage (bagarre).
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'development') return;
+    const mode = new URLSearchParams(location.search).get('test');
+    if (mode !== 'duel' && mode !== 'six' && mode !== 'centre' && mode !== 'ancre' && mode !== 'rang' && mode !== 'huit' && mode !== 'classement') return;
+    testRef.current = true;
+    const none = { coran: false, sira: false, piliers: false, histoire: false, compagnons: false, croyance: false };
+    const mk = (id: number, name: string, parts: Partial<typeof none>): Player => ({
+      id, name, color: PLAYER_COLORS[id], symbol: 'none', level: 'intermediaire', position: -1,
+      parts: { ...none, ...parts }, jokers: [], points: 0, duelsWon: 0,
+    });
+    const demoTimers: ReturnType<typeof setTimeout>[] = [];
+    const t = setTimeout(() => {
+      const all = { coran: true, sira: true, piliers: true, histoire: true, compagnons: true, croyance: true };
+      if (mode === 'classement') {
+        // ?test=classement : démo automatique du classement à 4 (rien n'est sauvegardé)
+        setPlayers([
+          { ...mk(0, 'Jess', { sira: true, coran: true }), position: 3 },
+          { ...mk(1, 'Karim', { piliers: true }), position: 9 },
+          { ...mk(2, 'Lina', { histoire: true }), position: 15 },
+          { ...mk(3, 'Moha', {}), position: 21 },
+        ]);
+        setCurrent(0); setTurnState('resolving'); setDice(null); setUsed([]); setFinalSteps(0);
+        setLog([{ id: 1, text: 'DÉMO du classement : regardez la couronne et les surnoms.', color: '#A86F00' }]);
+        setTut({ dice: true, duel: true }); setTutQueue(null);
+        setModal(null); setWinnerId(null); setPhase('playing');
+        const steps: [number, string, number][] = [
+          [3, 'coran', 3500], [3, 'sira', 1200],                      // Moha rejoint Jess en tête (égalité : la couronne reste à Jess)
+          [1, 'coran', 5500], [1, 'sira', 1200], [1, 'croyance', 1200], // Karim passe devant : la couronne s'envole chez lui
+          [2, 'coran', 5500], [2, 'sira', 1200], [2, 'piliers', 1200], [2, 'croyance', 1200], // Lina double tout le monde
+        ];
+        let at = 0;
+        steps.forEach(([pid, cat, wait]) => { at += wait; demoTimers.push(setTimeout(() => givePart(pid, cat), at)); });
+        return;
+      }
+      if (mode === 'huit') {
+        // ?test=huit : 8 joueurs, pour vérifier que le panneau tient à l'écran
+        const N = ['Jess', 'Karim', 'Lina', 'Moha', 'Sami', 'Nour', 'Ilyes', 'Sara'];
+        setPlayers(N.map((nm, k) => ({ ...mk(k, nm, k < 3 ? { coran: true } : {}), position: [3, 9, 15, 21][k % 4] })));
+        setCurrent(0); setTurnState('idle'); setDice(null); setUsed([]); setFinalSteps(0);
+        setLog([{ id: 1, text: 'Partie de TEST : 8 joueurs.', color: '#A86F00' }]);
+        setTut({ dice: true, duel: true }); setTutQueue(null);
+        setModal(null); setWinnerId(null); setPhase('playing');
+        return;
+      }
+      if (mode === 'rang') {
+        // ?test=rang : Jess 1re (2 fromages), Karim 2e, Moha dernier — pour voir la couronne changer de pion
+        setPlayers([{ ...mk(0, 'Jess', { sira: true, coran: true }), position: 3 }, { ...mk(1, 'Karim', { coran: true }), position: 9 }, mk(2, 'Moha', {})]);
+        setCurrent(0); setTurnState('idle'); setDice(null); setUsed([]); setFinalSteps(0);
+        setLog([{ id: 1, text: 'Partie de TEST : classement.', color: '#A86F00' }]);
+        setTut({ dice: true, duel: true }); setTutQueue(null);
+        setModal(null); setWinnerId(null); setPhase('playing');
+        return;
+      }
+      if (mode !== 'duel') {
+        // ?test=six : Jess a les 6 fromages sur le plateau · ?test=centre : elle est déjà au centre
+        const jess = { ...mk(0, 'Jess', all), position: mode === 'six' ? 3 : HUB, hubAnchor: mode === 'ancre' };
+        setPlayers([jess, mk(1, 'Karim', { coran: true }), mk(2, 'Moha', { sira: true })]);
+        setCurrent(0); setTurnState('idle'); setDice(null); setUsed([]); setFinalSteps(0);
+        setLog([{ id: 1, text: `Partie de TEST : Jess a les 6 fromages${mode !== 'six' ? ' et est au centre' : ''}${mode === 'ancre' ? ' avec la carte Ancrage' : ''}.`, color: '#A86F00' }]);
+        setTut({ dice: true, duel: true }); setTutQueue(null);
+        setModal(null); setWinnerId(null); setPhase('playing');
+        return;
+      }
+      setPlayers([mk(0, 'Jess', { sira: true }), mk(1, 'Karim', { coran: true, histoire: true, croyance: true }),
+        mk(2, 'Moha', { sira: true, piliers: true, compagnons: true, coran: true })]);
+      setCurrent(0); setTurnState('idle'); setDice(null); setUsed([]); setFinalSteps(0);
+      setLog([{ id: 1, text: 'Partie de TEST : Jess tombe sur une case DUEL.', color: '#A86F00' }]);
+      setTut({ dice: true, duel: true }); setTutQueue(null);
+      setModal(null); setWinnerId(null); setPhase('playing');
+      setTimeout(() => doDuel('', 0), 700);
+    }, 300);
+    return () => { clearTimeout(t); demoTimers.forEach(clearTimeout); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /** Déclenche un duel (case duel ou carte Défi) avec l'encart tuto la première fois. */
   const startDuel = useCallback((category: string, pid: number) => {
@@ -604,15 +726,23 @@ export default function Game() {
       return;
     }
     let chosen = targets[0];
-    if (targets.length > 1) {
+    // camembert complet : on peut aussi rester sur place et passer son tour
+    const canPass = hasAllPartsFor(pid) && !viaCard;
+    if (targets.length > 1 || canPass) {
       // les cases possibles brillent sur le plateau (2D ou 3D) : le joueur touche directement la sienne
       const id = await new Promise<number | null>((resolve) => {
         setPick({
-          pid, steps, targets,
+          pid, steps, targets, canPass,
           resolve: (picked) => { setPick(null); resolve(runIdRef.current === runId ? picked : null); },
         });
       });
       if (id === null || runIdRef.current !== runId) return;
+      if (id === PASS_ID) {
+        const pp = stateRef.current.players.find((x) => x.id === pid);
+        addLog(`${pp?.name ?? ''} reste sur sa case et passe son tour.`, '#6B7394', pid);
+        advanceTurn();
+        return;
+      }
       chosen = targets.find((t) => t.id === id) ?? targets[0];
     } else {
       await sleep(200);
@@ -726,8 +856,8 @@ export default function Game() {
       const chooser = ps[(idx + 1) % ps.length];
       const answerer = ps[idx];
       const cat = await askChoice(
-        `C'est ${chooser.name} qui choisit !`,
-        `Catégorie de la question finale de ${answerer.name} — s'il répond juste, il gagne la partie`,
+        ps.length > 2 ? `Les adversaires de ${answerer.name} choisissent !` : `C'est ${chooser.name} qui choisit !`,
+        `${ps.filter((x) => x.id !== pid).map((x) => x.name).join(', ')} : mettez-vous d'accord sur le thème de la question finale de ${answerer.name}. S'il répond juste, il gagne la partie.`,
         CAT_KEYS.map((c) => ({ id: c, label: catName(c), color: c })),
         runId,
       );
@@ -751,7 +881,18 @@ export default function Game() {
   /** Applique une carte. fromHand = carte gardée et jouée au début de son tour : le joueur garde
    *  ensuite son lancer (sauf cartes qui déplacent ou lancent un duel, qui remplacent le lancer). */
   const applyCard = useCallback(async (card: EventCard, pid: number, fromHand = false) => {
-    const finish = () => { if (fromHand) setTurnState('idle'); else advanceTurn(); };
+    const finish = () => {
+      if (fromHand) { setTurnState('idle'); return; }
+      const ctx = cardCtxRef.current;
+      if (ctx.replay) {
+        // bonne réponse sur case AVANTAGE : comme toute bonne réponse, on rejoue
+        cardCtxRef.current = { ...ctx, replay: false };
+        addLog(`${stateRef.current.players.find((x) => x.id === pid)?.name ?? ''} rejoue (bonne réponse) !`, '#2E8B57', pid);
+        rollAndMove(pid, ctx.depth + 1, stateRef.current.reducedMotion ? 0 : 700);
+        return;
+      }
+      advanceTurn();
+    };
     const st = stateRef.current;
     const p = st.players.find((x) => x.id === pid);
     if (!p) return;
@@ -875,10 +1016,16 @@ export default function Game() {
         );
         if (!picked) { finish(); break; }
         const stolen = picked;
-        removePart(nextP.id, stolen);
-        givePart(pid, stolen);
         metrics.partsStolen++;
         addLog(`${p.name} prend le fromage ${catName(stolen)} de ${nextP.name} !`, '#B5533C', pid, stolen);
+        await new Promise<void>((res) => stealPart(p, nextP, stolen, res));
+        finish();
+        break;
+      }
+      case 'hub_anchor': {
+        // carte passive : rien à jouer, elle se déclenche seule à la question finale ratée
+        setPlayers((ps) => ps.map((x) => (x.id === pid ? { ...x, hubAnchor: true } : x)));
+        addLog(`${p.name} garde « Ancrage au centre » : elle s'activera toute seule s'il rate la question finale.`, '#2E8B57', pid);
         finish();
         break;
       }
@@ -977,7 +1124,7 @@ export default function Game() {
         finish();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [addLog, advanceTurn, givePoint, givePart, giveCollectivePart, removePart, giveJoker, consumeJoker, movePlayer, runMove, runBack, askChoice, catName, sectorPartOwned, ownedCatsFor, hasAllPartsFor, doRoll, startDuel, openQuestion, queueTutorial]);
+  }, [addLog, advanceTurn, givePoint, givePart, giveCollectivePart, removePart, giveJoker, consumeJoker, movePlayer, runMove, runBack, askChoice, catName, sectorPartOwned, ownedCatsFor, hasAllPartsFor, doRoll, rollAndMove, startDuel, openQuestion, queueTutorial]);
 
   // test (développement seulement) : window.__alilmTest.card('detour', pid) applique une carte
   useEffect(() => {
@@ -992,7 +1139,7 @@ export default function Game() {
 
   // ─── actions du tour ───────────────────────────────────────────────────────
   const rollDice = useCallback(() => {
-    if (!cur || turnState !== 'idle') return;
+    if (!cur || turnState !== 'idle' || turnClickTooSoon()) return;
     if (cur.skipNext) {
       setPlayers((ps) => ps.map((p) => (p.id === cur.id ? { ...p, skipNext: false } : p)));
       addLog(`${cur.name} passe son tour (carte Pause ou Trêve).`, '#6B7394', cur.id);
@@ -1011,9 +1158,23 @@ export default function Game() {
     rollAndMove(cur.id, 0);
   }, [cur, turnState, tut.dice, queueTutorial, addLog, advanceTurn]);
 
+  /** Déjà au CENTRE avec le camembert complet (ex. renvoyé au centre) : pas de dé,
+   *  les adversaires choisissent directement le thème de la question finale. */
+  const finalFromHub = useCallback(() => {
+    if (!cur || turnState !== 'idle' || turnClickTooSoon()) return;
+    const runId = ++runIdRef.current;
+    depthRef.current = 0;
+    setTurnState('resolving');
+    metrics.centerAttempts++;
+    addLog(`${cur.name} est déjà au CENTRE avec tous ses fromages : question finale, sans lancer le dé !`, '#A86F00', cur.id);
+    void hubFinalFlow(cur.id, runId);
+  }, [cur, turnState, addLog, hubFinalFlow]);
+
+  const atHubReady = !!cur && cur.position === HUB && hasAllParts && !cur.skipNext && !cur.mustLeaveHub;
+
   // ─── callbacks des modales ─────────────────────────────────────────────────
   const onQuestionResolve = (correct: boolean, _timedOut: boolean) => {
-    if (!modal || modal.kind !== 'question' || !cur) return;
+    if (!modal || modal.kind !== 'question' || !cur || modalRef.current !== modal) return;
     const { reason, category } = modal;
     const qid = modal.question.id;
     setModal(null);
@@ -1065,13 +1226,22 @@ export default function Game() {
       }
       // échec à la question finale : il faut ressortir du centre et revenir au compte exact
       setFinalSteps(0);
+      if (cur.hubAnchor) {
+        // carte « Ancrage au centre » : s'active automatiquement, une seule fois
+        setPlayers((ps) => ps.map((p) => (p.id === cur.id ? { ...p, hubAnchor: false, mustLeaveHub: false } : p)));
+        addLog(`${cur.name} rate la question finale, mais sa carte « Ancrage au centre » s'active : il reste au centre et retentera au prochain tour.`, '#2E8B57', cur.id);
+        advanceTurn();
+        return;
+      }
+      setPlayers((ps) => ps.map((p) => (p.id === cur.id ? { ...p, mustLeaveHub: true } : p)));
       addLog(`${cur.name} rate la question finale — il faudra ressortir et revenir au compte exact.`, '#D81B60', cur.id);
       advanceTurn();
       return;
     }
 
     if (reason === 'avantage') {
-      // case avantage : juste = carte AVANTAGE, faux = carte DÉSAVANTAGE
+      // case avantage : juste = carte AVANTAGE puis on rejoue, faux = carte DÉSAVANTAGE
+      cardCtxRef.current = { ...cardCtxRef.current, depth: depthRef.current, replay: correct };
       // bonne réponse : le fromage de la couleur (comme partout) ET une carte avantage
       if (correct) {
         givePoint(cur.id);
@@ -1082,7 +1252,8 @@ export default function Game() {
       }
       if (correct && !opts.reducedMotion && !sectorPartOwned(category, cur.id)) {
         // la carte arrive après le vol du fromage
-        setTimeout(() => drawCardFor('good', cur.id), 2000);
+        const rid = runIdRef.current;
+        setTimeout(() => { if (runIdRef.current === rid && stateRef.current.players.some((p) => p.id === cur.id)) drawCardFor('good', cur.id); }, 2000);
       } else {
         drawCardFor(correct ? 'good' : 'bad', cur.id);
       }
@@ -1132,7 +1303,7 @@ export default function Game() {
   };
 
   const onDuelResolve = (defenderId: number, attackerOk: boolean, defenderOk: boolean, category: string) => {
-    if (!modal || modal.kind !== 'duel' || !cur) return;
+    if (!modal || modal.kind !== 'duel' || !cur || modalRef.current !== modal) return;
     const attacker = players.find((p) => p.id === modal.attackerId);
     const defender = players.find((p) => p.id === defenderId);
     setModal(null);
@@ -1142,16 +1313,26 @@ export default function Game() {
     if (defenderOk) givePoint(defender.id);
 
     // enjeux sur la couleur du duel : juste = on gagne (ou garde) le fromage, faux = on le perd si on l'avait
-    const stakes = duelStakes(!!attacker.parts[category], !!defender.parts[category], attackerOk, defenderOk);
+    const aHas = !!attacker.parts[category];
+    const dHas = !!defender.parts[category];
+    const stakes = duelStakes(aHas, dHas, attackerOk, defenderOk);
+    // l'un perd le fromage que l'autre gagne : c'est un vol (bagarre)
+    const duelThief = stakes.attackerGain && stakes.defenderLose ? attacker : stakes.defenderGain && stakes.attackerLose ? defender : null;
+    const duelVictim = duelThief === attacker ? defender : duelThief === defender ? attacker : null;
+    if (duelThief && duelVictim) {
+      addLog(`${duelThief.name} récupère le fromage ${catName(category)} de ${duelVictim.name} !`, '#B5533C', duelThief.id, category);
+    }
+    // les fromages changent tout de suite, sans le vol du fromage vers le camembert :
+    // c'est la scène du duel (16 issues) qui montre ce qui se passe
     for (const [pl, gain, lose] of [[attacker, stakes.attackerGain, stakes.attackerLose], [defender, stakes.defenderGain, stakes.defenderLose]] as const) {
       if (lose) {
-        removePart(pl.id, category);
+        removePart(pl.id, category, true);
         metrics.partsStolen++;
-        addLog(`${pl.name} perd le fromage ${catName(category)} !`, '#D81B60', pl.id, category);
+        if (!duelThief) addLog(`${pl.name} perd le fromage ${catName(category)} !`, '#D81B60', pl.id, category);
       }
       if (gain) {
-        givePart(pl.id, category);
-        addLog(`${pl.name} gagne le fromage ${catName(category)} du duel !`, '#2E8B57', pl.id, category);
+        givePart(pl.id, category, true);
+        if (!duelThief) addLog(`${pl.name} gagne le fromage ${catName(category)} du duel !`, '#2E8B57', pl.id, category);
       }
     }
 
@@ -1166,17 +1347,30 @@ export default function Game() {
     } else {
       addLog('Duel manqué : personne n\u2019a trouvé.', '#6B7394');
     }
-    advanceTurn();
+    // l'attaquant qui gagne le duel (juste, défenseur faux) rejoue
+    const attackerWon = attackerOk && !defenderOk;
+    const afterDuel = () => {
+      if (attackerWon) {
+        addLog(`${attacker.name} a gagné son duel : il rejoue !`, '#2E8B57', attacker.id);
+        rollAndMove(attacker.id, depthRef.current + 1, opts.reducedMotion ? 0 : 500);
+      } else advanceTurn();
+    };
+    if (opts.reducedMotion) { afterDuel(); return; }
+    setDuelFx({ after: afterDuel,
+      key: Date.now() + Math.random(), spec: duelScene(aHas, dHas, attackerOk, defenderOk), cat: category,
+      aId: attacker.id, dId: defender.id, aParts: { ...attacker.parts }, dParts: { ...defender.parts },
+    });
   };
 
   const onJokerClose = () => {
+    if (modal?.kind !== 'joker' || modalRef.current !== modal) return;
     setModal(null);
     advanceTurn();
   };
 
   /** « Utiliser maintenant » (carte tirée ou carte de la main). */
   const onCardUse = () => {
-    if (!modal || modal.kind !== 'card' || !cur) return;
+    if (!modal || modal.kind !== 'card' || !cur || modalRef.current !== modal) return;
     const { card, fromHand } = modal;
     setModal(null);
     if (fromHand) {
@@ -1198,12 +1392,19 @@ export default function Game() {
 
   /** « Plus tard » : la carte avantage rejoint la main du joueur (ou y reste). */
   const onCardLater = () => {
-    if (!modal || modal.kind !== 'card' || !cur) return;
+    if (!modal || modal.kind !== 'card' || !cur || modalRef.current !== modal) return;
     const { card, fromHand } = modal;
     setModal(null);
     if (fromHand) return; // on referme simplement : la carte reste dans la main
     setPlayers((ps) => ps.map((p) => (p.id === cur.id ? { ...p, cards: [...(p.cards ?? []), card.id] } : p)));
     addLog(`${cur.name} garde la carte « ${card.title} » pour plus tard.`, '#2E8B57', cur.id);
+    const ctx = cardCtxRef.current;
+    if (ctx.replay) {
+      cardCtxRef.current = { ...ctx, replay: false };
+      addLog(`${cur.name} rejoue (bonne réponse) !`, '#2E8B57', cur.id);
+      rollAndMove(cur.id, ctx.depth + 1, opts.reducedMotion ? 0 : 700);
+      return;
+    }
     advanceTurn();
   };
 
@@ -1226,6 +1427,40 @@ export default function Game() {
       return { ...p, parts };
     });
   }, [players, wedgeFx]);
+  // ── classement en direct : surnoms, couronne du 1er, animation quand l'ordre change ──
+  const rankOn = opts.mode !== 'cooperatif';
+  // ordre d'arrivée à chaque score : à égalité parfaite, le premier arrivé reste devant
+  const sinceMemo = useRef(new Map<number, { score: number; at: number }>());
+  const sinceCounter = useRef({ n: 0 });
+  const ranking = useMemo<Standing[]>(
+    () => (rankOn ? standings(displayPlayers, trackSince(displayPlayers, sinceMemo.current, sinceCounter.current)) : []),
+    [displayPlayers, rankOn],
+  );
+  const titles = useMemo(() => new Map(ranking.map((r) => [r.id, r.title])), [ranking]);
+  // couronne = le 1er du classement (dès que quelqu'un a marqué)
+  const crownId = phase === 'playing' && ranking.length && ranking[0].title ? ranking[0].id : null;
+  const prevRankRef = useRef<Standing[] | null>(null);
+  const rankKey = ranking.map((r) => `${r.id}:${r.title}`).join(',');
+  useEffect(() => {
+    const prev = prevRankRef.current;
+    prevRankRef.current = ranking;
+    if (phase !== 'playing') { prevRankRef.current = null; return; }
+    if (!prev || prev.length !== ranking.length || !ranking.some((r) => r.title)) return;
+    const sameSet = prev.every((r) => ranking.some((x) => x.id === r.id));
+    const moved = prev.map((r) => r.id).join() !== ranking.map((r) => r.id).join()
+      || prev.some((r) => titles.get(r.id) !== r.title);
+    if (!sameSet || !moved) return;
+    sfx.tick(); // les cartes du panneau de droite glissent à leur nouvelle place
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rankKey, phase]);
+  const displayPlayersRanked = useMemo(
+    () => {
+      const pos = new Map(ranking.map((r, k) => [r.id, k]));
+      return displayPlayers.map((p) => ({ ...p, title: titles.get(p.id) ?? null, crown: crownId === p.id, rank: pos.get(p.id) }));
+    },
+    [displayPlayers, titles, crownId, ranking],
+  );
+
   const displayCollective = useMemo(() => {
     const pend = wedgeFx.filter((f) => f.pid === -2);
     if (!pend.length) return collectiveParts;
@@ -1237,7 +1472,6 @@ export default function Game() {
   // ─── rendu ─────────────────────────────────────────────────────────────────
   const categories = bank.categories;
   const catColors = CATEGORY_COLORS;
-  const filteredLog = log.filter((e) => logFilter === 'all' || e.player === logFilter);
 
   if (!booted) {
     return <main className="min-h-screen jeu jeu-bg" aria-busy="true" />;
@@ -1317,7 +1551,7 @@ export default function Game() {
           </div>
 
           <p className="text-xs font-semibold text-[#3D4466] max-w-xl text-center leading-relaxed">
-            Hot-seat 2 à 6 joueurs — difficulté propre à chaque joueur. Contenu vérifié contre les
+            Hot-seat 2 à 8 joueurs — difficulté propre à chaque joueur. Contenu vérifié contre les
             deux corpus désignés : socle sunnite commun, fiqh jamais tranché, badges Sahih / Établi / Hasan /
             Discuté, sources nominales précises et termes arabes en écriture arabe avec leur phonétique.
           </p>
@@ -1337,7 +1571,7 @@ export default function Game() {
         <div className="flex-1 w-full max-w-2xl mx-auto px-3 sm:px-4 py-8">
          <div className="jeu-panel px-4 sm:px-7 py-7">
           <h1 className="jeu-logo text-4xl mb-2">Nouvelle partie</h1>
-          <p className="text-[#4A5275] mb-8">Hot-seat — 2 à 6 joueurs sur le même appareil, chacun à sa difficulté.</p>
+          <p className="text-[#4A5275] mb-8">Hot-seat — 2 à 8 joueurs sur le même appareil, chacun à sa difficulté.</p>
 
           <section className="mb-8">
             <h2 className="text-base font-black uppercase tracking-wider text-[#1E2340] mb-3">Mode de jeu</h2>
@@ -1374,7 +1608,7 @@ export default function Game() {
           <section className="mb-8">
             <h2 className="text-base font-black uppercase tracking-wider text-[#1E2340] mb-3">Joueurs</h2>
             <div className="flex gap-2 mb-4">
-              {[2, 3, 4, 5, 6].map((n) => (
+              {Array.from({ length: MAX_PLAYERS - 1 }, (_, k) => k + 2).map((n) => (
                 <button key={n} onClick={() => setPlayerCount(n)}
                   className={`w-12 h-12 rounded-xl border-2 font-bold min-h-[48px] ${playerCount === n ? 'border-[#1E2340] bg-[#FFD200] text-[#1E2340] font-black shadow-[0_3px_0_#1E2340]' : 'border-[#1E2340]/25 bg-white text-[#4A5275]'}`}
                   aria-pressed={playerCount === n}>
@@ -1486,7 +1720,7 @@ export default function Game() {
                 className={`w-full mt-2 flex items-center justify-between rounded-xl border-2 px-4 py-3 min-h-[56px] ${opts.marathon ? 'border-[#1E2340] bg-[#FFF3B0] shadow-[0_3px_0_#1E2340]' : 'border-[#1E2340]/25 bg-white'}`}
               >
                 <span className="text-left pr-3">
-                  <span className="font-semibold block">Marathon (6 joueurs)</span>
+                  <span className="font-semibold block">Marathon (6 à 8 joueurs)</span>
                   <span className="text-xs text-[#4A5275]">Le retour au centre exige 2 questions réussies d'affilée : les soirées s'allongent dignement</span>
                 </span>
                 <span className={`w-11 h-6 rounded-full relative transition-colors shrink-0 ${opts.marathon ? 'bg-[#5DBB46] border-2 border-[#1E2340]' : 'bg-[#D5D9E8] border-2 border-[#1E2340]/30'}`} aria-hidden>
@@ -1680,18 +1914,21 @@ export default function Game() {
         </div>
       </header>
 
-      <div className="flex-1 flex flex-col lg:flex-row gap-5 p-4 max-w-6xl w-full mx-auto">
+      <div className="flex-1 flex flex-col lg:flex-row gap-5 p-4 w-full max-w-[1700px] mx-auto">
         <section className="flex-1 min-w-0 flex flex-col gap-4">
-          <div className="relative">
+          {/* le plateau reste à l'écran (collé en haut) : seuls les joueurs, la légende et le journal défilent */}
+          <div className="relative sticky top-[62px] z-20 -mx-4 px-4 pt-2 pb-2 bg-[#A9DDF5]/95 backdrop-blur-[2px]">
+            <div style={{ maxWidth: 'min(940px, calc(100vh - 100px))', margin: '0 auto' }}>
             {pick && cur && (
-              <PickBanner playerName={cur.name} steps={pick.steps} count={pick.targets.length} color={cur.color} />
+              <PickBanner playerName={cur.name} steps={pick.steps} count={pick.targets.length} color={cur.color}
+                onPass={pick.canPass ? () => pick.resolve(PASS_ID) : undefined} />
             )}
             {view === '2d' ? (
-              <Board2D players={displayPlayers} currentPlayer={current} view2d reducedMotion={opts.reducedMotion}
+              <Board2D players={displayPlayers} currentPlayer={current} view2d reducedMotion={opts.reducedMotion} crownId={crownId}
                 targets={pick?.targets ?? null} onPick={(id) => pick?.resolve(id)} />
             ) : (
               <BoardBoundary onError={() => { setView('2d'); addLog('La 3D a rencontré un souci : la partie continue en 2D, rien n’est perdu.', '#6B7394'); }}>
-                <Board3D players={displayPlayers} currentPlayer={current} perf={opts.perf3d}
+                <Board3D players={displayPlayers} currentPlayer={current} perf={opts.perf3d} crownId={crownId}
                   targets={pick?.targets ?? null} onPick={(id) => pick?.resolve(id)} dice={diceAnim}
                   onContextLost={() => { setView('2d'); addLog('La 3D a manqué de mémoire : la partie continue en 2D, rien n’est perdu.', '#6B7394'); }} />
               </BoardBoundary>
@@ -1699,95 +1936,23 @@ export default function Game() {
             {view === '2d' && diceShow && diceAnim && cur && (
               <DiceThrow value={diceAnim.value} nonce={diceAnim.nonce} settled={diceAnim.settled} playerName={cur.name} color={cur.color} />
             )}
+            </div>
           </div>
           {view === '3d' && opts.perf3d && (
             <p className="text-xs text-center text-[#6B7394]">Vue 3D allégée active (mobile) — réglable à l'accueil.</p>
           )}
-          <div className="flex flex-wrap justify-center gap-2">
-            {categories.map((c) => (
-              <span key={c.category}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#1E2340] bg-white px-3 py-1 text-xs font-extrabold text-[#1E2340] shadow-[0_3px_0_#1E2340]">
-                <span style={{ color: catColors[c.category] }}>{CAT_ICONS[c.category]}</span>
-                {c.name}
-              </span>
-            ))}
-          </div>
 
-          {/* légende des badges (item P1 : clarifier Discuté) */}
-          <div className="jeu-card">
-            <button
-              onClick={() => setLegendOpen((o) => !o)}
-              className="w-full flex items-center justify-between px-4 py-2.5 text-sm text-[#4A5275]"
-              aria-expanded={legendOpen}
-            >
-              Légende des badges de fiabilité
-              <span aria-hidden>{legendOpen ? '−' : '+'}</span>
-            </button>
-            {legendOpen && (
-              <ul className="px-4 pb-3 grid sm:grid-cols-2 gap-2 text-xs">
-                {(Object.keys(BADGE_META) as (keyof typeof BADGE_META)[]).map((b) => (
-                  <li key={b} className="flex items-start gap-2 rounded-lg border-2 border-[#1E2340]/15 px-2.5 py-2">
-                    <span style={{ color: BADGE_META[b].color }}>{BADGE_ICONS[b]}</span>
-                    <span>
-                      <span className="font-semibold" style={{ color: BADGE_META[b].color }}>{BADGE_META[b].label}</span>{' '}
-                      <span className="text-[#4A5275]">— {BADGE_META[b].desc}</span>
-                      <span className="block text-[#6B7394] mt-0.5">{BADGE_META[b].example}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* journal compact — prénoms seulement (retour ami : pas de doublon avec la légende) */}
-          <div className="jeu-card">
-            <button
-              onClick={() => setLegendOpen2((o) => !o)}
-              className="w-full flex items-center justify-between px-4 py-2.5 text-sm text-[#4A5275]"
-              aria-expanded={legendOpen2}
-            >
-              Journal de partie
-              <span aria-hidden>{legendOpen2 ? '−' : '+'}</span>
-            </button>
-            {legendOpen2 && (
-              <div className="px-4 pb-3">
-                <div className="flex gap-1 flex-wrap mb-2">
-                  <button
-                    onClick={() => setLogFilter('all')}
-                    aria-pressed={logFilter === 'all'}
-                    className={`rounded-full border-2 px-2.5 py-1 text-xs min-h-[32px] ${logFilter === 'all' ? 'border-[#1E2340] bg-[#FFD200] text-[#1E2340] font-black shadow-[0_3px_0_#1E2340]' : 'border-[#1E2340]/25 bg-white text-[#4A5275]'}`}
-                  >
-                    Tous
-                  </button>
-                  {players.map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => setLogFilter(p.id)}
-                      aria-pressed={logFilter === p.id}
-                      className={`rounded-full border-2 px-2.5 py-1 text-xs min-h-[32px] ${logFilter === p.id ? 'border-[#1E2340] bg-[#FFD200] text-[#1E2340] font-black shadow-[0_3px_0_#1E2340]' : 'border-[#1E2340]/25 bg-white text-[#4A5275]'}`}
-                      style={logFilter === p.id ? { color: p.color, borderColor: p.color } : undefined}
-                    >
-                      {p.name}
-                    </button>
-                  ))}
-                </div>
-                <ul className="space-y-1.5 text-sm max-h-[170px] overflow-y-auto">
-                  {filteredLog.slice(0, 18).map((e) => (
-                    <li key={e.id} style={{ color: e.color ?? '#1E2340' }}>{e.text}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
         </section>
 
-        <div className="contents lg:flex lg:flex-col lg:w-[320px] lg:shrink-0 lg:gap-4">
+        <div className="contents lg:flex lg:flex-col lg:w-[300px] lg:shrink-0 lg:ml-auto lg:gap-4 lg:sticky lg:top-[66px] lg:self-start lg:max-h-[calc(100vh-74px)] lg:overflow-y-auto lg:overscroll-contain lg:px-2 lg:pt-2 lg:pb-3">
           <PlayersPanel
-            players={displayPlayers}
+            players={displayPlayersRanked}
             categories={categories}
             categoryColors={catColors}
             currentPlayer={current}
             onRoll={rollDice}
+            onFinal={finalFromHub}
+            atHubReady={atHubReady}
             onUseCard={openHandCard}
             cardTitle={(id) => cardById(id).title}
             turnState={turnState}
@@ -1805,7 +1970,7 @@ export default function Game() {
       {/* bouton flottant du dé (mobile) */}
       {turnState === 'idle' && (
         <button
-          onClick={rollDice}
+          onClick={atHubReady ? finalFromHub : rollDice}
           className="fixed bottom-4 right-4 z-40 lg:hidden jeu-btn !rounded-full bg-[#FFD200] text-[#1E2340] w-16 h-16 grid place-items-center"
           aria-label="Lancer le dé"
         >
@@ -1838,8 +2003,8 @@ export default function Game() {
         return (
           <DuelModal
             key={modal.key}
-            attacker={{ id: attacker.id, name: attacker.name, color: attacker.color, symbol: attacker.symbol, parts: attacker.parts }}
-            candidates={modal.candidates}
+            attacker={{ id: attacker.id, name: attacker.name, color: attacker.color, symbol: attacker.symbol, parts: attacker.parts, title: titles.get(attacker.id) ?? null, crown: crownId === attacker.id }}
+            candidates={modal.candidates.map((c) => ({ ...c, title: titles.get(c.id) ?? null, crown: crownId === c.id }))}
             categories={categories.map((c) => ({ category: c.category, name: c.name }))}
             categoryColors={catColors}
             getQuestion={(c) => duelQuestion(c, attacker.id)}
@@ -1865,7 +2030,8 @@ export default function Game() {
       )}
 
       {modal?.kind === 'card' && (
-        <CardReveal key={modal.card.id + modal.playerName + String(modal.fromHand)} card={modal.card} playerName={modal.playerName} fromHand={modal.fromHand} onApply={onCardUse} onLater={modal.card.tone === 'good' ? onCardLater : undefined} />
+        <CardReveal key={modal.card.id + modal.playerName + String(modal.fromHand)} card={modal.card} playerName={modal.playerName} fromHand={modal.fromHand} onApply={onCardUse} onLater={modal.card.tone === 'good' && modal.card.effect !== 'hub_anchor' ? onCardLater : undefined}
+          applyLabel={modal.card.effect === 'hub_anchor' ? 'OK, elle s’active toute seule' : undefined} />
       )}
 
       {/* choix bloquant : case avantage, catégorie d'un fromage, question finale… */}
@@ -1906,7 +2072,28 @@ export default function Game() {
       )}
 
       {/* fromage gagné : il vole jusqu'au camembert du joueur */}
-      {wedgeFx[0] && (
+      {fightFx && (() => {
+        const th = players.find((p) => p.id === fightFx.thiefId);
+        const vi = players.find((p) => p.id === fightFx.victimId);
+        return (
+          <StealFight key={fightFx.key} cat={fightFx.cat} catName={catName(fightFx.cat)}
+            thiefName={th?.name ?? ''} victimName={vi?.name ?? ''}
+            thiefColor={th?.color ?? '#FF5A5F'} victimColor={vi?.color ?? '#4C6FFF'}
+            thiefParts={fightFx.thiefParts} victimParts={fightFx.victimParts}
+            onDone={() => { const a = fightFx.after; setFightFx(null); a(); }} />
+        );
+      })()}
+      {duelFx && (() => {
+        const pa = players.find((p) => p.id === duelFx.aId);
+        const pd = players.find((p) => p.id === duelFx.dId);
+        return (
+          <DuelScene key={duelFx.key} spec={duelFx.spec} cat={duelFx.cat} catName={catName(duelFx.cat)}
+            aName={pa?.name ?? ''} dName={pd?.name ?? ''} aColor={pa?.color ?? '#FF5A5F'} dColor={pd?.color ?? '#00B8A9'}
+            aParts={duelFx.aParts} dParts={duelFx.dParts}
+            onDone={() => { const a = duelFx.after; setDuelFx(null); a(); }} />
+        );
+      })()}
+      {wedgeFx[0] && !fightFx && !duelFx && (
         <WedgeWin key={wedgeFx[0].key} pid={wedgeFx[0].pid} cat={wedgeFx[0].cat} catName={catName(wedgeFx[0].cat)}
           playerName={wedgeFx[0].pid === -2 ? 'L’équipe' : players.find((p) => p.id === wedgeFx[0].pid)?.name ?? ''}
           onDone={onWedgeDone} />
@@ -2064,14 +2251,13 @@ function ProfScreen({ customQs, onBack }: { customQs: Question[]; onBack: () => 
 // ═══ Éditeur de questions personnalisées ═════════════════════════════════════
 function EditorScreen({ customQs, onSave, onBack }: { customQs: Question[]; onSave: (qs: Question[]) => void; onBack: () => void }) {
   const [cat, setCat] = useState('coran');
-  const [lvl, setLvl] = useState<Level>('junior');
+  const [lvl, setLvl] = useState<Level>('debutant');
   const [text, setText] = useState('');
   const [opts4, setOpts4] = useState<string[]>(['', '', '', '']);
   const [answer, setAnswer] = useState(0);
   const [expl, setExpl] = useState('');
   const [src, setSrc] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
-  const isDebutant = lvl === 'debutant';
   const nOpts = 4;
 
   const submit = () => {

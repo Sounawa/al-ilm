@@ -79,11 +79,10 @@ function cellArt(n: BoardNode): string {
 ${wedgeIcon(p.x, p.y, 15, '#FFFFFF', tip, shade(color, -0.25))}`;
   }
   if (n.kind === 'duel') {
-    // éclair + part de la couleur du duel (enjeu) au-dessus, « DUEL » en dessous
+    // juste l'éclair et « DUEL » (le thème du duel se choisit, pas de fromage affiché)
     return `<path d="${path}" fill="#FFFFFF"/>
 <g transform="translate(${f(p.x)} ${f(p.y)}) rotate(${f(rot)})">
-<path d="M -3 -24 L -10 -6 L -2 -6 L -6 8 L 8 -11 L 0 -11 L 4 -24 Z" fill="#FFC21A" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round" transform="translate(-9 -6) scale(0.72)"/>
-${wedgeIcon(10, -11, 8, color, 0)}
+<path d="M -3 -24 L -10 -6 L -2 -6 L -6 8 L 8 -11 L 0 -11 L 4 -24 Z" fill="#FFC21A" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round" transform="translate(1 -3) scale(0.82)"/>
 <text y="17" text-anchor="middle" font-family="${FONT}" font-weight="900" font-size="14" fill="#E8178A" stroke="#FFFFFF" stroke-width="0.6" paint-order="stroke" letter-spacing="0.5">DUEL</text>
 </g>`;
   }
@@ -238,38 +237,36 @@ export function mascotSvg(cat: string, cx: number, cy: number, size: number): st
   return `<g transform="translate(${f(cx - 60 * k)} ${f(cy - 60 * k)}) scale(${k.toFixed(4)})">${mascotInner(cat)}</g>`;
 }
 
+const MASCOT_R = 163; const MASCOT_SIZE = 74;
 // ─── secteurs : couleur, motif, étiquette, mascotte, emplacement du fromage ───
 function sectorArt(s: number): string {
   const cat = SECTOR_CATS[s];
   const col = CATEGORY_COLORS[cat];
   const a0 = s * 60; const a1 = a0 + 60; const am = a0 + 30;
   const shape = annularSector(C, C, HUB_RADIUS + GAP, RIM_INNER - GAP, a0, a1);
-  // étiquette en arc, toujours à l'endroit ; sur 2 lignes si elle est longue
-  const bottom = am > 90 && am < 270;
+  // étiquette en arc, pied des lettres vers le centre dans les 6 couleurs (comme les mascottes) ;
+  // sur 2 lignes si elle est longue
   const label = CAT_LABELS[cat];
   const words = label.split(' & ');
   const lines = label.length > 20 && words.length === 2 ? [`${words[0]} &`, words[1]] : [label];
   const arcAt = (r: number) => {
-    const rr = bottom ? r + 9 : r;
-    const pa = polar(C, C, rr, bottom ? a1 - 3 : a0 + 3);
-    const pb = polar(C, C, rr, bottom ? a0 + 3 : a1 - 3);
-    return `M ${f(pa.x)} ${f(pa.y)} A ${rr} ${rr} 0 0 ${bottom ? 0 : 1} ${f(pb.x)} ${f(pb.y)}`;
+    const pa = polar(C, C, r, a0 + 3);
+    const pb = polar(C, C, r, a1 - 3);
+    return `M ${f(pa.x)} ${f(pa.y)} A ${r} ${r} 0 0 1 ${f(pb.x)} ${f(pb.y)}`;
   };
   const longest = Math.max(...lines.map((l) => l.length));
   const fs = Math.min(12.5, 150 / (longest * 0.7));
-  // ligne 1 à l'extérieur en haut du plateau, à l'intérieur en bas (lecture naturelle)
-  const radii = lines.length === 1 ? [RIM_INNER - 19] : bottom ? [RIM_INNER - 30, RIM_INNER - 17] : [RIM_INNER - 17, RIM_INNER - 30];
+  const radii = lines.length === 1 ? [RIM_INNER - 19] : [RIM_INNER - 17, RIM_INNER - 30];
   const labelSvg = lines.map((ln, li) => `<path id="lbl${s}_${li}" d="${arcAt(radii[li])}" fill="none"/>
 <text font-family="${FONT}" font-weight="900" font-size="${fs.toFixed(1)}" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round" letter-spacing="0.4"><textPath href="#lbl${s}_${li}" xlink:href="#lbl${s}_${li}" startOffset="50%" text-anchor="middle">${ln.replace(/&/g, '&amp;')}</textPath></text>`).join('\n');
-  const m = polar(C, C, lines.length > 1 ? 150 : 156, am);
-  const slot = polar(C, C, HUB_RADIUS + 30, am);
+  // mascotte debout sur le centre : pieds vers le moyeu, tête (le pic) vers l'extérieur,
+  // assez petite pour rester entière dans sa couleur (objet tenu compris)
+  const mc = polar(C, C, MASCOT_R, am);
   return `<path d="${shape}" fill="${col}"/>
 <path d="${shape}" fill="url(#pattern)" opacity="0.22"/>
 <path d="${shape}" fill="url(#sectorShade)"/>
 ${labelSvg}
-<circle cx="${f(slot.x)}" cy="${f(slot.y)}" r="15" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="3 2.5"/>
-${wedgeIcon(slot.x, slot.y + 1, 10, col, am, '#FFFFFF')}
-${mascotSvg(cat, m.x, m.y, 88)}`;
+<g transform="rotate(${f(am)} ${f(mc.x)} ${f(mc.y)})">${mascotSvg(cat, mc.x, mc.y, MASCOT_SIZE)}</g>`;
 }
 
 /** Plateau complet (sans les pions) en SVG autonome, 640 x 640. */
