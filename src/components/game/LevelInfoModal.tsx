@@ -2,20 +2,20 @@
 
 // ⓘ Niveaux — fenêtre d'information « que va-t-on me demander à ce niveau ? » (retour ami).
 // Pour CHAQUE thème, montre la question la plus difficile du niveau : le joueur qui ne
-// connaît pas son niveau peut juger avant de choisir (Adulte plutôt que Junior, etc.).
+// connaît pas son niveau peut juger avant de choisir (Confirmé plutôt qu'Intermédiaire, etc.).
 // La bonne réponse reste masquée par défaut pour ne pas se spoiler.
 import { useMemo, useState } from 'react';
 import { ChevronDown, Clock, X } from 'lucide-react';
 import { bank, CAT_KEYS } from './board';
 import { CATEGORY_COLORS, headerTextOn, LEVEL_META, Level, Question } from './types';
 
-const LEVELS: Level[] = ['enfant', 'junior', 'adulte', 'etudiant'];
+const LEVELS: Level[] = ['debutant', 'intermediaire', 'confirme', 'expert'];
 
 const LEVEL_BLURB: Record<Level, string> = {
-  enfant: '3 choix par question, phrases courtes, arabe toujours traduit. Les thèmes restent les bases : piliers expliqués simplement, petites histoires des prophètes, sourates connues, premiers compagnons.',
-  junior: '4 choix, formulations plus précises. On entre dans le détail : vie du Prophète (paix et salut sur lui) pas à pas, sens des sourates, grands compagnons, débuts de l\u2019histoire musulmane.',
-  adulte: '4 choix, le niveau de référence pour les tables mêlées d\u2019adultes. Questions précises sur les textes, les événements et les notions de croyance — sans jamais trancher de fiqh.',
-  etudiant: 'Le plus corsé : 4 choix, termes arabes, questions de contexte et de vocabulaire, encadré « pour aller plus loin ». Pour ceux qui trouvent Adulte trop simple.',
+  debutant: 'Bases et repères essentiels : les cinq piliers, les grandes figures, les sourates que tout le monde connaît, le vocabulaire de tous les jours. Quatre options, question directe — on apprend en jouant.',
+  intermediaire: 'La pratique courante et ses détails : ablutions et prière pas à pas, vie du Prophète ﷺ événement par événement, sens des sourates, compagnons et grandes dates. Question précise, réponses rapprochées.',
+  confirme: 'On entre dans le fiqh malikite (Risāla d\u2019Ibn Abī Zayd, Murshid al-Muʿīn d\u2019Ibn ʿĀshir) et les sciences religieuses : terminologie, références, cas concrets. Pour qui pratique et veut approfondir.',
+  expert: 'Le plus corsé : Mukhtaṣar de Khalīl, usūl, sciences du hadīth, successions, récitations, finesses historiques et doctrinales. Sources nominatives, distracteurs savants — réservé aux amoureux du minhāj.',
 };
 
 // score de difficulté interne : « pour aller plus loin », termes arabes, longueur des textes

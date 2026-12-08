@@ -103,8 +103,8 @@ const MAX_EXTRA_ROLLS = 4; // garde-fou : rejouer (case + cartes) ne peut pas bo
 
 export default function Game() {
   const [phase, setPhase] = useState<Phase>('home');
-  // difficulté propre à chaque joueur (la même table peut mêler Enfant et Étudiant)
-  const [levels, setLevels] = useState<Level[]>(['adulte', 'adulte', 'adulte', 'adulte', 'adulte', 'adulte']);
+  // difficulté propre à chaque joueur (la même table peut mêler Débutant et Expert)
+  const [levels, setLevels] = useState<Level[]>(['intermediaire', 'intermediaire', 'intermediaire', 'intermediaire', 'intermediaire', 'intermediaire']);
   const [senior, setSenior] = useState(false);
   const [opts, setOpts] = useState<GameOptions>(DEFAULT_OPTS);
   const [playerCount, setPlayerCount] = useState(2);
@@ -241,7 +241,7 @@ export default function Game() {
       name: names[i]?.trim() || `Joueur ${i + 1}`,
       color: colors[i] ?? PLAYER_COLORS[i],
       symbol: symbols[i] ?? 'none',
-      level: levels[i] ?? 'adulte',
+      level: levels[i] ?? 'intermediaire',
       position: -1,
       parts: { coran: false, sira: false, piliers: false, histoire: false, compagnons: false, croyance: false },
       jokers: [],
@@ -285,7 +285,7 @@ export default function Game() {
       // + anciennes couleurs pâles → couleurs vives de la DA plateau
       setPlayers((s.players ?? []).map((p: Player) => {
         const oi = OLD_PLAYER_COLORS.indexOf(p.color);
-        return { ...p, level: p.level ?? s.level ?? 'adulte', color: oi >= 0 ? PLAYER_COLORS[oi] : p.color };
+        return { ...p, level: p.level ?? s.level ?? 'intermediaire', color: oi >= 0 ? PLAYER_COLORS[oi] : p.color };
       }));
       setCurrent(s.current);
       setDice(s.dice);
@@ -302,7 +302,7 @@ export default function Game() {
       setDeck(Array.isArray(s.deck) && s.deck.length > 0 ? s.deck : shuffledDeck());
       setTurnState('idle');
       setPhase('playing');
-      const lvlSummary = (s.players ?? []).map((p: Player) => LEVEL_META[p.level ?? 'adulte']?.label ?? '-').join(' / ');
+      const lvlSummary = (s.players ?? []).map((p: Player) => LEVEL_META[p.level ?? 'intermediaire']?.label ?? '-').join(' / ');
       resetMetrics(lvlSummary || s.level || '-', s.senior, s.players?.length ?? 0);
       exposeMetrics();
     } catch { /* sauvegarde illisible : ignorée */ }
@@ -336,7 +336,7 @@ export default function Game() {
   }, [cur, opts.mode, opts.winParts, coopCount, teamUnion]);
 
   // chrono effectif : senior = illimité ; sinon réglage de la partie, ou chrono du niveau du joueur dont c'est le tour
-  const effectiveSeconds = senior ? 0 : (opts.chrono === 'level' ? LEVEL_META[cur?.level ?? 'adulte'].timer : opts.chrono);
+  const effectiveSeconds = senior ? 0 : (opts.chrono === 'level' ? LEVEL_META[cur?.level ?? 'intermediaire'].timer : opts.chrono);
 
   // ─── déplacements ──────────────────────────────────────────────────────────
   const advanceTurn = useCallback(() => {
@@ -502,7 +502,7 @@ export default function Game() {
   // ─── résolution des cases ──────────────────────────────────────────────────
   const openQuestion = useCallback((category: string, landed: LandedKind, pid: number) => {
     // la difficulté suit le joueur qui répond (pas un niveau global)
-    const pidLevel = stateRef.current.players.find((p) => p.id === pid)?.level ?? 'adulte';
+    const pidLevel = stateRef.current.players.find((p) => p.id === pid)?.level ?? 'intermediaire';
     const q = pickQuestion(category, pidLevel, usedRef.current, stateRef.current.customQs);
     if (!q) {
       addLog('Aucune question disponible pour cette catégorie.', '#D81B60');
@@ -1125,7 +1125,7 @@ export default function Game() {
 
   /** Question du duel, tirée quand l'attaquant choisit le thème (niveau de l'attaquant). */
   const duelQuestion = (category: string, attackerId: number): Question | null => {
-    const lvl = players.find((p) => p.id === attackerId)?.level ?? 'adulte';
+    const lvl = players.find((p) => p.id === attackerId)?.level ?? 'intermediaire';
     const q = pickQuestion(category, lvl, usedRef.current, customQs);
     if (q) { markUsed(q.id); metrics.questions++; }
     return q;
@@ -1261,7 +1261,7 @@ export default function Game() {
             </p>
             <p className="text-lg font-extrabold text-[#1E2340] mb-1">Le quiz islamique qui explique.</p>
             <p className="text-sm font-semibold text-[#3D4466] leading-relaxed max-w-xl">
-              240 questions · 6 thèmes · 3 cases DUEL, 3 Rejoue et 6 cases AVANTAGE.
+              2000 questions · 6 thèmes · 4 niveaux · 3 cases DUEL, 3 Rejoue et 6 cases AVANTAGE.
               Chaque réponse est expliquée, sourcée et badgée sur 4 niveaux de fiabilité.
             </p>
           </div>
@@ -1270,7 +1270,7 @@ export default function Game() {
             {([
               ['Classique, Équipes ou Coopératif', 'Grandes tablées, tout-gagnant pour les petits, et une difficulté propre à chaque joueur', '#12A9E8', Dice5],
               ['Mode Professeur', 'Projection plein écran pour la classe + éditeur de vos questions', '#5DBB46', Presentation],
-              ['240 questions et kit imprimable', 'Andalous, océan Indien, tawhid… + plateau et cartes à imprimer', '#F7931E', GraduationCap],
+              ['2000 questions et kit imprimable', 'Andalous, océan Indien, tawhid… + plateau et cartes à imprimer', '#F7931E', GraduationCap],
               ['Hors-ligne', 'Installable sur l\u2019écran d\u2019accueil : jouez sans connexion', '#8B2FB8', Sparkles],
             ] as [string, string, string, typeof Dice5][]).map(([title, desc, col, Ic]) => (
               <div key={title} className="jeu-card p-4 flex items-start gap-3">
@@ -1432,7 +1432,7 @@ export default function Game() {
                       {(Object.keys(LEVEL_META) as Level[]).map((lv) => (
                         <button key={lv} onClick={() => setLevels((ls) => ls.map((v, j) => (j === i ? lv : v)))}
                           aria-pressed={levels[i] === lv}
-                          title={`${LEVEL_META[lv].desc} · ${lv === 'enfant' ? 'illimité conseillé' : `${LEVEL_META[lv].timer}s`}`}
+                          title={`${LEVEL_META[lv].desc} · ${LEVEL_META[lv].timer}s`}
                           className={`rounded-lg border-2 px-2.5 py-1 text-xs min-h-[32px] ${levels[i] === lv ? 'border-[#1E2340] bg-[#FFD200] text-[#1E2340] font-black shadow-[0_3px_0_#1E2340]' : 'border-[#1E2340]/25 bg-white text-[#4A5275]'}`}>
                           {LEVEL_META[lv].label}
                         </button>
@@ -1443,7 +1443,7 @@ export default function Game() {
               })}
               <p className="text-xs text-[#6B7394]">
                 Chaque joueur joue à SA difficulté : ses questions et son chrono suivent son propre niveau —
-                idéal quand un enfant partage la table avec des adultes. Touchez la pastille pour la couleur,
+                idéal quand un débutant partage la table avec des experts. Touchez la pastille pour la couleur,
                 le bouton à côté pour le symbole du pion (étoile, croissant, cœur, mosquée, livre…).
               </p>
             </div>
@@ -1464,7 +1464,7 @@ export default function Game() {
                 </button>
               ))}
             </div>
-            <p className="text-xs text-[#6B7394] mt-2">« Par niveau » suit la difficulté du joueur dont c'est le tour (Adulte 60 s · Junior 45 s · Enfant et Étudiant 60 s). « Illimité » recommandé si la pression dérange.</p>
+            <p className="text-xs text-[#6B7394] mt-2">« Par niveau » suit le niveau du joueur dont c'est le tour (Débutant et Expert 75 s · Intermédiaire et Confirmé 60 s). « Illimité » recommandé si la pression dérange.</p>
           </section>
 
           <section className="mb-8">
@@ -1501,7 +1501,7 @@ export default function Game() {
             <div className="grid gap-2">
               {([
                 ['balance', 'Équilibrage doux', 'Le joueur distancé de 2 parts reçoit un Indice gratuit au début de son tour'],
-                ['arSimplified', 'Arabe simplifié', 'Chaque mot arabe avec sa phonétique bien visible entre parenthèses. Jamais de traduction française (elle donnerait la réponse), sauf au niveau Enfant'],
+                ['arSimplified', 'Arabe simplifié', 'Chaque mot arabe avec sa phonétique bien visible entre parenthèses. Jamais de traduction française (elle donnerait la réponse), sauf au niveau Débutant'],
                 ['reducedMotion', 'Animations réduites', 'Pulsations supprimées — pour jouer tranquillement, sans distraction visuelle'],
                 ['perf3d', 'Vue 3D allégée', 'Moins d\u2019étoiles, pas de rotation automatique : fluide sur téléphones et tablettes anciennes'],
               ] as [keyof GameOptions, string, string][]).map(([key, title, desc]) => {
@@ -1926,7 +1926,7 @@ export default function Game() {
       )}
 
       <footer className="mt-auto border-t border-[#1E2340]/15 px-4 py-3 text-center text-xs text-[#6B7394]">
-        Plateau façon Trivial Pursuit · 240 questions + éditeur · modes Classique / Équipes / Coopératif · 3 cases duel, 3 Rejoue, 6 cases avantage · badges Sahih / Établi / Hasan / Discuté · sauvegarde automatique
+        Plateau façon Trivial Pursuit · 2000 questions sur 4 niveaux + éditeur · modes Classique / Équipes / Coopératif · 3 cases duel, 3 Rejoue, 6 cases avantage · badges Sahih / Établi / Hasan / Discuté · sauvegarde automatique
       </footer>
     </main>
   );
@@ -1935,7 +1935,7 @@ export default function Game() {
 // ═══ Écran Mode Professeur : projection pour la classe ═══════════════════════
 function ProfScreen({ customQs, onBack }: { customQs: Question[]; onBack: () => void }) {
   const [cat, setCat] = useState<string>('coran');
-  const [lvl, setLvl] = useState<Level>('adulte');
+  const [lvl, setLvl] = useState<Level>('intermediaire');
   const [q, setQ] = useState<Question | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
@@ -2071,8 +2071,8 @@ function EditorScreen({ customQs, onSave, onBack }: { customQs: Question[]; onSa
   const [expl, setExpl] = useState('');
   const [src, setSrc] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
-  const isEnfant = lvl === 'enfant';
-  const nOpts = isEnfant ? 3 : 4;
+  const isDebutant = lvl === 'debutant';
+  const nOpts = 4;
 
   const submit = () => {
     const cleaned = opts4.slice(0, nOpts).map((o) => o.trim()).filter(Boolean);
@@ -2132,7 +2132,7 @@ function EditorScreen({ customQs, onSave, onBack }: { customQs: Question[]; onSa
               <p className="text-xs uppercase tracking-widest text-[#4A5275] mb-2">Niveau</p>
               <div className="flex flex-wrap gap-1.5">
                 {(Object.keys(LEVEL_META) as Level[]).map((l) => (
-                  <button key={l} onClick={() => { setLvl(l); if (l === 'enfant') setAnswer((a) => Math.min(a, 2)); }} aria-pressed={lvl === l}
+                  <button key={l} onClick={() => { setLvl(l); setAnswer((a) => Math.min(a, 3)); }} aria-pressed={lvl === l}
                     className={`rounded-lg border-2 px-3 py-1.5 text-sm min-h-[40px] ${lvl === l ? 'border-[#1E2340] bg-[#FFD200] text-[#1E2340] font-black shadow-[0_3px_0_#1E2340]' : 'border-[#1E2340]/25 bg-white text-[#4A5275]'}`}>
                     {LEVEL_META[l].label}
                   </button>
@@ -2156,7 +2156,7 @@ function EditorScreen({ customQs, onSave, onBack }: { customQs: Question[]; onSa
                   className="flex-1 bg-white border-2 border-[#1E2340]/20 rounded-xl px-4 py-2.5 min-h-[44px] outline-none focus:border-[#1E2340]" />
               </div>
             ))}
-            <p className="text-xs text-[#6B7394]">Touchez la lettre pour marquer la bonne réponse {isEnfant ? '(3 options au niveau Enfant)' : '(4 options)'}.</p>
+            <p className="text-xs text-[#6B7394]">Touchez la lettre pour marquer la bonne réponse (4 options).</p>
           </div>
           <textarea value={expl} onChange={(e) => setExpl(e.target.value)} rows={2} maxLength={220}
             placeholder="Explication pédagogique (conseillée)"

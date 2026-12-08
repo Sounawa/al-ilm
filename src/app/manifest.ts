@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Al-'Ilm — Le quiz islamique qui explique",
     short_name: "Al-'Ilm",
     description:
-      "Quiz de culture islamique sunnite : plateau circulaire 2D/3D, 240 questions sourcées et badgées, modes Classique / Équipes / Coopératif, mode Professeur. Jouable hors-ligne après installation.",
+      "Quiz de culture islamique sunnite : plateau circulaire 2D/3D, 2000 questions sourcées et badgées sur 4 niveaux, modes Classique / Équipes / Coopératif, mode Professeur. Jouable hors-ligne après installation.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",

@@ -270,10 +270,10 @@ export default function QuestionModal({
                   {(question.terms ?? []).map((t, ti) => (
                     <span key={`${t.translit}-${ti}`} className="inline-flex items-center gap-2 rounded-lg bg-white border-2 border-[#1E2340]/20 px-2.5 py-1.5 text-sm text-[#1E2340]">
                       {/* règle : mot arabe = écriture arabe + (phonétique). Traduction française
-                          UNIQUEMENT pour le niveau Enfant (sinon elle donne la réponse). */}
+                          UNIQUEMENT pour le niveau Débutant (sinon elle donne la réponse). */}
                       <span dir="rtl" className={arabicSimplified ? 'text-sm text-[#4A5275]' : 'text-base'} style={{ fontFamily: "'Noto Naskh Arabic', 'Amiri', serif" }}>{t.ar}</span>
                       <span className={arabicSimplified ? 'font-semibold text-[#1E2340]' : 'text-[#1E2340]'}>({t.translit})</span>
-                      {level === 'enfant' && <span className="text-[#4A5275]">— {t.fr}</span>}
+                      {level === 'debutant' && <span className="text-[#4A5275]">— {t.fr}</span>}
                     </span>
                   ))}
                 </div>

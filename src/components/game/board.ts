@@ -308,7 +308,7 @@ export function duelStakes(attackerHas: boolean, defenderHas: boolean, attackerO
 
 // ─── Questions ───────────────────────────────────────────────────────────────
 
-const LEVEL_ORDER: Level[] = ['enfant', 'junior', 'adulte', 'etudiant'];
+const LEVEL_ORDER: Level[] = ['debutant', 'intermediaire', 'confirme', 'expert'];
 
 export function categoryMeta(): Bank['categories'] {
   return bank.categories;

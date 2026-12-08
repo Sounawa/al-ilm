@@ -1,5 +1,5 @@
 // Types partagés du jeu Al-'Ilm
-export type Level = 'enfant' | 'junior' | 'adulte' | 'etudiant';
+export type Level = 'debutant' | 'intermediaire' | 'confirme' | 'expert';
 export type Badge = 'sahih' | 'etabli' | 'hasan' | 'discute';
 
 export interface Term {
@@ -110,10 +110,10 @@ export const BADGE_META: Record<Badge, { label: string; icon: string; desc: stri
 };
 
 export const LEVEL_META: Record<Level, { label: string; desc: string; timer: number }> = {
-  enfant: { label: 'Enfant', desc: '6-9 ans — 3 options, arabe simplifié', timer: 60 },
-  junior: { label: 'Junior', desc: '9-12 ans — 4 options', timer: 45 },
-  adulte: { label: 'Adulte', desc: '13 ans et plus — 4 options', timer: 60 },
-  etudiant: { label: 'Étudiant', desc: 'Difficile — 4 options, « pour aller plus loin »', timer: 60 },
+  debutant: { label: 'Débutant', desc: 'Premiers pas — bases et repères essentiels, 4 options', timer: 75 },
+  intermediaire: { label: 'Intermédiaire', desc: 'Pratique courante et repères solides — 4 options', timer: 60 },
+  confirme: { label: 'Confirmé', desc: 'Fiqh malikite et sciences religieuses — précision requise', timer: 60 },
+  expert: { label: 'Expert', desc: 'Cas fins, terminologie, sources — le plus corsé', timer: 75 },
 };
 
 export interface GameOptions {
